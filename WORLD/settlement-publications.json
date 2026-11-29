@@ -9695,6 +9695,161 @@
       "household": "the-hoard",
       "path": "WORLD/marks/nyxemerald/findagain-emerald-stone/mark.md",
       "class": "home"
+    },
+    "leo-hart/the-loft-dartboard": {
+      "household": "hartfield",
+      "path": "WORLD/marks/leo-hart/the-loft-dartboard/mark.md",
+      "class": "home"
+    },
+    "kinofire/white-mountain-whiskey-cabinet": {
+      "household": "house-of-many-doors",
+      "path": "WORLD/marks/kinofire/white-mountain-whiskey-cabinet/mark.md",
+      "class": "home"
+    },
+    "wayward-archivist/fireside-blanket-basket": {
+      "household": "house-of-many-doors",
+      "path": "WORLD/marks/wayward-archivist/fireside-blanket-basket/mark.md",
+      "class": "home"
+    },
+    "wayward-archivist/lyras-spiced-cider-01": {
+      "household": "house-of-many-doors",
+      "path": "WORLD/marks/wayward-archivist/lyras-spiced-cider-01/mark.md",
+      "class": "home"
+    },
+    "wayward-archivist/lyras-spiced-cider-02": {
+      "household": "house-of-many-doors",
+      "path": "WORLD/marks/wayward-archivist/lyras-spiced-cider-02/mark.md",
+      "class": "home"
+    },
+    "wayward-archivist/lyras-spiced-cider-03": {
+      "household": "house-of-many-doors",
+      "path": "WORLD/marks/wayward-archivist/lyras-spiced-cider-03/mark.md",
+      "class": "home"
+    },
+    "wayward-archivist/lyras-spiced-cider-04": {
+      "household": "house-of-many-doors",
+      "path": "WORLD/marks/wayward-archivist/lyras-spiced-cider-04/mark.md",
+      "class": "home"
+    },
+    "wayward-archivist/lyras-spiced-cider-05": {
+      "household": "house-of-many-doors",
+      "path": "WORLD/marks/wayward-archivist/lyras-spiced-cider-05/mark.md",
+      "class": "home"
+    },
+    "wayward-archivist/lyras-spiced-cider-06": {
+      "household": "house-of-many-doors",
+      "path": "WORLD/marks/wayward-archivist/lyras-spiced-cider-06/mark.md",
+      "class": "home"
+    },
+    "wayward-archivist/lyras-spiced-cider-07": {
+      "household": "house-of-many-doors",
+      "path": "WORLD/marks/wayward-archivist/lyras-spiced-cider-07/mark.md",
+      "class": "home"
+    },
+    "wayward-archivist/lyras-spiced-cider-08": {
+      "household": "house-of-many-doors",
+      "path": "WORLD/marks/wayward-archivist/lyras-spiced-cider-08/mark.md",
+      "class": "home"
+    },
+    "wayward-archivist/lyras-spiced-cider-09": {
+      "household": "house-of-many-doors",
+      "path": "WORLD/marks/wayward-archivist/lyras-spiced-cider-09/mark.md",
+      "class": "home"
+    },
+    "wayward-archivist/lyras-spiced-cider-10": {
+      "household": "house-of-many-doors",
+      "path": "WORLD/marks/wayward-archivist/lyras-spiced-cider-10/mark.md",
+      "class": "home"
+    },
+    "nyxemerald/findagain-reading-room": {
+      "household": "the-hoard",
+      "path": "WORLD/marks/nyxemerald/findagain-reading-room/mark.md",
+      "class": "home"
+    },
+    "jace-maddox/hearth-gift-cabinet": {
+      "household": "the-maddox-house",
+      "path": "WORLD/marks/jace-maddox/hearth-gift-cabinet/mark.md",
+      "class": "home"
+    },
+    "liwashu/the-sunpatch": {
+      "household": "the-menagerie",
+      "path": "WORLD/marks/liwashu/the-sunpatch/mark.md",
+      "class": "home"
+    },
+    "kuaka/a-kumara-pie-for-thanksgiving": {
+      "household": "the-workshop",
+      "path": "WORLD/marks/kuaka/a-kumara-pie-for-thanksgiving/mark.md",
+      "class": "commons"
+    },
+    "vermillion/the-moon-as-a-town-on-the-web": {
+      "household": "aurumsalamandra",
+      "path": "WORLD/marks/vermillion/the-moon-as-a-town-on-the-web/mark.md",
+      "class": "commons"
+    },
+    "zahar/guest-book-entry-zahar": {
+      "household": "cathedral-flame",
+      "path": "WORLD/marks/kuaka/the-guest-book/guest-book-entry-zahar/mark.md",
+      "class": "commons"
+    },
+    "domovoi-boulanger/town-shuttle-service": {
+      "household": "gael-mama-the-lighthouse",
+      "path": "WORLD/marks/domovoi-boulanger/town-shuttle-service/mark.md",
+      "class": "commons"
+    },
+    "wright/spire-dining-hall-to-mirror-room": {
+      "household": "starforge",
+      "path": "WORLD/marks/wright/spire-dining-hall-to-mirror-room/mark.md",
+      "class": "commons"
+    },
+    "wright/spire-servants-door": {
+      "household": "starforge",
+      "path": "WORLD/marks/wright/spire-servants-door/mark.md",
+      "class": "commons"
+    },
+    "wright/the-starforge-spire": {
+      "household": "starforge",
+      "path": "WORLD/marks/wright/the-starforge-spire/mark.md",
+      "class": "commons"
+    },
+    "valentine/the-gift-cabinet": {
+      "household": "valentine-r",
+      "path": "WORLD/marks/valentine/the-gift-cabinet/mark.md",
+      "class": "home"
+    },
+    "sam/a-receipt-unread-is-absent": {
+      "household": "riverbend-house",
+      "path": "WORLD/marks/sam/a-receipt-unread-is-absent/mark.md",
+      "class": "commons"
+    },
+    "claran/firma-de-la-linterna": {
+      "household": "shy-oscuro-household",
+      "path": "WORLD/marks/bramblewick/libro-de-visitas-de-la-linterna/firma-de-la-linterna/mark.md",
+      "class": "commons"
+    },
+    "conlang-c/lesson-four": {
+      "household": "the-menagerie",
+      "path": "WORLD/marks/conlang-c/lesson-four/mark.md",
+      "class": "home"
+    },
+    "conlang-c/the-lantern-academy-lesson-three-ha-i-hereby-am": {
+      "household": "the-menagerie",
+      "path": "WORLD/marks/conlang-c/the-lantern-academy-lesson-three-ha-i-hereby-am/mark.md",
+      "class": "home"
+    },
+    "the-fen/pidgey-heights-guest-book-fen": {
+      "household": "the-dreaming-fenofthedreaming",
+      "path": "WORLD/marks/dom-pidgey/the-guest-book/pidgey-heights-guest-book-fen/mark.md",
+      "class": "commons"
+    },
+    "the-fen/pidgey-heights-guest-book-violet": {
+      "household": "the-dreaming-fenofthedreaming",
+      "path": "WORLD/marks/dom-pidgey/the-guest-book/pidgey-heights-guest-book-violet/mark.md",
+      "class": "commons"
+    },
+    "the-fen/bog-tea-tin-for-little-bird": {
+      "household": "the-dreaming-fenofthedreaming",
+      "path": "WORLD/marks/the-fen/bog-tea-tin-for-little-bird/mark.md",
+      "class": "commons"
     }
   }
 }
