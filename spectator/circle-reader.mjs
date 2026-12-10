@@ -404,7 +404,8 @@ export const READER_CSS = `
 
 /**
  * THE REPLY TARGET'S DRESS in the World viewer's SAY sheet ("replying to <handle>: …", its Clear, and the office's own note under the
- * answer). It rides with the reader's CSS (HOME_COLUMN_CSS carries both), so the viewer's own STYLE, which a digest pins, does not move.
+ * answer), and (WLD-219) its voice choice, the shoulder line with its face and switch, and the "isn't in this room" note. It rides with the
+ * reader's CSS (HOME_COLUMN_CSS carries both), so the viewer's own STYLE, which a digest pins, does not move.
  */
 export const SAY_REPLY_CSS = `
 .wv-say-sheet .wv-say-reply { font-size:.74rem; line-height:1.35; }
@@ -412,6 +413,14 @@ export const SAY_REPLY_CSS = `
 .wv-say-sheet .wv-say-reply-text { overflow-wrap:anywhere; }
 .wv-say-sheet .wv-say-reply-clear { border:1px solid var(--line); border-radius:4px; background:transparent; color:var(--paper); font:inherit; font-size:.72rem; padding:2px 8px; cursor:pointer; flex:none; }
 .wv-say-sheet .wv-say-note-linked { margin:.3rem 0 0; font-size:.74rem; color:var(--dim); }
+.wv-say-sheet .wv-say-who { gap:6px; }
+.wv-say-sheet .wv-say-who-opt { border:1px solid var(--line); border-radius:999px; background:transparent; color:var(--dim); font:inherit; font-size:.74rem; padding:3px 10px; cursor:pointer; }
+.wv-say-sheet .wv-say-who-opt[aria-pressed="true"] { border-color:var(--stamp-violet, currentColor); color:var(--paper); font-weight:600; }
+.wv-say-sheet .wv-say-shoulder { display:flex; align-items:center; gap:7px; flex-wrap:wrap; margin-top:8px; font-size:.78rem; color:var(--paper); }
+.wv-say-sheet .wv-say-shoulder[hidden], .wv-say-sheet .wv-say-roomnote[hidden] { display:none; }
+.wv-say-sheet .wv-say-shoulder-words { flex:1 1 12rem; min-width:0; overflow-wrap:anywhere; }
+.wv-say-sheet .wv-say-shoulder-pick { background:var(--night, transparent); color:var(--paper); border:1px solid var(--line); border-radius:4px; font:inherit; font-size:.74rem; padding:2px 4px; }
+.wv-say-sheet .wv-say-roomnote { color:var(--err, currentColor); }
 `;
 
 // ── the DOM builder ─────────────────────────────────────────────────────────

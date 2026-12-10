@@ -1090,7 +1090,9 @@ test("the SAY sheet: the receipt's own words ride back as served (linked by name
   // THE WIRING, as a TEXT PIN (the weakest instrument, labelled so: the sheet lives inside mountViewer): the act is sent with reply_to only when a
   // target is chosen, the target comes from the reader's Reply, and the browser never mentions how a link was resolved.
   const SRC = (await import("node:fs")).readFileSync(new URL("../spectator/viewer.mjs", import.meta.url), "utf8");
-  assert.match(SRC, /apexAct\("say", \{ text, \.\.\.\(sayReplyTo \? \{ reply_to: sayReplyTo\.id \} : \{\}\) \}\)/, "reply_to rides additively");
+  // until 2026-12-10 the call was apexAct("say", { text, ...(sayReplyTo ? { reply_to: sayReplyTo.id } : {}) }); WLD-219 builds the same args in sayEnvelope
+  // (tested whole below: reply_to additive in either voice) and adds the human voice's `as`/`beside` beside `do`
+  assert.match(SRC, /sayEnvelope\(\{ voice: sayVoice, text, replyTo: sayReplyTo \? sayReplyTo\.id : null, beside: sayBeside, actAs: state\.handle \}\);\n\s*const response = await apexAct\("say", env\.args, env\.handle, env\.extra\);/, "reply_to rides additively, through the one envelope");
   assert.match(SRC, /onReply: \(target\) => setReplyTarget\(target\)/, "the reader's Reply sets the target");
   // WLD-219 (point 5): the line's own name for who is answered (a human's ruled presentation), its handle when it has none; until 2026-12-10 the handle alone
   assert.match(SRC, /replying to \$\{sayReplyTo\.name \|\| sayReplyTo\.handle\}/);
@@ -1273,7 +1275,8 @@ test("the World's reader offers Reply on a phone too: the column hands the reade
 test("the SAY sheet: a sheet that is opened plainly starts with no reply target; only an explicit Reply sets one (SOURCE PIN, the weakest instrument: the sheet lives inside mountViewer)", async () => {
   const SRC = (await import("node:fs")).readFileSync(new URL("../spectator/viewer.mjs", import.meta.url), "utf8");
   const open = SRC.slice(SRC.indexOf("function openSayBox()"), SRC.indexOf("function syncSayBox"));
-  assert.match(open, /sayReplyTo = null;[^\n]*\n\s*const sheet = document\.createElement\("div"\)/, "a fresh sheet clears the previous target before it is built");
+  // WLD-219 puts the voice and shoulder reset on the line between (until 2026-12-10 the sheet was built on the very next line)
+  assert.match(open, /sayReplyTo = null;[^\n]*\n\s*sayVoice = [^\n]*\n\s*const sheet = document\.createElement\("div"\)/, "a fresh sheet clears the previous target before it is built");
   const set = SRC.slice(SRC.indexOf("function setReplyTarget"), SRC.indexOf("function openSayBox()"));
   assert.ok(set.indexOf("openSayBox()") < set.indexOf("sayReplyTo = {"), "an explicit Reply opens the sheet FIRST and sets its target after, so the chosen target survives the open");
 });
@@ -2360,4 +2363,62 @@ test("WLD-219 · the column's header names a human as their lines do, with prono
   assert.deepEqual(names.map(text), ["DARKO, of Starforge", "vex"]);
   assert.equal(names[0].attrs.title, "he/him");
   assert.equal(names[1].attrs.title, undefined);
+});
+
+// LAW §3 (CORE-122, as written on WLD-219): "The speak box says 'Speaking beside Kogane, in the Swallets', with the resident's face, and lets you switch among
+// your residents. It defaults to the World page's Act As choice … It always sends `with`." Through the apex `with` is spelled `beside` (Office
+// src/human-actor.mjs: "`beside:` is the apex's word for the flat door's `with:`").
+test("WLD-219 §3 · FALSIFIER: the human's box ALWAYS sends its shoulder (as: human, beside), the switched resident or else the Act-As one; the resident's own voice is today's envelope", async () => {
+  const { sayEnvelope, SAY_VOICE } = await import("../spectator/viewer.mjs");
+  // the default voice, nothing switched: beside the Act-As resident
+  assert.deepEqual(sayEnvelope({ text: "hello", actAs: "vex" }), { args: { text: "hello" }, handle: "vex", extra: { as: "human", beside: "vex" } },
+    'LAW §3: "It defaults to the World page\'s Act As choice … It always sends `with`"');
+  // switched to another resident: that one, as the shoulder and the orienting hand
+  const switched = sayEnvelope({ voice: SAY_VOICE.HUMAN, text: "hello", beside: "rook", actAs: "vex" });
+  assert.equal(switched.extra.beside, "rook", 'LAW §3: "lets you switch among your residents"');
+  assert.equal(switched.handle, "rook");
+  assert.equal(switched.extra.as, "human", "the human's own voice, never the resident's");
+  // a reply carries reply_to WITH the shoulder (LAW §5: "sends `reply_to` with `with`")
+  const reply = sayEnvelope({ text: "yes", replyTo: 50201, beside: "rook", actAs: "vex" });
+  assert.deepEqual([reply.args.reply_to, reply.extra.beside], [50201, "rook"]);
+  // every case of the human voice carries beside: the grid of what a caller might hand it
+  for (const beside of [null, undefined, "", "rook"]) for (const replyTo of [null, 7]) {
+    const e = sayEnvelope({ voice: SAY_VOICE.HUMAN, text: "x", beside, replyTo, actAs: "vex" });
+    assert.ok(e.extra.as === "human" && typeof e.extra.beside === "string" && e.extra.beside.length > 0, `beside=${beside} reply_to=${replyTo}: the shoulder is named`);
+  }
+  // the resident's own voice: exactly the envelope the sheet always sent (no as, no beside, the Act-As hand)
+  assert.deepEqual(sayEnvelope({ voice: SAY_VOICE.RESIDENT, text: "hi", replyTo: 3, beside: "rook", actAs: "vex" }), { args: { text: "hi", reply_to: 3 }, handle: "vex", extra: {} });
+  // CONTROL, the mutant the falsifier exists for: an envelope that leaves `beside` to the office (town 4780's cause) fails the same check
+  const omitted = { args: { text: "x" }, handle: "vex", extra: { as: "human" } };
+  assert.equal(typeof omitted.extra.beside === "string" && omitted.extra.beside.length > 0, false, "the check reds on an omitted shoulder");
+});
+
+test("WLD-219 §3, §7 and §8 · the box's words: 'Speaking beside Kogane, in the Swallets', '… at the Origin'; and whether the shoulder is in this room, from served values only", async () => {
+  const { shoulderWords, inThisRoom } = await import("../spectator/viewer.mjs");
+  assert.equal(shoulderWords({ name: "Kogane", place: "the Swallets" }), "Speaking beside Kogane, in the Swallets", "LAW §3, word for word");
+  assert.equal(shoulderWords({ name: "Kogane", place: "the Swallets", atOrigin: true }), "Speaking beside Kogane, at the Origin", 'LAW §7: "The box says \'… at the Origin\'"');
+  assert.equal(shoulderWords({ name: "Kogane" }), "Speaking beside Kogane", "the place not yet known: no place made up");
+  assert.equal(shoulderWords({ name: "" }), "");
+  const room = "2026-11-14T20:01:00.000Z";
+  const heardIn = (iso) => ({ where: { place: "The Quay" }, standing_with: "vex", conversation: { started: `9 minutes ago (${iso})`, participants: ["pica"] } });
+  assert.equal(inThisRoom(heardIn(room), room), true, "the conversation open where they stand is the one being replied to");
+  assert.equal(inThisRoom(heardIn("2026-11-14T21:30:00.000Z"), room), false, 'LAW §8: "elsewhere says why"');
+  assert.equal(inThisRoom({ where: { place: "The Quay" } }, room), false, "no conversation open where they stand: not in this room");
+  assert.equal(inThisRoom(heardIn(room), null), null, "the room's start unknown: say nothing, the office's answer stands");
+  assert.equal(inThisRoom({ conversation: { started: "moments ago" } }, room), null, "a start the listen does not give: say nothing");
+  assert.equal(inThisRoom(null, room), null);
+});
+
+test("WLD-219 · the box's wiring in mountViewer (SOURCE PINS, the weakest instrument: the sheet needs a whole browser page; the rules are the pure functions above)", async () => {
+  const SRC = (await import("node:fs")).readFileSync(new URL("../spectator/viewer.mjs", import.meta.url), "utf8");
+  const open = SRC.slice(SRC.indexOf("function openSayBox()"), SRC.indexOf("function syncSayBox"));
+  assert.match(open, /sayVoice = SAY_VOICE\.HUMAN; sayBeside = state\.handle \|\| null;/, "a fresh sheet: yourself, beside the Act-As resident");
+  assert.match(open, /wv-say-who[^\n]*\n[^\n]*wv-say-shoulder[^\n]*\n[^\n]*wv-say-roomnote/, "the voice choice, the shoulder line and the room note sit in the sheet, above the words");
+  const set = SRC.slice(SRC.indexOf("function setReplyTarget"), SRC.indexOf("let sayVoice"));
+  assert.match(set, /holdUnder\?\.\(target\.id, sheet, \{ onLost: \(node\) => sayBoxHome\(node\) \}\);\n\s*renderSayVoice\(sheet\);/, "Reply moves the one sheet, then asks again where its shoulder is");
+  assert.equal(/sayVoice = |sayBeside = /.test(set), false, "a Reply keeps the voice and the shoulder the visitor chose (LAW §5: \"carrying … the resident choice\")");
+  const ask = SRC.slice(SRC.indexOf("async function askShoulder"), SRC.indexOf("function openSayBox()"));
+  assert.match(ask, /sayEnvelope\(\{ voice: SAY_VOICE\.HUMAN, beside, actAs: state\.handle \}\)/, "the preview asks beside the same resident the send will name");
+  assert.equal(/text/.test(ask.slice(ask.indexOf("officeCall"), ask.indexOf("catch"))), false, "the preview carries no words: it speaks nothing");
+  assert.match(SRC, /async function apexAct\(action, args = \{\}, handle = state\.handle, extra = \{\}\) \{\n\s*const body = \{ do: action, [^\n]*\.\.\.extra \};/, "apexAct puts as/beside beside do");
 });
