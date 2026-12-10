@@ -815,6 +815,28 @@ export function worldSayAnswer(answer = {}) {
   };
 }
 
+// ── WHO SAID IT, AS THE OFFICE SAYS IT (WLD-219; CORE-122, Darko 2026-11-19 19:49 and 22:05 EST) ─────────────────────────────────────────────────
+//
+// RULED: "A human's line reads 'DARKO, of Starforge', or 'the human of Starforge' until a town name is set." "Pronouns … show on the name's hover or
+// tap …, not on every line." "A human's line shows '· beside Kogane' with that resident's small face." "A human line with no recorded shoulder shows no
+// 'beside' part, never guessed." The office serves each piece on the line itself (POS-1132: `speaker`, `pronouns`, `beside`); these read them and derive
+// nothing: no presentation from a handle, no shoulder from where anyone stands now.
+const servedText = (v) => (typeof v === "string" && v.trim() ? v.trim() : null);
+/** A spoken line's byline parts: { name, pronouns, beside }. `name` is the served `speaker` for a human, else the line's handle; the others are null when unserved. */
+export function speechByline(v) {
+  return { name: servedText(v?.speaker) ?? String(v?.handle ?? ""), pronouns: servedText(v?.pronouns), beside: servedText(v?.beside) };
+}
+/** handle → { name, pronouns } for every speaker whose own served line names them otherwise (a household's human), from a thread's voices; the newest line wins. */
+export function speakersShownAs(voices = []) {
+  const out = new Map();
+  for (const v of Array.isArray(voices) ? voices : []) {
+    const name = servedText(v?.speaker);
+    if (!name || !v?.handle) continue;
+    out.set(String(v.handle), { name, pronouns: servedText(v?.pronouns) });
+  }
+  return out;
+}
+
 export function summarizeBackers(rows = [], limit = 5) {
   const holders = (rows ?? [])
     .map((row) => ({
@@ -14226,32 +14248,39 @@ export function mountViewer(appEl) {
     for (const v of voices) {
       const at = convoWhen(v?.at);
       const vf = faceOf(String(v?.handle ?? ""));
+      const by = speechByline(v);   // WLD-219: a human's ruled name and recorded shoulder, as served on the line (a resident's line: its handle, nothing added)
       blocks.push({ type: "paragraph", speaker: String(v?.handle ?? ""), look: vf.avatar || vf.color || "", spans: [   // `speaker`: the column puts that speaker's face before the line (WLD-215)
-        { type: "strong", spans: [{ type: "text", text: String(v?.handle ?? "") }] },
+        { type: "strong", spans: [{ type: "text", text: by.name }] },
+        ...(by.beside ? [{ type: "text", text: ` · beside ${by.beside}` }] : []),
         { type: "text", text: `${at ? ` (${at})` : ""}: ${String(v?.said ?? "")}` },
       ] });
     }
+    // WLD-219: the header's speakers name a human as their own lines do (the presentation served on this thread's voices for that handle), with pronouns for a hover
+    const shownAs = speakersShownAs(voices);
     return {
       // THE KEY DOES NOT MOVE WITH THE TALK (CORE-82): the column repaints when the key changes, and a repaint would rebuild the circle reader
       // under the reader's cursor. The reader refreshes itself in place (homeColumn.refreshReader), keeping scroll, focus and open circles.
       key: [id, "circles"].join("|"),
       // the shared circle reader (spectator/circle-reader.mjs) draws the room's circles where the flat statements stood; `door.blocks`
       // below are the words the map already holds, shown only if the reader could not read the room
-      // READING-ONLY ON A PHONE (Wright 2026-11-14 23:59Z): the phone World page keeps its reading-only mode, so the reader there carries no Reply
-      // buttons (the SAY sheet lives in the rail that page does not show); the circle's link to the conversations page, where the speaking box is, stays.
-      // The host option, not a stylesheet hide: it is re-read on every render, so a resize or rotation reaches the open reader in place.
+      // Reply is the host option, not a stylesheet hide: it is re-read on every render, so a sign-in or an Act As switch reaches the open reader in place.
+      // The circle's link to the conversations page stays beside it. (From 2026-11-14, Wright 23:59Z, to WLD-219 the phone World page was reading-only here.)
       // WLD-215: the column draws this conversation's ONE header (title, live, counts, began, latest, who spoke), so the reader drops its own (`hostOwnsHeader`), and
       // every line and speaker wears the page's own face for that handle (`faceOf`, the occupant tokens' source: no new fetch, a fresh node per call).
-      reader: { roomId: tid, source: convoReaderSource, canReply: canAct() && !onPhone(), onReply: (target) => setReplyTarget(target), hrefForCircle: (c) => `/conversations/#circle-${encodeURIComponent(c)}`,
+      // REPLY ON PHONES TOO (WLD-219, CORE-122 point 5; Darko 2026-11-19 19:49 EST: "it would be nice if you could just hit like reply to one of the like existing
+      // says"): the one speaking form moves under the pressed line (setReplyTarget → the reader's holdUnder), inside this column, so a phone reaches it without the
+      // rail. Until 2026-12-10 this was `canAct() && !onPhone()`: the phone World page was reading-only because the form lived only in the rail it does not show.
+      reader: { roomId: tid, source: convoReaderSource, canReply: canAct(), onReply: (target) => setReplyTarget(target), hrefForCircle: (c) => `/conversations/#circle-${encodeURIComponent(c)}`,
         hostOwnsHeader: true, faceForSpeaker: (h) => { const f = faceOf(h); return speakerFaceEl(document, { name: f.name, monogram: f.monogram, color: f.color, picture: f.avatar ?? null }, (u) => markImagePath({ image: u })); },   // the same gate the occupant tokens' pictures pass (the column's own imagePath)
-        identityForSpeaker },   // WLD-249: the host's whole identity when it set one for this viewer (null without: the face above and the name, as ever)
+        identityForSpeaker,   // WLD-249: the host's whole identity when it set one for this viewer (null without: the face above and the name, as ever)
+        pronounsForSpeaker: heldPronouns },   // WLD-219 (point 2): a resident's pronouns as this page already holds them (a card it read); never a read of its own
       handle: "the-town", residentLink: false,
       kicker: live ? "a conversation · live" : "a conversation · gone quiet",
       // the old "now" row's meaning, kept where "live" is said
       kickerTitle: live ? "live: a conversation lasts the settlement" : "gone quiet: an earlier settlement's",
       title: String(t.place ?? "somewhere"),
       region: [`${n} statement${n === 1 ? "" : "s"} · ${people.length} speaker${people.length === 1 ? "" : "s"}`, convoWhen(t.started) ? `began ${convoWhen(t.started)}` : "", convoWhen(t.latest) ? `latest ${convoWhen(t.latest)}` : ""].filter(Boolean).join(" · "),
-      speakers: people.map((h) => { const f = faceOf(String(h)); return { handle: String(h), name: String(h), look: f.avatar || f.color || "" }; }),
+      speakers: people.map((h) => { const f = faceOf(String(h)); const as = shownAs.get(String(h)); return { handle: String(h), name: as?.name ?? String(h), look: f.avatar || f.color || "", ...(as?.pronouns ? { pronouns: as.pronouns } : {}) }; }),
       leadImage: null,
       door: { blocks },
       byline: false,   // WLD-215: "live" is said once, at the top; no second line saying the same
@@ -16272,8 +16301,9 @@ export function mountViewer(appEl) {
     const who = asWho();
     return officeUrl(`/world/apex?${param}=${encodeURIComponent(id)}&cards=names${who ? `&handle=${encodeURIComponent(who)}${lensQuery(state.outsider)}` : ""}`);   // the close look sees as the read does (WLD-26)
   }
+  const closeLookKey = (param, id) => `${asWho()}|${param}|${id}${state.outsider ? "|" + OUTSIDER_LENS : ""}`;
   function loadCloseLook(param, id) {
-    const key = `${asWho()}|${param}|${id}${state.outsider ? "|" + OUTSIDER_LENS : ""}`;
+    const key = closeLookKey(param, id);
     const held = closeLooks.get(key);
     if (held && (held.pending || Date.now() - held.at < CLOSE_LOOK_MS)) return held;
     const gen = closeLookGen;
@@ -16299,6 +16329,14 @@ export function mountViewer(appEl) {
   // the one the office holds now, so a picture changed since the site last built
   // `residents-meta.json` reaches the map's face the moment the column is opened.
   const residentCards = new Map();   // handle -> { at, card, pending }
+  // WLD-219 (CORE-122 point 2): a resident's pronouns for a byline's hover or tap, from what this page already holds (their close look, else their card) —
+  // the same order residentProfileView reads — and never a read of its own: a resident whose card the page has not read shows none.
+  function heldPronouns(handle) {
+    const h = String(handle ?? "");
+    const look = closeLooks.get(closeLookKey("investigate", h))?.read ?? null;   // loadCloseLook's own key, read without asking
+    const card = residentCards.get(h)?.card ?? null;
+    return servedText(look?.pronouns) ?? servedText(card?.pronouns);
+  }
   function residentCard(handle) {
     const held = residentCards.get(handle);
     if (held && (held.pending || Date.now() - held.at < CLOSE_LOOK_MS)) return held.card ?? null;
@@ -19276,23 +19314,40 @@ export function mountViewer(appEl) {
     const words = document.createElement("span");
     words.className = "wv-say-reply-text";
     const said = String(sayReplyTo.said ?? "");
-    words.textContent = `replying to ${sayReplyTo.handle}: ${[...said].length > 80 ? `${[...said].slice(0, 80).join("")}…` : said}`;   // their words: text, never markup
+    // WLD-219 (point 5, "naming who you reply to"): as the line names them, a human by their ruled presentation (`name`), a resident by handle
+    words.textContent = `replying to ${sayReplyTo.name || sayReplyTo.handle}: ${[...said].length > 80 ? `${[...said].slice(0, 80).join("")}…` : said}`;   // their words: text, never markup
     const clearBtn = document.createElement("button");
     clearBtn.type = "button";
     clearBtn.className = "wv-say-reply-clear";
     clearBtn.setAttribute("aria-label", "stop replying to this say");
     clearBtn.textContent = "Clear";
-    clearBtn.addEventListener("click", () => { sayReplyTo = null; renderReplyTarget(sheet); $(sheet, ".wv-say-text")?.focus(); });
+    clearBtn.addEventListener("click", () => { sayReplyTo = null; renderReplyTarget(sheet); sayBoxHome(sheet); $(sheet, ".wv-say-text")?.focus(); });
     row.appendChild(words);
     row.appendChild(clearBtn);
   }
-  /** a Reply pressed in a circle: open the SAY sheet (or reuse the open one) with that say as the target */
+  // ── THE ONE BOX THAT MOVES (WLD-219; CORE-122 point 5, RULED Darko 2026-11-19 19:51 EST: "agreed with your refinement" — "one box that moves to the line
+  // you pressed, not a box per line, so your draft and your resident choice carry over") ─────────────────────────────────────────────────────────────────
+  // The SAY sheet is the one form. A Reply moves THAT node under the pressed line in the conversation column (the reader's holdUnder), so its draft and its
+  // choices travel with it and a phone reaches it there; Clear, or a line the reader no longer draws, brings the same node home to the rail.
+  /** the SAY sheet back in its own home, the rail's action host (the reader lets go of it first) */
+  function sayBoxHome(sheet) {
+    if (!sheet) return;
+    homeColumn.reader?.()?.release?.();
+    const host = $(root, ".wv-actions-host");
+    if (host && sheet.parentElement !== host) host.appendChild(sheet);
+  }
+  /** a Reply pressed in a circle: open the SAY sheet (or reuse the open one, its draft kept) with that say as the target, under that line */
   function setReplyTarget(target) {
     if (!target || target.id === undefined || target.id === null) return;
     let sheet = root.querySelector(".wv-say-sheet");
     if (!sheet) { openSayBox(); sheet = root.querySelector(".wv-say-sheet"); }     // a fresh sheet starts with no target; the one chosen is set below
-    sayReplyTo = { id: target.id, handle: String(target.handle ?? ""), said: String(target.said ?? "") };
-    if (sheet) { renderReplyTarget(sheet); sheet.scrollIntoView?.({ behavior: "smooth", block: "nearest" }); $(sheet, ".wv-say-text")?.focus(); }
+    sayReplyTo = { id: target.id, handle: String(target.handle ?? ""), name: String(target.name ?? target.handle ?? ""), said: String(target.said ?? "") };
+    if (!sheet) return;
+    renderReplyTarget(sheet);
+    // under the line, if the column's reader draws it; else the sheet stays where it is (the rail), as before
+    homeColumn.reader?.()?.holdUnder?.(target.id, sheet, { onLost: (node) => sayBoxHome(node) });
+    sheet.scrollIntoView?.({ behavior: "smooth", block: "nearest" });
+    $(sheet, ".wv-say-text")?.focus();
   }
   function openSayBox() {
     const host = $(root, ".wv-actions-host");
@@ -19386,8 +19441,9 @@ export function mountViewer(appEl) {
     const heard = $(sheet, ".wv-say-heard");
     if (heard) {
       heard.hidden = !rendered.voices.length;
-      heard.innerHTML = rendered.voices.slice(-6).map((v) =>
-        `<p class="wv-say-voice"><b>${esc(v.handle ?? "")}</b> <span class="wv-quiet">${esc(v.distance ?? "")} · ${esc(v.ago ?? "")}</span><br>${esc(v.said ?? "")}</p>`).join("");
+      // WLD-219: who said each, as the office says it (a human's ruled name, pronouns on its hover, "· beside" only when the line kept the shoulder)
+      heard.innerHTML = rendered.voices.slice(-6).map((v) => { const by = speechByline(v);
+        return `<p class="wv-say-voice"><b${by.pronouns ? ` title="${esc(by.pronouns)}"` : ""}>${esc(by.name)}</b>${by.beside ? ` <span class="wv-quiet">· beside ${esc(by.beside)}</span>` : ""} <span class="wv-quiet">${esc(v.distance ?? "")} · ${esc(v.ago ?? "")}</span><br>${esc(v.said ?? "")}</p>`; }).join("");
     }
   }
   // ───────── records this page could not read ─────────

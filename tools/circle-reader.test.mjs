@@ -574,7 +574,8 @@ test("Reply: with canReply each line that has an id carries one, and pressing it
   const buttons = byAttr(h.root, "data-reply");
   assert.equal(buttons.length, 10, "one per say");
   byAttr(h.root, "data-reply", 50106)[0].click();
-  assert.deepEqual(got, [{ id: 50106, handle: "amia", said: "Iris did, I think.", at_ms: TABLE[5].at_ms, circle: 50101 }]);
+  // WLD-219 added `name` (how the line names its speaker: a resident's handle, a human's ruled presentation); until 2026-12-10 the target had no `name`
+  assert.deepEqual(got, [{ id: 50106, handle: "amia", name: "amia", said: "Iris did, I think.", at_ms: TABLE[5].at_ms, circle: 50101 }]);
   const quiet = harness({ circles: { "50101|": circle50101() }, canReply: false });
   await quiet.reader.showCircle(50101); await tick();
   assert.equal(byAttr(quiet.root, "data-reply").length, 0);
@@ -1091,7 +1092,8 @@ test("the SAY sheet: the receipt's own words ride back as served (linked by name
   const SRC = (await import("node:fs")).readFileSync(new URL("../spectator/viewer.mjs", import.meta.url), "utf8");
   assert.match(SRC, /apexAct\("say", \{ text, \.\.\.\(sayReplyTo \? \{ reply_to: sayReplyTo\.id \} : \{\}\) \}\)/, "reply_to rides additively");
   assert.match(SRC, /onReply: \(target\) => setReplyTarget\(target\)/, "the reader's Reply sets the target");
-  assert.match(SRC, /replying to \$\{sayReplyTo\.handle\}/);
+  // WLD-219 (point 5): the line's own name for who is answered (a human's ruled presentation), its handle when it has none; until 2026-12-10 the handle alone
+  assert.match(SRC, /replying to \$\{sayReplyTo\.name \|\| sayReplyTo\.handle\}/);
   assert.match(SRC, /wv-say-reply-clear/);
   assert.equal(/linked by name|handle_time/.test(SRC.slice(SRC.indexOf("function setReplyTarget"), SRC.indexOf("function syncSayBox"))), false, "no link provenance is derived in the browser's say path");
 });
@@ -1251,10 +1253,14 @@ test("the column keeps ONE reader for a conversation, yet live metadata and canR
   assert.deepEqual(targets, [50104], "and so did the new reply handler");
 });
 
-test("the World's reader is reading-only on a phone: the column hands the reader canReply only for an acting visitor who is NOT on the phone layout (SOURCE PIN; the behaviour is the reader's own canReply, tested above)", async () => {
+// WLD-219 (CORE-122 point 5; WLD-219's description: "Reply in the reader: turn it on for phones (gated off today)"). INVERTED 2026-12-10: until then this
+// test was "the World's reader is reading-only on a phone" and asserted `canReply: canAct() && !onPhone()`. The behaviour of the one movable form is tested
+// below (WLD-219 · the one box); this pin only reads that the phone gate is gone from the host option.
+test("the World's reader offers Reply on a phone too: the column hands the reader canReply for an acting visitor, with no phone gate (SOURCE PIN; the behaviour is the reader's own canReply, tested above)", async () => {
   const SRC = (await import("node:fs")).readFileSync(new URL("../spectator/viewer.mjs", import.meta.url), "utf8");
   const view = SRC.slice(SRC.indexOf("function convoColumnView"), SRC.indexOf("// What a plain click or hover on the map means for a thread"));
-  assert.match(view, /canReply: canAct\(\) && !onPhone\(\)/, "no Reply on the phone World page; the host option, not a stylesheet hide");
+  assert.match(view, /canReply: canAct\(\),/, "Reply on the phone World page too: the host option is the acting visitor alone");
+  assert.equal(/canReply:[^,\n]*onPhone\(\)/.test(view), false, "and the phone gate is gone");
   assert.equal(/display\s*:\s*none[^}]*cr-reply|cr-reply[^}]*display\s*:\s*none/.test(READER_CSS), false, "and the shared reader's CSS does not hide Reply (the conversations page keeps it)");
   assert.match(view, /\/conversations\/#circle-/, "the circle's link to the conversations page stays");
   // the reader itself: with canReply false there is no Reply button, the permalink still is drawn
@@ -1838,7 +1844,8 @@ test("WLD-249 · the shell's path: the viewer module exports the setter, the one
   const mount = SRC.slice(SRC.indexOf("export function mountViewer(appEl)"), SRC.indexOf("const shadowHost = appEl;"));
   assert.match(mount, /const identityForSpeaker = viewerIdentityFor\(appEl\);/, "the viewer takes ITS element's stable provider function at mount");
   const cv = SRC.slice(SRC.indexOf("function convoColumnView"), SRC.indexOf("// What a plain click or hover on the map means for a thread"));
-  assert.match(cv, /faceForSpeaker: \(h\) => \{[^\n]*\n\s*identityForSpeaker \},/, "the conversation's reader option carries it, beside the page's own face");
+  // until 2026-12-10 identityForSpeaker closed the option object; WLD-219 adds pronounsForSpeaker after it
+  assert.match(cv, /faceForSpeaker: \(h\) => \{[^\n]*\n\s*identityForSpeaker,/, "the conversation's reader option carries it, beside the page's own face");
   assert.match(SRC, /const offViewerIdentity = onViewerIdentity\(appEl, \(\) => \{ if \(!stopped\) homeColumn\.refreshIdentities\(\); \}\);/, "a setter call relabels the open column, and only that");
   const stop = SRC.slice(SRC.indexOf("    stop: () => {"), SRC.indexOf("try { window.__pmViewer = handle; }"));
   assert.match(stop, /offViewerIdentity\(\);/, "a stopped viewer unsubscribes");
@@ -2153,4 +2160,204 @@ test("WLD-256 · the shell's provider reaches the title and crumbs: both arrival
   assert.equal(titleText(b.host), "Pica of the Cave's statement", "the same function again: the current name");
   setViewerIdentityForSpeaker(later, null);
   assert.equal(shapeOf(b.host), shapeOf(ref.host), "null: exactly the never-provided viewer's");
+});
+
+// ── WLD-219 · how a human shows in a conversation, and the one box that moves (CORE-122) ──────────────────────────────────────────────────
+//
+// LAW (CORE-122, RULED Darko 2026-11-19 19:49 EST, the shape as Wright wrote it on CORE-122 and WLD-219):
+//   §1 "A human's line reads 'DARKO, of Starforge', or 'the human of Starforge' until a town name is set."
+//   §2 "Pronouns (the human's and residents') show on the name's hover or tap and on the pill, not on every line."
+//   §4 "A human's line shows '· beside Kogane' with that resident's small face."
+//   §5 "Reply on any say opens the one speak box under that line, naming who you reply to … It's one box that moves, carrying the draft and the resident choice."
+//      (19:51 EST: "agreed with your refinement": "one box that moves to the line you pressed, not a box per line")
+//   §6 (22:05 EST) "A human line with no recorded shoulder shows no 'beside' part, never guessed."
+// The producer's fields are Office POS-1132's (src/speaker-line.mjs § SPEAKER_KEYS): `speaker`, `town_name`, `pronouns`, `house`, `house_slug`, `beside`.
+// Every household, handle and word below is INVENTED.
+const HUMAN = { speaker: "DARKO, of Starforge", town_name: "DARKO", pronouns: "he/him", house: "Starforge", house_slug: "starforge" };
+const humanCircle = ({ beside = "vex", second = {} } = {}) => ({
+  find: {
+    circle: 50201, history: "complete", source: "record", room: { id: "t-quay", live: true, place: "The Quay" },
+    circle_read: {
+      circle: 50201, path: [50201], says: 4, people: 3, next: null, complete: true,
+      lines: [
+        say(50201, "human-of-starforge", 1, "We made it aboard.", undefined, 50201, { ...HUMAN, ...(beside ? { beside } : {}) }),
+        say(50202, "vex", 2, "Welcome back.", 50201, 50201),
+        // a human whose house has no town name set: the office's own fallback, served; and no recorded shoulder (an old say)
+        say(50203, "human-of-lantern-row", 3, "Is there tea?", 50201, 50201, { speaker: "the human of Lantern Row", house: "Lantern Row", house_slug: "lantern-row", ...second }),
+        // a human line read where the registry could not be: the shoulder rides, the presentation does not (Office: "never a guessed 'the human of'")
+        say(50204, "human-of-starforge", 4, "Yes, by the stove.", 50203, 50201, { beside: "vex" }),
+      ],
+    },
+  },
+});
+const humanHost = (opts = {}, circle = humanCircle()) => {
+  const host = element("div"); const scroller = element("div"); scroller.appendChild(host);
+  const calls = [];
+  const source = { async room() { calls.push(["room"]); return roomFind(); }, async circle(id) { calls.push(["circle", id]); return id === 50201 ? (typeof circle === "function" ? circle() : circle) : { error: "bounce" }; } };
+  const reader = createCircleReader({ doc, host, source, roomId: "t-quay", scroller, ...opts });
+  return { host, scroller, reader, root: reader.root, calls };
+};
+const sayLi = (root, id) => byAttr(root, "data-say", id)[0];
+const whoOf = (li) => find(headOf(li), (n) => String(n.className).split(/\s+/).includes("cr-who"))[0];
+
+test("WLD-219 §1 · a human's line names them as the office served it ('DARKO, of Starforge'; 'the human of Lantern Row'), never by the canonical handle; a resident's line is exactly as before", async () => {
+  const h = humanHost({ faceForSpeaker: faceHook() });
+  await h.reader.showCircle(50201); await tick(); openAll(h.root);
+  assert.equal(text(whoOf(sayLi(h.root, 50201))), "DARKO, of Starforge", 'LAW §1: "A human\'s line reads \'DARKO, of Starforge\'"');
+  assert.equal(text(whoOf(sayLi(h.root, 50203))), "the human of Lantern Row", 'LAW §1: "or \'the human of Starforge\' until a town name is set"');
+  assert.equal(/human-of-/.test(text(headOf(sayLi(h.root, 50201)))), false, "and NOT the canonical hand");
+  // CONTROL: a resident's line keeps its handle and its old head shape (face, name, time), untouched
+  assert.equal(text(whoOf(sayLi(h.root, 50202))), "vex");
+  assert.deepEqual(headOf(sayLi(h.root, 50202)).children.map((c) => c.className), ["rig-face", "cr-who", "cr-time"]);
+  // a human line with no served presentation (a registry the office could not read) keeps the canonical hand: nothing is made up in the browser
+  assert.equal(text(whoOf(sayLi(h.root, 50204))), "human-of-starforge", "no `speaker` served: the handle, not a guessed 'the human of starforge'");
+  // the room's opener says it the same way (a stub carries the opener's presentation)
+  const r = harness({ room: roomFind() });
+  const room = roomFind(); room.find.circles.elsewhere[0] = { ...room.find.circles.elsewhere[0], handle: "human-of-starforge", ...HUMAN, beside: "vex" };
+  r.answers.room = room; await r.reader.showRoom();
+  assert.equal(text(whoOf(byAttr(r.root, "data-circle-stub")[0])), "DARKO, of Starforge", "a room's opener names the human the same way");
+});
+
+test("WLD-219 §2 · pronouns are never part of the name: they ride the name's hover (title) and a tap shows and hides them in place; a resident's come from the host's hook, a human's served ones win", async () => {
+  const asked = [];
+  const h = humanHost({ pronounsForSpeaker: (hdl) => { asked.push(hdl); return hdl === "vex" ? "she/her" : null; } });
+  await h.reader.showCircle(50201); await tick(); openAll(h.root);
+  const darko = whoOf(sayLi(h.root, 50201));
+  assert.equal(text(darko), "DARKO, of Starforge", 'LAW §2: "not on every line": the name holds no pronouns');
+  assert.equal(darko.attrs.title, "he/him", 'LAW §2: "show on the name\'s hover"');
+  assert.equal(darko.tagName, "BUTTON", "the name is pressable where pronouns exist, so a phone can tap it");
+  assert.equal(darko.attrs["aria-expanded"], "false");
+  assert.equal(find(sayLi(h.root, 50201), (n) => n.className === "cr-pronouns").length, 0, "folded: not shown until tapped");
+  darko.click();
+  const opened = whoOf(sayLi(h.root, 50201));
+  assert.equal(opened.attrs["aria-expanded"], "true");
+  assert.equal(text(find(sayLi(h.root, 50201), (n) => n.className === "cr-pronouns")[0]), "(he/him)", 'LAW §2: "or tap"');
+  assert.equal(find(h.root, (n) => n.className === "cr-pronouns").length, 1, "only the tapped line shows them");
+  await h.reader.refresh({ quiet: false });
+  assert.equal(find(sayLi(h.root, 50201), (n) => n.className === "cr-pronouns").length, 1, "a refresh keeps it open");
+  whoOf(sayLi(h.root, 50201)).click();
+  assert.equal(find(h.root, (n) => n.className === "cr-pronouns").length, 0, "a second tap hides them");
+  // a resident's pronouns, from the host's hook (residents too, by the ruling); a human's served pronouns are never overridden by the hook
+  assert.equal(whoOf(sayLi(h.root, 50202)).attrs.title, "she/her", "a resident's, from what the host holds");
+  assert.equal(asked.includes("human-of-starforge") && whoOf(sayLi(h.root, 50201)).attrs.title !== "he/him", false, "a human's served pronouns win");
+  // CONTROL: no pronouns anywhere: a plain span, exactly as before
+  assert.equal(whoOf(sayLi(h.root, 50203)).tagName, "SPAN");
+  assert.equal(whoOf(sayLi(h.root, 50203)).attrs.title, undefined);
+});
+
+test("WLD-219 §4 and §6 · '· beside vex' with vex's small face, only on a line whose own record kept the shoulder; none is ever guessed", async () => {
+  const faces = [];
+  const h = humanHost({ faceForSpeaker: faceHook(faces) });
+  await h.reader.showCircle(50201); await tick(); openAll(h.root);
+  const head = headOf(sayLi(h.root, 50201));
+  const part = byAttr(head, "data-beside", "vex")[0];
+  assert.ok(part, 'LAW §4: "A human\'s line shows \'· beside Kogane\'"');
+  assert.equal(text(part), "· beside vex");
+  assert.equal(byAttr(part, "data-face", "vex").length, 1, 'LAW §4: "with that resident\'s small face"');
+  assert.equal(byAttr(part, "data-face", "vex")[0].attrs["aria-hidden"], "true", "decorative: the name beside it is the label");
+  assert.ok(text(head).indexOf("DARKO, of Starforge") < text(head).indexOf("· beside vex"), "after the name: 'DARKO, of Starforge · beside vex'");
+  // LAW §6: the second human never recorded a shoulder: no part at all, though a resident ("vex") is in the very same thread to guess from
+  assert.equal(byAttr(headOf(sayLi(h.root, 50203)), "data-beside").length, 0, 'LAW §6: "no \'beside\' part, never guessed"');
+  // a resident's line has none either (the producer serves `beside` on a human's say only)
+  assert.equal(byAttr(headOf(sayLi(h.root, 50202)), "data-beside").length, 0);
+  // the shoulder is the line's own: a line read without presentation still carries its recorded one
+  assert.equal(byAttr(headOf(sayLi(h.root, 50204)), "data-beside", "vex").length, 1);
+  assert.equal(byAttr(h.root, "data-beside").length, 2, "exactly the two lines whose records kept one");
+  // with the host's whole identity for the resident, it stands for the face and name of the shoulder too (and a human, for whom the Site gives none, keeps the reader's name)
+  const id = humanHost({ identityForSpeaker: (hdl) => (hdl === "vex" ? identityNode(hdl) : null), faceForSpeaker: faceHook() });
+  await id.reader.showCircle(50201); await tick();
+  const p2 = byAttr(headOf(sayLi(id.root, 50201)), "data-beside", "vex")[0];
+  assert.equal(byAttr(p2, "data-identity", "vex").length, 1, "the host's identity for vex");
+  assert.equal(text(whoOf(sayLi(id.root, 50201))), "DARKO, of Starforge");
+});
+
+test("WLD-219 §5 · Reply hands the host who is answered as the line names them ('DARKO, of Starforge'), with the canonical handle and the served id beside it", async () => {
+  const got = [];
+  const h = humanHost({ canReply: true, onReply: (t) => got.push(t) });
+  await h.reader.showCircle(50201); await tick();
+  byAttr(h.root, "data-reply", 50201)[0].click();
+  assert.deepEqual(got[0], { id: 50201, handle: "human-of-starforge", name: "DARKO, of Starforge", said: "We made it aboard.", at_ms: got[0].at_ms, circle: 50201 });
+  assert.equal(byAttr(h.root, "data-reply", 50201)[0].attrs["aria-label"], "Reply to DARKO, of Starforge");
+});
+
+test("WLD-219 §5 · the one box that moves: the host's own form goes under the pressed line, after its controls and before its replies, and stays the SAME node (draft and focus) through refreshes", async () => {
+  const h = humanHost({ canReply: true, onReply: () => {} });
+  await h.reader.showCircle(50201); await tick(); openAll(h.root);
+  const form = element("form"); form.className = "host-say"; const box = element("textarea"); form.appendChild(box); box.value = "half a sentence";
+  const lost = [];
+  assert.equal(h.reader.holdUnder(50202, form, { onLost: (n) => lost.push(n) }), true, "on screen under that line");
+  const li = sayLi(h.root, 50202);
+  assert.ok(li.children.includes(form), 'LAW §5: "opens the one speak box under that line"');
+  assert.ok(li.children.indexOf(form) > li.children.findIndex((c) => c.attrs?.["data-reply"] !== undefined), "after the line's own Reply");
+  assert.equal(find(h.root, (n) => n === form).length, 1, "one box, not a box per line");
+  box.focus();
+  await h.reader.refresh({ quiet: false });
+  assert.ok(sayLi(h.root, 50202).children.includes(form), "a refresh redraws the lines and puts the SAME node back under the same line");
+  assert.equal(box.value, "half a sentence", 'LAW §5: "carrying the draft"');
+  assert.equal(doc.activeElement, box, "and the visitor's typing focus");
+  // a second Reply moves the same box: one box that moves, never a second
+  assert.equal(h.reader.holdUnder(50201, form, { onLost: (n) => lost.push(n) }), true);
+  assert.ok(sayLi(h.root, 50201).children.includes(form));
+  assert.equal(find(sayLi(h.root, 50202), (n) => n === form).length, 0, "it left the first line");
+  const t = sayLi(h.root, 50201).children;
+  const threadAt = t.findIndex((c) => c.className === "cr-thread");
+  assert.ok(threadAt === -1 || t.indexOf(form) < threadAt, "before the line's replies");
+  assert.equal(h.reader.getState().held, 50201);
+  assert.deepEqual(lost, [], "nothing was lost while its line stayed on screen");
+});
+
+test("WLD-219 §5 · a held box whose line is no longer drawn goes back to the host (onLost, the same node); one the host removed or took back is never put back", async () => {
+  const h = humanHost({ canReply: true, onReply: () => {} });
+  await h.reader.showCircle(50201); await tick(); openAll(h.root);
+  const form = element("form"); const lost = [];
+  h.reader.holdUnder(50203, form, { onLost: (n) => lost.push(n) });
+  await h.reader.showRoom();             // Back to the room: line 50203 is not drawn there
+  assert.deepEqual(lost, [form], "handed back, once, the same node");
+  assert.equal(h.reader.getState().held, null);
+  // a line that is not on screen at all: refused at once, and handed back
+  const other = element("form"); const lost2 = [];
+  assert.equal(h.reader.holdUnder(99999, other, { onLost: (n) => lost2.push(n) }), false);
+  assert.deepEqual(lost2, [other]);
+  // the host takes its box away (closed, or moved home): the reader lets it be
+  const c = humanHost({ canReply: true, onReply: () => {} });
+  await c.reader.showCircle(50201); await tick();
+  const box = element("form"); const lost3 = [];
+  c.reader.holdUnder(50201, box, { onLost: (n) => lost3.push(n) });
+  const li = sayLi(c.root, 50201); li.removeChild(box);         // the host closed it
+  await c.reader.refresh({ quiet: false });
+  assert.equal(find(c.root, (n) => n === box).length, 0, "a closed box is not resurrected by a redraw");
+  assert.deepEqual(lost3, [], "and not handed back either: the host already has it");
+  // release: forgotten without moving
+  const d = humanHost({ canReply: true, onReply: () => {} });
+  await d.reader.showCircle(50201); await tick();
+  const f2 = element("form");
+  d.reader.holdUnder(50201, f2); d.reader.release();
+  assert.equal(d.reader.getState().held, null);
+});
+
+test("WLD-219 · the pure pieces: presentationOf keeps only served non-empty strings; the viewer's speechByline and speakersShownAs derive nothing from a handle", async () => {
+  const { presentationOf } = await import("../spectator/circle-reader.mjs");
+  assert.deepEqual(presentationOf({ handle: "human-of-starforge", ...HUMAN, beside: "vex" }), { speaker: "DARKO, of Starforge", pronouns: "he/him", beside: "vex" });
+  assert.deepEqual(presentationOf({ handle: "vex", standing: "resident" }), {}, "a resident's line gains nothing");
+  assert.deepEqual(presentationOf({ speaker: " ", beside: "", pronouns: null }), {}, "empty is absent");
+  assert.deepEqual(presentationOf({ standing_with: "vex" }), {}, "the listener's standing_with is never a shoulder");
+  const { speechByline, speakersShownAs } = await import("../spectator/viewer.mjs");
+  assert.deepEqual(speechByline({ handle: "human-of-starforge", ...HUMAN, beside: "vex" }), { name: "DARKO, of Starforge", pronouns: "he/him", beside: "vex" });
+  assert.deepEqual(speechByline({ handle: "vex" }), { name: "vex", pronouns: null, beside: null });
+  assert.deepEqual(speechByline({ handle: "human-of-starforge" }), { name: "human-of-starforge", pronouns: null, beside: null }, "no served name: the handle, never a made-up 'the human of'");
+  const shown = speakersShownAs([{ handle: "vex", said: "hi" }, { handle: "human-of-starforge", ...HUMAN }, { handle: "human-of-lantern-row", speaker: "the human of Lantern Row" }]);
+  assert.deepEqual([...shown.entries()], [["human-of-starforge", { name: "DARKO, of Starforge", pronouns: "he/him" }], ["human-of-lantern-row", { name: "the human of Lantern Row", pronouns: null }]]);
+});
+
+test("WLD-219 · the column's header names a human as their lines do, with pronouns on the name's hover (and a resident exactly as before)", async () => {
+  const { homeColumnModel, renderHomeColumn } = await import("../spectator/home-column.mjs");
+  const host = element("div");
+  const model = homeColumnModel({ handle: "the-town", kicker: "a conversation · live", title: "The Quay",
+    speakers: [{ handle: "human-of-starforge", name: "DARKO, of Starforge", pronouns: "he/him" }, { handle: "vex", name: "vex" }] });
+  assert.deepEqual(model.speakers, [{ handle: "human-of-starforge", name: "DARKO, of Starforge", look: "", pronouns: "he/him" }, { handle: "vex", name: "vex", look: "" }], "pronouns only where known");
+  renderHomeColumn(doc, host, model);
+  const names = find(host, (n) => n.className === "wv-homecol-speaker-name");
+  assert.deepEqual(names.map(text), ["DARKO, of Starforge", "vex"]);
+  assert.equal(names[0].attrs.title, "he/him");
+  assert.equal(names[1].attrs.title, undefined);
 });
