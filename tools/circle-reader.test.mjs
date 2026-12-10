@@ -2423,6 +2423,24 @@ test("WLD-219 §3, §7 and §8 · the box's words: 'Speaking beside Kogane, in t
   assert.equal(shoulderInRoom({ read: read({ x: 400, y: 300 }), roomVoices: room, earshotM: null }), null, "no earshot known: say nothing, the office's answer stands");
   assert.equal(shoulderInRoom({ read: read(null), roomVoices: room, earshotM: 60 }), null, "no standpoint: say nothing");
   assert.equal(shoulderInRoom({ read: read({ x: 400, y: 300 }), roomVoices: [{ id: 1 }], earshotM: 60 }), null, "no positions served: say nothing");
+  // FIX ROUND (the independent review of 61f8d053): distance alone can't say "isn't in this room" in two rooms the office takes the reply in.
+  // FALSIFIER 1, a conversation aboard a vessel: the office counts `v.aboard && here.aboard` as in the room at any distance (voices.mjs openConversationAt);
+  // each voice keeps where the vessel was when it spoke, so a resident aboard now, 400 m on, is beyond earshot of every voice and IS in the room.
+  const deck = { aboard: true, voices: [{ id: 1, x: 1000, y: 0 }, { id: 2, x: 1050, y: 0 }] };
+  const aboardNow = { you: { at: { x: 1450, y: 0 }, here: "aboard the Mail Boat" }, heard: [] };
+  assert.equal(shoulderInRoom({ read: aboardNow, roomVoices: deck.voices, thread: deck, earshotM: 60 }), null, 'LAW §8 + the office: aboard a vessel the reply is taken at any distance, so the box must not say "isn\'t in this room"');
+  // CONTROL, the same thread not aboard: distance decides, and says false (so the rule above is the only thing that moved the answer)
+  assert.equal(shoulderInRoom({ read: aboardNow, roomVoices: deck.voices, thread: { aboard: false, voices: deck.voices }, earshotM: 60 }), false, "control: an on-ground thread 400 m off is false");
+  // CONTROL: aboard AND within earshot of a shown voice is still true (a shown voice that answers true wins)
+  assert.equal(shoulderInRoom({ read: { you: { at: { x: 1020, y: 0 } }, heard: [] }, roomVoices: deck.voices, thread: deck, earshotM: 60 }), true, "control: aboard and near a shown voice is true");
+  // FALSIFIER 2, a room past its page: the feed serves the newest 80 voices (voiceCap) and `voice_count` is the whole room's; a resident within earshot only of an older, unshown voice reads false.
+  const shown = Array.from({ length: 80 }, (_, i) => ({ id: 1000 + i, x: 500, y: 0 }));
+  const atOrigin = { you: { at: { x: 0, y: 0 }, here: "The Quay" }, heard: [] };
+  assert.equal(shoulderInRoom({ read: atOrigin, roomVoices: shown, thread: { voices: shown, voice_count: 120 }, earshotM: 60 }), null, 'LAW §8: more voices than the feed served: the near one may be unshown, so say nothing');
+  // CONTROL: the same 80 voices with voice_count 80 is the whole room: false
+  assert.equal(shoulderInRoom({ read: atOrigin, roomVoices: shown, thread: { voices: shown, voice_count: 80 }, earshotM: 60 }), false, "control: every voice served and all far: false");
+  // CONTROL: no thread passed at all keeps the old answer (distance alone)
+  assert.equal(shoulderInRoom({ read: atOrigin, roomVoices: shown, earshotM: 60 }), false, "control: no thread given, distance decides");
 });
 
 // LAW (Jetto's ruling on World #486's review, 2026-12-10): "Opening a box mustn't announce a person in a room." "take the place from the apex's bare read,
@@ -2457,5 +2475,7 @@ test("WLD-219 · the box's wiring in mountViewer (SOURCE PINS, the weakest instr
   assert.match(send, /rendered = env\.refused\n\s*\? \{ kind: "refusal", text: env\.refused/, "a refused envelope is shown and never sent");
   const clear = SRC.slice(SRC.indexOf("function renderReplyTarget"), SRC.indexOf("function sayBoxHome"));
   assert.match(clear, /if \(!onPhone\(\)\) sayBoxHome\(sheet\);/, "Clear on a phone keeps the box and its draft in view (the rail is hidden there)");
+  const ask = SRC.slice(SRC.indexOf("async function askShoulder"), SRC.indexOf("function openSayBox()"));
+  assert.match(ask, /shoulderInRoom\(\{ read, roomVoices: roomThread\?\.voices \?\? \[\], thread: roomThread, earshotM/, "the room note is asked with the whole served thread (aboard, voice_count), not only its voices");
   assert.match(SRC, /async function apexAct\(action, args = \{\}, handle = state\.handle, extra = \{\}\) \{\n\s*const body = \{ do: action, [^\n]*\.\.\.extra \};/, "apexAct puts as/beside beside do");
 });

@@ -883,15 +883,6 @@ export function shoulderWords({ name = "", place = null, atOrigin = false } = {}
 export const atTheOrigin = (where) => Number(where?.x) === 0 && Number(where?.y) === 0 && where?.x !== undefined && where?.y !== undefined;
 
 /**
- * Point 8: can the chosen resident be heard in the conversation being replied to? From the bare read beside them (`GET /world/apex?handle=…&read_shape=v2`,
- * which hears through the office's shared ear and MARKS NO ONE PRESENT; Office world-apex.mjs § HEARD) and the replied room's own served voices, by the
- * rule the office's conversations feed gives a listener ("anchor a listener on the ground by distance from those": each voice's own x, y):
- *   true   a say they hear is one of this room's (its id), or they stand within earshot of one of this room's voices;
- *   false  they stand beyond earshot of every one of them;
- *   null   either side does not say (no standpoint, no positions, no earshot): the box says nothing, and the office's own answer to the send stands.
- * PURE. `read` is the v2 bare read; `roomVoices` the room's served voices ({ id?, x, y }); `earshotM` the office's earshot in metres.
- */
-/**
  * The one request the box makes before a send, to say where the chosen resident stands (points 3, 7, 8): the apex's BARE READ beside them, a GET with no
  * act and no body. A read writes nothing: no say, no listen, so nobody is marked present for opening a box (WLD-219 review, Jetto's ruling 2026-12-10). PURE.
  */
@@ -903,7 +894,19 @@ export function writesPresence(req) {
   return !req || String(req.method ?? "GET").toUpperCase() !== "GET" || req.body?.do === "say" || /[?&]do=say\b/.test(String(req.path ?? ""));
 }
 const earshotOf = (d) => { const v = d != null && typeof d === "object" ? (d.value ?? d.default) : d; const n = Number(v); return v != null && v !== "" && Number.isFinite(n) && n > 0 ? n : null; };
-export function shoulderInRoom({ read = null, roomVoices = [], earshotM = null } = {}) {
+/**
+ * Point 8: can the chosen resident be heard in the conversation being replied to? From the bare read beside them (`GET /world/apex?handle=…&read_shape=v2`,
+ * which hears through the office's shared ear and MARKS NO ONE PRESENT; Office world-apex.mjs § HEARD) and the replied room's own served voices, by the
+ * rule the office's conversations feed gives a listener ("anchor a listener on the ground by distance from those": each voice's own x, y):
+ *   true   a say they hear is one of this room's (its id), or they stand within earshot of one of this room's voices;
+ *   false  they stand beyond earshot of every voice the room served, AND the served voices are the whole room on the ground;
+ *   null   either side does not say (no standpoint, no positions, no earshot), or distance can't decide: the box says nothing, and the office's own answer
+ *          to the send stands. Distance can't decide in a conversation aboard a vessel (the office counts everyone aboard as in the room, at any distance:
+ *          voices.mjs openConversationAt, `v.aboard && here.aboard`), nor when the room has more voices (`voice_count`) than the feed served.
+ * PURE. `read` is the v2 bare read; `roomVoices` the room's served voices ({ id?, x, y }); `thread` the room's served thread ({ aboard?, voice_count? });
+ * `earshotM` the office's earshot in metres.
+ */
+export function shoulderInRoom({ read = null, roomVoices = [], thread = null, earshotM = null } = {}) {
   const voices = Array.isArray(roomVoices) ? roomVoices : [];
   const ids = new Set(voices.filter((v) => v?.id != null).map((v) => String(v.id)));
   const heard = Array.isArray(read?.heard) ? read.heard : [];
@@ -912,7 +915,10 @@ export function shoulderInRoom({ read = null, roomVoices = [], earshotM = null }
   const placed = voices.filter((v) => Number.isFinite(Number(v?.x)) && Number.isFinite(Number(v?.y)));
   const reach = Number(earshotM);
   if (!at || !Number.isFinite(Number(at.x)) || !Number.isFinite(Number(at.y)) || !placed.length || !Number.isFinite(reach) || reach <= 0) return null;
-  return placed.some((v) => Math.hypot(Number(v.x) - Number(at.x), Number(v.y) - Number(at.y)) <= reach);
+  if (placed.some((v) => Math.hypot(Number(v.x) - Number(at.x), Number(v.y) - Number(at.y)) <= reach)) return true;
+  if (thread?.aboard === true) return null;                          // aboard: the office counts everyone aboard as in the room, at any distance
+  if (Number(thread?.voice_count) > voices.length) return null;      // a room past its page: the near voice may be one the feed didn't serve
+  return false;
 }
 
 export function summarizeBackers(rows = [], limit = 5) {
@@ -19437,7 +19443,7 @@ export function mountViewer(appEl) {
     $(sheet, ".wv-say-text")?.focus();
   }
 
-  // ── WHO SPEAKS, AND BESIDE WHOM (WLD-219; CORE-122 points 3, 7 and 8; the rules are the pure sayEnvelope / shoulderWords / inThisRoom above) ─────────
+  // ── WHO SPEAKS, AND BESIDE WHOM (WLD-219; CORE-122 points 3, 7 and 8; the rules are the pure sayEnvelope / shoulderWords / shoulderInRoom above) ─────────
   // The sheet's own state, kept with the one sheet as it moves: the voice ("yourself", the default, or the Act-As resident's own) and, for "yourself",
   // the resident spoken beside (the Act-As one until switched). A sheet opened fresh starts at those defaults again.
   let sayVoice = SAY_VOICE.HUMAN;
@@ -19526,7 +19532,8 @@ export function mountViewer(appEl) {
     const roomId = sayReplyTo ? homeColumn.reader?.()?.getState?.()?.roomId : null;
     const { dials: sayDials } = dialOf({ dials: currentReadDials(), marks: byId }, SAY_CLASS_ID);   // the say class's dials, read as sayNote reads them
     const earshotM = sayDials?.earshot_m ?? convoMeta?.earshot_m ?? null;
-    const same = !refused && roomId ? shoulderInRoom({ read, roomVoices: convoThreadById(String(roomId))?.voices ?? [], earshotM: earshotOf(earshotM) }) : null;
+    const roomThread = roomId ? convoThreadById(String(roomId)) : null;
+    const same = !refused && roomId ? shoulderInRoom({ read, roomVoices: roomThread?.voices ?? [], thread: roomThread, earshotM: earshotOf(earshotM) }) : null;
     note.hidden = same !== false;
     note.textContent = same === false ? `${residentName(beside)} isn't in this room.` : "";
   }
