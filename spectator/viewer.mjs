@@ -19524,7 +19524,8 @@ export function mountViewer(appEl) {
     const note = $(sheet, ".wv-say-roomnote");
     if (!note) return;
     const roomId = sayReplyTo ? homeColumn.reader?.()?.getState?.()?.roomId : null;
-    const earshotM = dialOf({ dials: currentReadDials(), marks: byId }, SAY_CLASS_ID).dials?.earshot_m ?? convoMeta?.earshot_m ?? null;
+    const { dials: sayDials } = dialOf({ dials: currentReadDials(), marks: byId }, SAY_CLASS_ID);   // the say class's dials, read as sayNote reads them
+    const earshotM = sayDials?.earshot_m ?? convoMeta?.earshot_m ?? null;
     const same = !refused && roomId ? shoulderInRoom({ read, roomVoices: convoThreadById(String(roomId))?.voices ?? [], earshotM: earshotOf(earshotM) }) : null;
     note.hidden = same !== false;
     note.textContent = same === false ? `${residentName(beside)} isn't in this room.` : "";
