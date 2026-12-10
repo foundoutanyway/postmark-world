@@ -197,8 +197,11 @@ const STATEMENT_OF = "'s statement";
  *  A named crumb also carries its speaker's `handle` (WLD-256), so a host's whole identity can stand where the handle stands in `label`; `label` is unchanged. */
 export function crumbsOf(path, known) {
   return arr(path).filter(isId).map((id) => {
+    // WLD-219: a known say is a handle, or { handle, name } where `name` is how its line names the speaker (a human's served presentation)
     const hit = known.get(String(id));
-    return { id, label: hit ? `${hit}${STATEMENT_OF}` : READER_WORDS.earlier, named: !!hit, handle: hit || null };
+    const handle = typeof hit === "string" ? hit : s(hit?.handle);
+    const name = typeof hit === "string" ? hit : s(hit?.name) || handle;
+    return { id, label: handle ? `${name}${STATEMENT_OF}` : READER_WORDS.earlier, named: !!handle, handle: handle || null };
   });
 }
 
@@ -211,7 +214,7 @@ export function modelOfCircle(envelope) {
   const context = arr(read.context);
   const history = ["complete", "folded", "unavailable"].includes(find.history) ? find.history : null;
   const known = new Map();
-  for (const l of [...context, ...lines]) if (isId(l?.id) && l.handle) known.set(String(l.id), s(l.handle));
+  for (const l of [...context, ...lines]) if (isId(l?.id) && l.handle) known.set(String(l.id), { handle: s(l.handle), name: presentationOf(l).speaker ?? s(l.handle) });
   const sparks = find.sparks && typeof find.sparks === "object" ? { on: arr(find.sparks.on), below: arr(find.sparks.below) } : null;
   return {
     kind: "circle",

@@ -19597,7 +19597,7 @@ export function mountViewer(appEl) {
       heard.hidden = !rendered.voices.length;
       // WLD-219: who said each, as the office says it (a human's ruled name, pronouns on its hover, "· beside" only when the line kept the shoulder)
       heard.innerHTML = rendered.voices.slice(-6).map((v) => { const by = speechByline(v);
-        return `<p class="wv-say-voice"><b${by.pronouns ? ` title="${esc(by.pronouns)}"` : ""}>${esc(by.name)}</b>${by.beside ? ` <span class="wv-quiet">· beside ${esc(by.beside)}</span>` : ""} <span class="wv-quiet">${esc(v.distance ?? "")} · ${esc(v.ago ?? "")}</span><br>${esc(v.said ?? "")}</p>`; }).join("");
+        return `<p class="wv-say-voice"><b${by.pronouns ? ` title="${esc(by.pronouns)}"` : ""}>${esc(by.name)}</b>${by.beside ? ` <span class="wv-quiet">· beside ${esc(by.beside)} —</span>` : ""} <span class="wv-quiet">${esc(v.distance ?? "")} · ${esc(v.ago ?? "")}</span><br>${esc(v.said ?? "")}</p>`; }).join("");
     }
   }
   // ───────── records this page could not read ─────────

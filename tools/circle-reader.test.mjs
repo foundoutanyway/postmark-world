@@ -2215,6 +2215,10 @@ test("WLD-219 §1 · a human's line names them as the office served it ('DARKO, 
   // a human line with no served presentation (a registry the office could not read) keeps the canonical hand: nothing is made up in the browser
   assert.equal(text(whoOf(sayLi(h.root, 50204))), "human-of-starforge", "no `speaker` served: the handle, not a guessed 'the human of starforge'");
   // the room's opener says it the same way (a stub carries the opener's presentation)
+  // the circle's title and its current crumb name the human the same way ("Mara, of …'s statement"), not by the hand
+  assert.equal(text(byAttr(h.root, "data-key", "circle-title")[0]), "DARKO, of Starforge's statement", "the circle's generated title");
+  const { crumbsOf } = await import("../spectator/circle-reader.mjs");
+  assert.deepEqual(crumbsOf([1, 2], new Map([["1", "pica"]])), [{ id: 1, label: "pica's statement", named: true, handle: "pica" }, { id: 2, label: READER_WORDS.earlier, named: false, handle: null }], "a plain handle, as before");
   const r = harness({ room: roomFind() });
   const room = roomFind(); room.find.circles.elsewhere[0] = { ...room.find.circles.elsewhere[0], handle: "human-of-starforge", ...HUMAN, beside: "vex" };
   r.answers.room = room; await r.reader.showRoom();
