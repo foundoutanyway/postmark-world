@@ -859,30 +859,60 @@ export function sayEnvelope({ voice = SAY_VOICE.HUMAN, text = "", replyTo = null
   const args = { ...(text ? { text } : {}), ...(replyTo !== null && replyTo !== undefined ? { reply_to: replyTo } : {}) };
   if (voice !== SAY_VOICE.HUMAN) return { args, handle: actAs || null, extra: {} };
   const shoulder = String(beside || actAs || "").trim() || null;
-  return { args, handle: shoulder, extra: { as: "human", ...(shoulder ? { beside: shoulder } : {}) } };
+  // no resident to stand beside (none chosen and no Act As): REFUSED here, never sent without one (the office would pick, which is town 4780)
+  if (!shoulder) return { args, handle: null, extra: null, refused: "choose one of your residents to speak beside first — nothing was sent" };
+  return { args, handle: shoulder, extra: { as: "human", beside: shoulder } };
 }
 
-/** "Speaking beside Kogane, in the Swallets" · "… at the Origin" (point 7) · "Speaking beside Kogane" while the place is not yet known. PURE. */
+/**
+ * "Speaking beside Kogane, in the Swallets" · "… at the Origin" (point 7) · "Speaking beside Kogane" while the place is not yet known. PURE.
+ * The place is the office's own place words (office src/world.mjs § placeWords): a nest of names ("The Snug, the Swallets") reads "in …"; "near …" and
+ * "aboard …" are kept as the office says them; "open ground" reads "on open ground". The SAME words as the Site's Conversations box (UI-9), agreed between
+ * the two lanes on 2026-12-10.
+ */
 export function shoulderWords({ name = "", place = null, atOrigin = false } = {}) {
   const who = String(name ?? "").trim();
   if (!who) return "";
   if (atOrigin) return `Speaking beside ${who}, at the Origin`;
   const where = String(place ?? "").trim();
-  return where ? `Speaking beside ${who}, in ${where}` : `Speaking beside ${who}`;
+  if (!where) return `Speaking beside ${who}`;
+  const worded = /^(near|aboard) /.test(where) ? where : where === "open ground" ? "on open ground" : `in ${where}`;
+  return `Speaking beside ${who}, ${worded}`;
 }
+/** Point 7: the office stood the voice at the Origin, {0,0} where the ferry lands (a listen's `where`). PURE. */
+export const atTheOrigin = (where) => Number(where?.x) === 0 && Number(where?.y) === 0 && where?.x !== undefined && where?.y !== undefined;
 
 /**
- * Point 8: can the chosen resident be heard in the conversation being replied to? From served values only: the conversation the office says is open
- * where they stand (a listen's `conversation.started`, "… (2026-11-14T20:01:00.000Z)") against the replied room's own `started`. true / false, or null
- * when either side does not say (then the box says nothing and the office's own answer stands). A listen with no open conversation at all is false.
+ * Point 8: can the chosen resident be heard in the conversation being replied to? From the bare read beside them (`GET /world/apex?handle=…&read_shape=v2`,
+ * which hears through the office's shared ear and MARKS NO ONE PRESENT; Office world-apex.mjs § HEARD) and the replied room's own served voices, by the
+ * rule the office's conversations feed gives a listener ("anchor a listener on the ground by distance from those": each voice's own x, y):
+ *   true   a say they hear is one of this room's (its id), or they stand within earshot of one of this room's voices;
+ *   false  they stand beyond earshot of every one of them;
+ *   null   either side does not say (no standpoint, no positions, no earshot): the box says nothing, and the office's own answer to the send stands.
+ * PURE. `read` is the v2 bare read; `roomVoices` the room's served voices ({ id?, x, y }); `earshotM` the office's earshot in metres.
  */
-export function inThisRoom(heard, roomStarted) {
-  const room = Date.parse(String(roomStarted ?? ""));
-  if (!Number.isFinite(room) || !heard || typeof heard !== "object") return null;
-  if (!heard.conversation) return false;
-  const m = /\((\d{4}-\d{2}-\d{2}T[^)]+)\)\s*$/.exec(String(heard.conversation.started ?? ""));
-  const at = m ? Date.parse(m[1]) : NaN;
-  return Number.isFinite(at) ? at === room : null;
+/**
+ * The one request the box makes before a send, to say where the chosen resident stands (points 3, 7, 8): the apex's BARE READ beside them, a GET with no
+ * act and no body. A read writes nothing: no say, no listen, so nobody is marked present for opening a box (WLD-219 review, Jetto's ruling 2026-12-10). PURE.
+ */
+export function shoulderReadRequest(beside) {
+  return { method: "GET", path: `/world/apex?handle=${encodeURIComponent(String(beside ?? ""))}&read_shape=v2` };
+}
+/** Would this office request write presence? Anything but a GET does, and so does any request naming the say act (a listen is presence). PURE. */
+export function writesPresence(req) {
+  return !req || String(req.method ?? "GET").toUpperCase() !== "GET" || req.body?.do === "say" || /[?&]do=say\b/.test(String(req.path ?? ""));
+}
+const earshotOf = (d) => { const v = d != null && typeof d === "object" ? (d.value ?? d.default) : d; const n = Number(v); return v != null && v !== "" && Number.isFinite(n) && n > 0 ? n : null; };
+export function shoulderInRoom({ read = null, roomVoices = [], earshotM = null } = {}) {
+  const voices = Array.isArray(roomVoices) ? roomVoices : [];
+  const ids = new Set(voices.filter((v) => v?.id != null).map((v) => String(v.id)));
+  const heard = Array.isArray(read?.heard) ? read.heard : [];
+  if (heard.some((h) => h?.id != null && ids.has(String(h.id)))) return true;
+  const at = read?.you?.at;
+  const placed = voices.filter((v) => Number.isFinite(Number(v?.x)) && Number.isFinite(Number(v?.y)));
+  const reach = Number(earshotM);
+  if (!at || !Number.isFinite(Number(at.x)) || !Number.isFinite(Number(at.y)) || !placed.length || !Number.isFinite(reach) || reach <= 0) return null;
+  return placed.some((v) => Math.hypot(Number(v.x) - Number(at.x), Number(v.y) - Number(at.y)) <= reach);
 }
 
 export function summarizeBackers(rows = [], limit = 5) {
@@ -19376,7 +19406,8 @@ export function mountViewer(appEl) {
     clearBtn.className = "wv-say-reply-clear";
     clearBtn.setAttribute("aria-label", "stop replying to this say");
     clearBtn.textContent = "Clear";
-    clearBtn.addEventListener("click", () => { sayReplyTo = null; renderReplyTarget(sheet); sayBoxHome(sheet); $(sheet, ".wv-say-text")?.focus(); });
+    // Clear stops replying. On a desktop the box goes home to the rail; on a phone the rail is not shown, so the box and its draft stay where they are, in view
+    clearBtn.addEventListener("click", () => { sayReplyTo = null; renderReplyTarget(sheet); if (!onPhone()) sayBoxHome(sheet); renderSayVoice(sheet); $(sheet, ".wv-say-text")?.focus(); });
     row.appendChild(words);
     row.appendChild(clearBtn);
   }
@@ -19449,7 +19480,7 @@ export function mountViewer(appEl) {
     shoulder.appendChild(speakerFaceEl(document, { name: f.name, monogram: f.monogram, color: f.color, picture: f.avatar ?? null }, (u) => markImagePath({ image: u })));
     const words = document.createElement("span");
     words.className = "wv-say-shoulder-words";
-    words.textContent = shoulderWords({ name: residentName(sayBeside), atOrigin: (walkState.byMail ?? []).includes(sayBeside) });
+    words.textContent = shoulderWords({ name: residentName(sayBeside) });   // the place follows from the office's read (askShoulder), never guessed here
     shoulder.appendChild(words);
     if (myResidents().length > 1) {
       const pick = document.createElement("select");
@@ -19465,35 +19496,38 @@ export function mountViewer(appEl) {
     askShoulder(sheet);
   }
   /**
-   * Shown before sending, in the office's own words: where the chosen resident stands (`where.place`), and whether they can be heard in the conversation
-   * being replied to (point 8). The ask is the office's existing disclosure for a human's box, a listen with no words beside that resident (it speaks
-   * nothing; Office POS-1132: "A no-text human listen … returns standing_with and where"). A refusal is shown as served.
+   * Shown before sending, in the office's own words: where the chosen resident stands, and whether they can be heard in the conversation being replied to
+   * (point 8). The ask is a READ and writes nothing: the apex's bare read beside that resident (`read_shape: "v2"`: `you.here` is the office's place words,
+   * `you.at` the standpoint, `heard` the shared ear's last sounds, which marks no one present; Office world-apex.mjs § HEARD). Until WLD-219's review this was
+   * a wordless listen, and a listen is presence: it put the human in that room's listeners for fifteen minutes just for opening the box. A refused read says
+   * so, and names no place.
    */
   async function askShoulder(sheet) {
     const mine = ++shoulderAsk;
     const beside = sayBeside;
     if (!beside) return;
-    const env = sayEnvelope({ voice: SAY_VOICE.HUMAN, beside, actAs: state.handle });
-    let heard = null;
+    let read = null;
     try {
-      const r = await officeCall("/world/apex", { method: "POST", body: { do: "say", ...(env.handle ? { handle: env.handle } : {}), ...env.extra } });
-      heard = r.body?.result ?? r.body ?? null;
-    } catch { heard = null; }
+      const ask = shoulderReadRequest(beside);
+      const r = await fetch(officeUrl(ask.path), { method: ask.method, headers: { accept: "application/json", ...authHeaders() }, credentials: "same-origin" });
+      read = await r.json().catch(() => null);
+      if (!r.ok && read && !read.error) read = { error: "bounce", defect: `the office answered ${r.status}` };
+    } catch { read = null; }
     if (mine !== shoulderAsk || !sheet.isConnected || sayVoice !== SAY_VOICE.HUMAN || sayBeside !== beside) return;
     const words = $(sheet, ".wv-say-shoulder-words");
-    const refused = !heard || heard.error === "bounce" || heard.defect;
+    const refused = !read || read.error || read.defect;
     if (words) {
-      const atOrigin = (walkState.byMail ?? []).includes(beside);
       words.textContent = refused
-        ? `${shoulderWords({ name: residentName(beside), atOrigin })} — ${String(heard?.defect ?? "the office could not say where")}`
-        : shoulderWords({ name: residentName(heard.standing_with ?? beside), place: heard.where?.place ?? null, atOrigin });
+        ? `${shoulderWords({ name: residentName(beside) })} — ${String(read?.defect ?? "the office could not say where")}`   // no place claimed
+        : shoulderWords({ name: residentName(beside), place: read.you?.here ?? null, atOrigin: atTheOrigin(read.you?.at) });
     }
     const note = $(sheet, ".wv-say-roomnote");
     if (!note) return;
     const roomId = sayReplyTo ? homeColumn.reader?.()?.getState?.()?.roomId : null;
-    const same = !refused && roomId ? inThisRoom(heard, convoThreadById(String(roomId))?.started) : null;
+    const earshotM = dialOf({ dials: currentReadDials(), marks: byId }, SAY_CLASS_ID).dials?.earshot_m ?? convoMeta?.earshot_m ?? null;
+    const same = !refused && roomId ? shoulderInRoom({ read, roomVoices: convoThreadById(String(roomId))?.voices ?? [], earshotM: earshotOf(earshotM) }) : null;
     note.hidden = same !== false;
-    note.textContent = same === false ? `${residentName(beside)} isn't in this room` : "";
+    note.textContent = same === false ? `${residentName(beside)} isn't in this room.` : "";
   }
   function openSayBox() {
     const host = $(root, ".wv-actions-host");
@@ -19562,8 +19596,9 @@ export function mountViewer(appEl) {
       // reply_to is ADDITIVE: absent unless a Reply was chosen, and exactly the id the office served on that line. WLD-219: the envelope is sayEnvelope's,
       // so "yourself" always goes out as: "human" with its beside, and the resident's own voice goes out exactly as it always did
       const env = sayEnvelope({ voice: sayVoice, text, replyTo: sayReplyTo ? sayReplyTo.id : null, beside: sayBeside, actAs: state.handle });
-      const response = await apexAct("say", env.args, env.handle, env.extra);
-      rendered = worldSayAnswer(response.body);
+      rendered = env.refused
+        ? { kind: "refusal", text: env.refused, voices: [], listeners: [] }
+        : worldSayAnswer((await apexAct("say", env.args, env.handle, env.extra)).body);
     } catch (error) {
       rendered = { kind: "refusal", text: `the say door could not be reached — ${error.message}`, voices: [], listeners: [] };
     }

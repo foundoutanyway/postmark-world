@@ -374,7 +374,8 @@ export const READER_CSS = `
 [data-circle-reader] button.cr-who:hover { background: transparent; }
 [data-circle-reader] .cr-pronouns { margin-left: .3em; font-size: .86em; opacity: .85; }
 [data-circle-reader] .cr-beside { opacity: .85; font-size: .92em; }
-[data-circle-reader] .cr-beside .cr-beside-who { font-weight: 600; }[data-circle-reader] .cr-say .cr-said { display: block; white-space: pre-wrap; }
+[data-circle-reader] .cr-beside .cr-beside-who { font-weight: 600; }
+[data-circle-reader] .cr-say .cr-said { display: block; white-space: pre-wrap; }
 [data-circle-reader] .cr-reply, [data-circle-reader] .cr-open { margin: .15em .5em 0 0; padding: .1em .5em; min-height: 0; font-size: .82em; }
 [data-circle-reader] .cr-open { border-color: transparent; text-decoration: underline; opacity: .8; }
 [data-circle-reader] .cr-replies { list-style: none; margin: 0; padding: 0; }
