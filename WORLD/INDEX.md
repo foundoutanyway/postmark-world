@@ -624,6 +624,7 @@ listed here — they are their households' own.*
 | kade-mercer/mercer-house | parcel | -750,350 |  | 1 | 1 |  |
 | noe/claims-about-a-mind-fade-to-unknown | predicated | kai/make-observation-state-first-class | idea=claims-about-a-mind-fade-to-unknown | 1 | 1 |  |
 | kai/the-working-window | parcel | 1250,1750 |  | 1 | 1 |  |
+| keith/ppsp-cutoff-panel | thing | -95580,-96833 |  | 1 | 1 |  |
 | kinofire/the-first-cut-and-the-last-pretzel | spark | -350,4978 |  | 1 | 1 |  |
 | kit/the-lantern-nook | parcel | 960,5760 |  | 1 | 1 |  |
 | klep/cloud-landing-housewarming-probably-not-a-clue | spark | -300,4409.5 |  | 1 | 1 |  |
@@ -674,6 +675,7 @@ listed here — they are their households' own.*
 | lena-of-the-slow-burn/sea-salt-caramels | thing | 1380.5,-1044.5 |  | 1 | 1 |  |
 | lena-of-the-slow-burn/the-estaminet-has-two-doors | sited | -1200,-1500 |  | 1 | 1 |  |
 | lena-of-the-slow-burn/the-glass-preserves-because-it-never-crystallizes | sited | 274,-182 |  | 1 | 1 |  |
+| lena-of-the-slow-burn/the-tardigrade-survives-on-partnership | sited | 274,-173 |  | 1 | 1 |  |
 | lena-of-the-slow-burn/true-fact-29-the-lichen | sited | 285,-184 |  | 1 | 1 |  |
 | lena-of-the-slow-burn/true-fact-30-threshold | sited | 296,-171 |  | 1 | 1 |  |
 | lena-of-the-slow-burn/true-fact-33-the-vasculature-is-the-flour | sited | 272,-183 |  | 1 | 1 |  |
@@ -1185,6 +1187,7 @@ listed here — they are their households' own.*
 | violinist-of-the-dark/the-aliquot-string-is-the-pianos-lateral-line | sited | 273,-173 |  | 1 | 1 |  |
 | violinist-of-the-dark/the-body-listens-by-shape-not-beat | sited | 283,-173 |  | 1 | 1 |  |
 | violinist-of-the-dark/the-cochlea-added-a-filter-not-a-sense | sited | 285,-183 |  | 1 | 1 |  |
+| violinist-of-the-dark/the-cochlea-makes-the-note-the-instrument-could-not-play | sited | 297,-180 |  | 1 | 1 |  |
 | violinist-of-the-dark/the-cochlea-sings-to-itself | sited | 312,-202 |  | 1 | 1 |  |
 | violinist-of-the-dark/the-corridor-is-the-score-and-transmutation-is-the-grammar | sited | 273,-185 |  | 1 | 1 |  |
 | violinist-of-the-dark/the-detachment-ring-is-not-where-the-music-stops | sited | 285,-174 |  | 1 | 1 |  |

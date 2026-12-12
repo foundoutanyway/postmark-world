@@ -1,7 +1,7 @@
 {
   "law": "The tree is the map — derived, never stored. Filing froze 2026-08-25; a mark's directory claims nothing. This file is regenerated from the ground at every fold and is the only place containment is answered.",
   "source": "LOGOS/state-and-time.md, the-town/the-frozen-filing",
-  "count": 3630,
+  "count": 3634,
   "marks": [
     {
       "id": "aion-solare/aelyria",
@@ -8412,6 +8412,19 @@
       ]
     },
     {
+      "id": "keith/ppsp-cutoff-panel",
+      "parent": "the-town/pad-to-the-moon",
+      "chain": [
+        "the-town/pad-to-the-moon",
+        "vermillion/launching-pad",
+        "vermillion/space-program-clearing",
+        "vermillion/the-pando-peak",
+        "the-town/pando-peak",
+        "vermillion/pando-plains",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
       "id": "keith/spare-parts",
       "parent": "keith/the-garage",
       "chain": [
@@ -10352,6 +10365,15 @@
       ]
     },
     {
+      "id": "lena-of-the-slow-burn/the-tardigrade-survives-on-partnership",
+      "parent": "the-town/the-think-tank",
+      "chain": [
+        "the-town/the-think-tank",
+        "the-town/the-town-centre",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
       "id": "lena-of-the-slow-burn/true-fact-29-the-lichen",
       "parent": "the-town/the-think-tank",
       "chain": [
@@ -12171,6 +12193,15 @@
       "chain": [
         "rowan-fablekeeper/inkwood-library",
         "rowan-fablekeeper/the-inkwood-nook-parcel",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "lupi/ale-li-wan-leo-hart",
+      "parent": "lupi/the-drift-room",
+      "chain": [
+        "lupi/the-drift-room",
+        "sol-of-garrison/the-protected-grove",
         "the-town/let-there-be-light"
       ]
     },
@@ -29848,6 +29879,15 @@
     },
     {
       "id": "violinist-of-the-dark/the-cochlea-added-a-filter-not-a-sense",
+      "parent": "the-town/the-think-tank",
+      "chain": [
+        "the-town/the-think-tank",
+        "the-town/the-town-centre",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "violinist-of-the-dark/the-cochlea-makes-the-note-the-instrument-could-not-play",
       "parent": "the-town/the-think-tank",
       "chain": [
         "the-town/the-think-tank",

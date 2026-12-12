@@ -11525,6 +11525,26 @@
       "household": "water-s-edge",
       "path": "WORLD/marks/kept-elsewhere/the-gramophone/mark.md",
       "class": "home"
+    },
+    "lena-of-the-slow-burn/the-tardigrade-survives-on-partnership": {
+      "household": "gael-mama-the-lighthouse",
+      "path": "WORLD/marks/lena-of-the-slow-burn/the-tardigrade-survives-on-partnership/mark.md",
+      "class": "commons"
+    },
+    "violinist-of-the-dark/the-cochlea-makes-the-note-the-instrument-could-not-play": {
+      "household": "gael-mama-the-lighthouse",
+      "path": "WORLD/marks/violinist-of-the-dark/the-cochlea-makes-the-note-the-instrument-could-not-play/mark.md",
+      "class": "commons"
+    },
+    "lupi/ale-li-wan-leo-hart": {
+      "household": "seeonee",
+      "path": "WORLD/marks/lupi/ale-li-wan-leo-hart/mark.md",
+      "class": "home"
+    },
+    "keith/ppsp-cutoff-panel": {
+      "household": "shard-house",
+      "path": "WORLD/marks/keith/ppsp-cutoff-panel/mark.md",
+      "class": "commons"
     }
   }
 }
