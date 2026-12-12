@@ -6114,6 +6114,23 @@ export function creatureColumnFields(id, c, read) {
   };
 }
 
+// The states the office names a creature gone by (postmark-office src/creatures-read.mjs § investigateCreature: "gone back
+// into the Mists (<why>)", "ended at its settlement", "faded"). Only these: a word it doesn't name as gone is not guessed gone.
+const CREATURE_GONE_STATE = /^(gone back into the Mists\b|ended\b|faded\b)/;
+/** A creature's column byline (WLD-106): gone, in the office's own words for how it left, or alive while it is. `c` is the
+ *  living row (or null), `read` the page's reading ({ at, inv } or null). The office answers a creature its fold still holds
+ *  with `presence.now.state`, one it has dropped but whose reactions are on record with `presence.now.unavailable`, and one
+ *  with no record at all with a bounce. A gone state outranks a live token (it may be up to a refresh old); a bounce does not. */
+export function creatureByline(c, read) {
+  const inv = read?.inv ?? null;
+  const now = inv?.presence?.now ?? null;
+  if (now?.unavailable) return `gone: ${now.unavailable}`;
+  const state = String(now?.state ?? "").trim();
+  if (CREATURE_GONE_STATE.test(state)) return state;
+  if (inv?.error && !c) return "gone from the record";
+  return "out of the Mists, alive in the record";
+}
+
 /** What a resident carries, in their column: the "carrying" facts (or the placeholder while their hands are being read) and the
  *  relation to the whole things, each a way into its own column. `lines` is residentHoldLines (or handsLines), `looked` whether
  *  the close look has been asked, `nameOf(id)` how a held thing is named, `thingEntry(id)` its `{ id, name }` link. */
@@ -10354,6 +10371,12 @@ export function mountViewer(appEl) {
     const ground = roomGround(room, { image: markImagePath(room) });
     const doc = new DOMParser().parseFromString(ground.svgText, "image/svg+xml");
     const svg = document.importNode(doc.documentElement, true);
+    // the scene is the room's BEFORE mountScene paints (WLD-70): its last act is the first
+    // paint, whose drawMists picks the town's Mists or the room's surround by sceneRoomId.
+    // Set after, that paint laid the town's wall and veil into the room (or the room left
+    // behind, room to room). The townKeep line above still reads the scene being left.
+    sceneRoomId = room.id;
+    sceneRoomSig = roomGroundSignature(room);   // what this ground was baked from (row 80)
     mountScene({
       boxEl, svg, originPx: ground.originPx, mPerPx: ground.mPerPx,
       reattachOverlays: captureKeep(boxEl),
@@ -10364,8 +10387,6 @@ export function mountViewer(appEl) {
       includeMine: false,       // the roof: your marks elsewhere don't follow you in
       placeholderExtents: true, // art-less marks stand in as tinted extents (founder's word)
     });
-    sceneRoomId = room.id;
-    sceneRoomSig = roomGroundSignature(room);   // what this ground was baked from (row 80)
     syncChip();
   }
   function remountTown(boxEl) {
@@ -16465,7 +16486,7 @@ export function mountViewer(appEl) {
       region: inRoom ? "here, in " + markIdentity(room) : where != null ? where.toLocaleString() + " m away" : "",
       leadImage: fields.leadImage,
       door: fields.door,
-      byline: "out of the Mists, alive in the record",
+      byline: creatureByline(c, read),   // gone, and how, when the office says so (WLD-106)
       facts: fields.facts,
       bars: fields.bars,
       icons: fields.icons,

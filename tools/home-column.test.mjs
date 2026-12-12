@@ -30,6 +30,7 @@ import {
   standpointOccupancy, effectiveWeight, kickerOf, markByline, WORLD_ROOT_ID,
   // the shared view builders the closures call since WLD-105 A14 (they stay real in every run below)
   markColumnParts, regionColumnFields, creatureColumnFields, residentColumnParts,
+  creatureByline,   // the creature column's byline since WLD-106
 } from "../spectator/viewer.mjs";
 
 // ── the stand-in ────────────────────────────────────────────────────────────
@@ -874,7 +875,7 @@ function regionViewFor(mark) {
 function creatureViewFor(row) {
   const context = vm.createContext({
     isCreatureId, liveCreatures: new Map([[row.id, row]]), creatureReads: new Map(), loadCreatureReading: () => {},
-    creatureColumnFields, sceneRoomId: null, byId: new Map(), pointInRect: () => false, rect: () => null,
+    creatureColumnFields, creatureByline, sceneRoomId: null, byId: new Map(), pointInRect: () => false, rect: () => null,
     markIdentity: (m) => m.id, isSpectating: () => true, walkState: { walkers: [] }, state: { cam: { x: 0, y: 0 }, handle: null },
   });
   vm.runInContext(bodyOf("creatureColumnView"), context);
