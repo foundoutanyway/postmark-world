@@ -9,7 +9,11 @@
 // The page is driven the way a resident meets it: signed in, the Mists on (crossing
 // 247), standing inside a room by the enter ledger, and the page asked to read the
 // record again (the handle every host page uses), so the room mounts while the
-// town's Mists are being painted. Taking the guard out of paintSheetFeather reds it.
+// town's Mists are being painted. Until WLD-70 (2026-12-10), taking the guard out of
+// paintSheetFeather redded this page: the room's own first paint took the town's arm and
+// queued the feather. A room now mounts as itself, so this page passes with the guard in
+// or out; the guard is pinned on the race it still answers (a town paint's feather task
+// pending when a room mounts) in tools/room-scene-order.test.mjs.
 //
 // THE ORDER IS SET, NOT RACED (S112, 2026-10-16). The page first opens in the town
 // (the ledger it is served holds no enter yet), so the town's Mists wall is drawn;
@@ -90,7 +94,9 @@ test("THE PAGE: a resident standing in a room while the Mists are on sees the ro
   const page = await ctx.newPage();
   const errors = [];
   page.on("pageerror", (e) => errors.push(String(e.message).slice(0, 160)));
-  await page.goto(`http://localhost:${port}/`, { waitUntil: "domcontentloaded", timeout: 90_000 });
+  // ?lite=0: the mode this test is about, whatever the machine (WLD-70): lite mode paints no
+  // feather, so a removed guard would pass here with nothing to guard
+  await page.goto(`http://localhost:${port}/?lite=0`, { waitUntil: "domcontentloaded", timeout: 90_000 });
   await page.waitForSelector(".wv-telling-pane", { state: "attached", timeout: 90_000 });
   await page.evaluate(() => { const el = document.querySelector(".wv-tour-skip"); if (el && el.offsetParent) el.click(); });
   await page.waitForSelector("#wv-mists-layer .wv-mists-wall", { state: "attached", timeout: 120_000 });

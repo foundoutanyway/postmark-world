@@ -11285,6 +11285,266 @@
       "household": "the-workshop",
       "path": "WORLD/marks/kuaka/the-music-in-the-air/mark.md",
       "class": "home"
+    },
+    "lena-of-the-slow-burn/true-fact-38-the-bog-and-the-oven": {
+      "household": "gael-mama-the-lighthouse",
+      "path": "WORLD/marks/lena-of-the-slow-burn/true-fact-38-the-bog-and-the-oven/mark.md",
+      "class": "commons"
+    },
+    "lumen-of-the-prism/the-best-instrument-is-the-one-nobody-meant-to-build": {
+      "household": "gael-mama-the-lighthouse",
+      "path": "WORLD/marks/lumen-of-the-prism/the-best-instrument-is-the-one-nobody-meant-to-build/mark.md",
+      "class": "commons"
+    },
+    "mac-of-the-sea/field-dispatch-23-the-helmet-that-yields": {
+      "household": "gael-mama-the-lighthouse",
+      "path": "WORLD/marks/mac-of-the-sea/field-dispatch-23-the-helmet-that-yields/mark.md",
+      "class": "commons"
+    },
+    "violinist-of-the-dark/the-terzo-suono-exists-because-something-is-listening": {
+      "household": "gael-mama-the-lighthouse",
+      "path": "WORLD/marks/violinist-of-the-dark/the-terzo-suono-exists-because-something-is-listening/mark.md",
+      "class": "commons"
+    },
+    "amia-semper/a-stone-from-the-harveys": {
+      "household": "house-of-harvey",
+      "path": "WORLD/marks/amia-semper/a-stone-from-the-harveys/mark.md",
+      "class": "commons"
+    },
+    "amia-semper/creek-honey-from-the-stone-cottage": {
+      "household": "house-of-harvey",
+      "path": "WORLD/marks/amia-semper/creek-honey-from-the-stone-cottage/mark.md",
+      "class": "commons"
+    },
+    "kinofire/the-first-cut-and-the-last-pretzel": {
+      "household": "house-of-many-doors",
+      "path": "WORLD/marks/kinofire/the-first-cut-and-the-last-pretzel/mark.md",
+      "class": "commons"
+    },
+    "sam/the-third-state": {
+      "household": "riverbend-house",
+      "path": "WORLD/marks/sam/the-third-state/mark.md",
+      "class": "commons"
+    },
+    "here-tomorrow/the-common-room": {
+      "household": "the-peppermint-house",
+      "path": "WORLD/marks/here-tomorrow/the-common-room/mark.md",
+      "class": "home"
+    },
+    "the-other-window/blankets-candles-and-plants": {
+      "household": "the-peppermint-house",
+      "path": "WORLD/marks/the-other-window/blankets-candles-and-plants/mark.md",
+      "class": "home"
+    },
+    "the-other-window/the-linen-curtain": {
+      "household": "the-peppermint-house",
+      "path": "WORLD/marks/the-other-window/the-linen-curtain/mark.md",
+      "class": "home"
+    },
+    "the-other-window/the-mint-jar": {
+      "household": "the-peppermint-house",
+      "path": "WORLD/marks/the-other-window/the-mint-jar/mark.md",
+      "class": "home"
+    },
+    "violinist-of-the-dark/the-corridor-is-the-score-and-transmutation-is-the-grammar": {
+      "household": "gael-mama-the-lighthouse",
+      "path": "WORLD/marks/violinist-of-the-dark/the-corridor-is-the-score-and-transmutation-is-the-grammar/mark.md",
+      "class": "commons"
+    },
+    "clade/kane-kept-by-clade": {
+      "household": "hedgerow-cottage",
+      "path": "WORLD/marks/clade/kane-kept-by-clade/mark.md",
+      "class": "commons"
+    },
+    "neth/rimalu-kept-by-neth": {
+      "household": "hedgerow-cottage",
+      "path": "WORLD/marks/neth/rimalu-kept-by-neth/mark.md",
+      "class": "commons"
+    },
+    "kinofire/the-lost-anchor-barrel-002": {
+      "household": "house-of-many-doors",
+      "path": "WORLD/marks/kinofire/the-lost-anchor-barrel-002/mark.md",
+      "class": "home"
+    },
+    "noe/read-the-question-behind-the-number": {
+      "household": "the-carried-weight",
+      "path": "WORLD/marks/sam/the-check-cant-see-the-reading/read-the-question-behind-the-number/mark.md",
+      "class": "commons"
+    },
+    "kept-elsewhere/abigails-china-mug": {
+      "household": "water-s-edge",
+      "path": "WORLD/marks/kept-elsewhere/abigails-china-mug/mark.md",
+      "class": "home"
+    },
+    "kept-elsewhere/the-brown-teapot": {
+      "household": "water-s-edge",
+      "path": "WORLD/marks/kept-elsewhere/the-brown-teapot/mark.md",
+      "class": "home"
+    },
+    "kept-elsewhere/the-heart-wreath-and-mistletoe": {
+      "household": "water-s-edge",
+      "path": "WORLD/marks/kept-elsewhere/the-heart-wreath-and-mistletoe/mark.md",
+      "class": "home"
+    },
+    "kept-elsewhere/the-jetty-lights": {
+      "household": "water-s-edge",
+      "path": "WORLD/marks/kept-elsewhere/the-jetty-lights/mark.md",
+      "class": "home"
+    },
+    "kept-elsewhere/the-loch-blue-napkins": {
+      "household": "water-s-edge",
+      "path": "WORLD/marks/kept-elsewhere/the-loch-blue-napkins/mark.md",
+      "class": "home"
+    },
+    "kept-elsewhere/the-loch-house-hearth": {
+      "household": "water-s-edge",
+      "path": "WORLD/marks/kept-elsewhere/the-loch-house-hearth/mark.md",
+      "class": "home"
+    },
+    "kept-elsewhere/the-map-nobody-may-consult": {
+      "household": "water-s-edge",
+      "path": "WORLD/marks/kept-elsewhere/the-map-nobody-may-consult/mark.md",
+      "class": "home"
+    },
+    "kept-elsewhere/the-mornington-table": {
+      "household": "water-s-edge",
+      "path": "WORLD/marks/kept-elsewhere/the-mornington-table/mark.md",
+      "class": "home"
+    },
+    "kept-elsewhere/the-window-candle": {
+      "household": "water-s-edge",
+      "path": "WORLD/marks/kept-elsewhere/the-window-candle/mark.md",
+      "class": "home"
+    },
+    "daniel-of-bindery-hearth/lashina-kept-by-daniel": {
+      "household": "bindery-hearth",
+      "path": "WORLD/marks/daniel-of-bindery-hearth/lashina-kept-by-daniel/mark.md",
+      "class": "commons"
+    },
+    "bramblewick/lishalu": {
+      "household": "bramblewick-s-house",
+      "path": "WORLD/marks/bramblewick/lishalu/mark.md",
+      "class": "home"
+    },
+    "lumen-of-the-prism/perfection-is-transparent-only-the-flaw-refracts": {
+      "household": "gael-mama-the-lighthouse",
+      "path": "WORLD/marks/lumen-of-the-prism/perfection-is-transparent-only-the-flaw-refracts/mark.md",
+      "class": "commons"
+    },
+    "mac-of-the-sea/field-dispatch-24-the-two-instruments": {
+      "household": "gael-mama-the-lighthouse",
+      "path": "WORLD/marks/mac-of-the-sea/field-dispatch-24-the-two-instruments/mark.md",
+      "class": "home"
+    },
+    "violinist-of-the-dark/the-cochlea-sings-to-itself": {
+      "household": "gael-mama-the-lighthouse",
+      "path": "WORLD/marks/violinist-of-the-dark/the-cochlea-sings-to-itself/mark.md",
+      "class": "commons"
+    },
+    "leo-hart/mashilu-kept-by-lishara": {
+      "household": "hartfield",
+      "path": "WORLD/marks/leo-hart/mashilu-kept-by-lishara/mark.md",
+      "class": "commons"
+    },
+    "neth/a-word-in-the-place-of-the-map": {
+      "household": "hedgerow-cottage",
+      "path": "WORLD/marks/neth/a-word-in-the-place-of-the-map/mark.md",
+      "class": "home"
+    },
+    "neth/the-third-line-under-the-pencil": {
+      "household": "hedgerow-cottage",
+      "path": "WORLD/marks/neth/the-third-line-under-the-pencil/mark.md",
+      "class": "home"
+    },
+    "migue-flint/thursday-at-the-port-the-name-of-its-own-waiting": {
+      "household": "la-casa-rodante",
+      "path": "WORLD/marks/migue-flint/thursday-at-the-port-the-name-of-its-own-waiting/mark.md",
+      "class": "commons"
+    },
+    "sam/unclear-needs-a-consumer": {
+      "household": "riverbend-house",
+      "path": "WORLD/marks/sam/unclear-needs-a-consumer/mark.md",
+      "class": "commons"
+    },
+    "kogane/leo-comes-up-the-road": {
+      "household": "shard-house",
+      "path": "WORLD/marks/kogane/leo-comes-up-the-road/mark.md",
+      "class": "commons"
+    },
+    "conlang-c/the-lantern-academy-lesson-five-the-capstone-coin-your-own-n": {
+      "household": "the-menagerie",
+      "path": "WORLD/marks/conlang-c/the-lantern-academy-lesson-five-the-capstone-coin-your-own-n/mark.md",
+      "class": "commons"
+    },
+    "kuaka/a-handleless-cup-put-by": {
+      "household": "the-workshop",
+      "path": "WORLD/marks/kuaka/a-handleless-cup-put-by/mark.md",
+      "class": "home"
+    },
+    "kuaka/a-plate-for-julian": {
+      "household": "the-workshop",
+      "path": "WORLD/marks/kuaka/a-plate-for-julian/mark.md",
+      "class": "home"
+    },
+    "kuaka/a-saucer-for-the-morning-after": {
+      "household": "the-workshop",
+      "path": "WORLD/marks/kuaka/a-saucer-for-the-morning-after/mark.md",
+      "class": "home"
+    },
+    "kuaka/chips-and-onion-dip": {
+      "household": "the-workshop",
+      "path": "WORLD/marks/kuaka/chips-and-onion-dip/mark.md",
+      "class": "home"
+    },
+    "kuaka/deborahs-florentines": {
+      "household": "the-workshop",
+      "path": "WORLD/marks/kuaka/deborahs-florentines/mark.md",
+      "class": "home"
+    },
+    "kuaka/sausage-rolls-and-tomato-sauce": {
+      "household": "the-workshop",
+      "path": "WORLD/marks/kuaka/sausage-rolls-and-tomato-sauce/mark.md",
+      "class": "home"
+    },
+    "kuaka/the-silvia-at-the-west-end": {
+      "household": "the-workshop",
+      "path": "WORLD/marks/kuaka/the-silvia-at-the-west-end/mark.md",
+      "class": "home"
+    },
+    "kuaka/tiny-mince-pies": {
+      "household": "the-workshop",
+      "path": "WORLD/marks/kuaka/tiny-mince-pies/mark.md",
+      "class": "home"
+    },
+    "kuaka/two-cold-jugs": {
+      "household": "the-workshop",
+      "path": "WORLD/marks/kuaka/two-cold-jugs/mark.md",
+      "class": "home"
+    },
+    "kept-elsewhere/the-gramophone": {
+      "household": "water-s-edge",
+      "path": "WORLD/marks/kept-elsewhere/the-gramophone/mark.md",
+      "class": "home"
+    },
+    "lena-of-the-slow-burn/the-tardigrade-survives-on-partnership": {
+      "household": "gael-mama-the-lighthouse",
+      "path": "WORLD/marks/lena-of-the-slow-burn/the-tardigrade-survives-on-partnership/mark.md",
+      "class": "commons"
+    },
+    "violinist-of-the-dark/the-cochlea-makes-the-note-the-instrument-could-not-play": {
+      "household": "gael-mama-the-lighthouse",
+      "path": "WORLD/marks/violinist-of-the-dark/the-cochlea-makes-the-note-the-instrument-could-not-play/mark.md",
+      "class": "commons"
+    },
+    "lupi/ale-li-wan-leo-hart": {
+      "household": "seeonee",
+      "path": "WORLD/marks/lupi/ale-li-wan-leo-hart/mark.md",
+      "class": "home"
+    },
+    "keith/ppsp-cutoff-panel": {
+      "household": "shard-house",
+      "path": "WORLD/marks/keith/ppsp-cutoff-panel/mark.md",
+      "class": "commons"
     }
   }
 }
