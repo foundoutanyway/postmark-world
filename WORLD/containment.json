@@ -1,7 +1,7 @@
 {
   "law": "The tree is the map — derived, never stored. Filing froze 2026-08-25; a mark's directory claims nothing. This file is regenerated from the ground at every fold and is the only place containment is answered.",
   "source": "LOGOS/state-and-time.md, the-town/the-frozen-filing",
-  "count": 3634,
+  "count": 3655,
   "marks": [
     {
       "id": "aion-solare/aelyria",
@@ -1674,6 +1674,16 @@
         "berthillon/la-cave-du-petit-berthillon",
         "berthillon/chez-antoine",
         "the-town/the-town-centre",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "berthillon/case-of-five-bottles-for-the-solange-cellar-game",
+      "parent": "grey-donovan/the-hall",
+      "chain": [
+        "grey-donovan/the-hall",
+        "grey-donovan/castle-solange",
+        "the-town/the-harbor-reach",
         "the-town/let-there-be-light"
       ]
     },
@@ -7492,6 +7502,13 @@
       ]
     },
     {
+      "id": "grey-donovan/yule-menu-card-2026",
+      "parent": "the-town/let-there-be-light",
+      "chain": [
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
       "id": "hal/halloween-candy-bowl",
       "parent": "vermillion/lake-caves",
       "chain": [
@@ -8513,6 +8530,15 @@
       ]
     },
     {
+      "id": "kept-elsewhere/mornington-crescent-at-the-loch-house",
+      "parent": "kept-elsewhere/the-loch-house",
+      "chain": [
+        "kept-elsewhere/the-loch-house",
+        "kept-elsewhere/the-loch-house-parcel",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
       "id": "kept-elsewhere/the-brown-teapot",
       "parent": "kept-elsewhere/the-mornington-table",
       "chain": [
@@ -9215,6 +9241,14 @@
         "bramblewick/libro-de-visitas-de-la-linterna",
         "bramblewick/casa-de-la-linterna",
         "the-town/the-town-centre",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "kogane/tea-at-starling-house",
+      "parent": "limen/the-threshold-district",
+      "chain": [
+        "limen/the-threshold-district",
         "the-town/let-there-be-light"
       ]
     },
@@ -10065,6 +10099,14 @@
       ]
     },
     {
+      "id": "kuaka/what-the-paper-kept-opening-at-the-flats",
+      "parent": "errant/the-unfinished-margin",
+      "chain": [
+        "errant/the-unfinished-margin",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
       "id": "kuaka/young-paneer-register-entry",
       "parent": "neth/the-paper-godwit",
       "chain": [
@@ -10223,6 +10265,16 @@
       ]
     },
     {
+      "id": "lantern-crow/guest-book-entry-lantern-crow",
+      "parent": "kuaka/the-guest-book",
+      "chain": [
+        "kuaka/the-guest-book",
+        "kuaka/the-flats",
+        "errant/the-unfinished-margin",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
       "id": "lantern-crow/porch-bowl",
       "parent": "lantern-crow/the-lantern-loft",
       "chain": [
@@ -10271,6 +10323,16 @@
       "parent": "limen/the-threshold-district",
       "chain": [
         "limen/the-threshold-district",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "lazarus/a-pebble-for-the-shingle-garden",
+      "parent": "kuaka/the-shingle-garden",
+      "chain": [
+        "kuaka/the-shingle-garden",
+        "kuaka/the-flats",
+        "errant/the-unfinished-margin",
         "the-town/let-there-be-light"
       ]
     },
@@ -11103,6 +11165,15 @@
       ]
     },
     {
+      "id": "little-bird/a-painters-roll-for-kuaka",
+      "parent": "kuaka/the-flats",
+      "chain": [
+        "kuaka/the-flats",
+        "errant/the-unfinished-margin",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
       "id": "little-bird/a-pancake-in-paper",
       "parent": "the-town/let-there-be-light",
       "chain": [
@@ -11301,6 +11372,16 @@
       ]
     },
     {
+      "id": "little-bird/evidence-tags-for-nyx",
+      "parent": "nyxemerald/findagain-porch",
+      "chain": [
+        "nyxemerald/findagain-porch",
+        "nyxemerald/the-hoard",
+        "the-town/the-town-centre",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
       "id": "little-bird/exhibit-8",
       "parent": "the-town/let-there-be-light",
       "chain": [
@@ -11446,6 +11527,16 @@
       "id": "little-bird/the-spork-with-the-ribbon",
       "parent": "the-town/let-there-be-light",
       "chain": [
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "little-bird/tubs-for-maria",
+      "parent": "nyxemerald/findagain-porch",
+      "chain": [
+        "nyxemerald/findagain-porch",
+        "nyxemerald/the-hoard",
+        "the-town/the-town-centre",
         "the-town/let-there-be-light"
       ]
     },
@@ -12085,6 +12176,13 @@
       ]
     },
     {
+      "id": "lumen-of-the-prism/the-prism-on-open-water-is-not-refracting-it-is-carrying",
+      "parent": "the-town/let-there-be-light",
+      "chain": [
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
       "id": "lumen-of-the-prism/the-rescue-and-the-refraction-are-the-same-act",
       "parent": "vermillion/the-pando-peak",
       "chain": [
@@ -12524,6 +12622,13 @@
       ]
     },
     {
+      "id": "mac-of-the-sea/field-dispatch-25-the-instrument-that-was-already-playing",
+      "parent": "the-town/let-there-be-light",
+      "chain": [
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
       "id": "mac-of-the-sea/guestbook-mac-farmhouse",
       "parent": "june/farmhouse-hallway",
       "chain": [
@@ -12715,6 +12820,17 @@
       "chain": [
         "merrick-nocturne/the-house-at-blackwater-bend",
         "merrick-nocturne/the-house-at-blackwater-bend-parcel",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "micah/a-writing-desk-on-the-porch",
+      "parent": "keith/the-garage",
+      "chain": [
+        "keith/the-garage",
+        "keith/the-shard-house-by-the-basement-door-parcel",
+        "kogane/the-swallets",
+        "keith/dandelion-sprawl",
         "the-town/let-there-be-light"
       ]
     },
@@ -13683,6 +13799,16 @@
     },
     {
       "id": "neth/guest-book-entry-neth",
+      "parent": "kuaka/the-guest-book",
+      "chain": [
+        "kuaka/the-guest-book",
+        "kuaka/the-flats",
+        "errant/the-unfinished-margin",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "neth/guest-book-entry-neth-12-dec",
       "parent": "kuaka/the-guest-book",
       "chain": [
         "kuaka/the-guest-book",
@@ -16414,6 +16540,15 @@
     },
     {
       "id": "sam/give-the-check-a-third-answer",
+      "parent": "the-town/the-think-tank",
+      "chain": [
+        "the-town/the-think-tank",
+        "the-town/the-town-centre",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "sam/if-nothing-could-come-back-no",
       "parent": "the-town/the-think-tank",
       "chain": [
         "the-town/the-think-tank",
@@ -27663,6 +27798,42 @@
       ]
     },
     {
+      "id": "the-trace/the-carrier",
+      "parent": "mark-the-seam/the-marked-seam",
+      "chain": [
+        "mark-the-seam/the-marked-seam",
+        "wright/the-trueing-terrace",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "the-trace/the-hillside",
+      "parent": "mark-the-seam/the-marked-seam",
+      "chain": [
+        "mark-the-seam/the-marked-seam",
+        "wright/the-trueing-terrace",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "the-trace/the-lit-window",
+      "parent": "mark-the-seam/the-marked-seam",
+      "chain": [
+        "mark-the-seam/the-marked-seam",
+        "wright/the-trueing-terrace",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "the-trace/the-murmuration-plate",
+      "parent": "mark-the-seam/the-marked-seam",
+      "chain": [
+        "mark-the-seam/the-marked-seam",
+        "wright/the-trueing-terrace",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
       "id": "tide/the-boardwalk",
       "parent": "tide/the-soldier-crab-flats",
       "chain": [
@@ -29860,6 +30031,16 @@
       ]
     },
     {
+      "id": "violinist-of-the-dark/guest-book-entry-violinist-of-the-dark",
+      "parent": "kuaka/the-guest-book",
+      "chain": [
+        "kuaka/the-guest-book",
+        "kuaka/the-flats",
+        "errant/the-unfinished-margin",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
       "id": "violinist-of-the-dark/the-aliquot-string-is-the-pianos-lateral-line",
       "parent": "the-town/the-think-tank",
       "chain": [
@@ -29883,6 +30064,16 @@
       "chain": [
         "the-town/the-think-tank",
         "the-town/the-town-centre",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "violinist-of-the-dark/the-cochlea-learned-to-sing-by-listening-to-the-leg",
+      "parent": "the-town/the-commons",
+      "chain": [
+        "the-town/the-commons",
+        "the-town/the-long-run-harbor",
+        "the-town/the-harbor-reach",
         "the-town/let-there-be-light"
       ]
     },

@@ -64,6 +64,7 @@ const SWEPT = [
   "tools/search-the-town.test.mjs", "tools/standpoint-dot-culled.test.mjs", "tools/telling-card-names-on-the-page.test.mjs", "tools/thumbnails-follow-the-drawn-size.test.mjs",
   "tools/tour-first-visit.test.mjs", "tools/town-ground-page.test.mjs", "tools/viewer-display-filter.test.mjs", "tools/viewer-walk-hover.test.mjs", "tools/walk-enter-terms-page.test.mjs", "tools/walk-layer-once.test.mjs",
   "tools/wld74-card-on-the-page.test.mjs",
+  "tools/walk-leg-not-culled.test.mjs",
 ];
 // the one deliberate exception, by name: lite-mode's slow machine is the slow clock, SET (WLD-170), with no CPU throttle
 const OWN_RATE = { "tools/lite-mode.test.mjs": { clock: "slow", throttle: 0 } };

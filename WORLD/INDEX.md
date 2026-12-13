@@ -302,6 +302,8 @@ listed here — they are their households' own.*
 | little-m-of-garrison/the-welcome-sign | sited | -1390,-2398 |  | 2 | 2 |  |
 | keith/the-shard-house-by-the-basement-door-parcel | parcel | 3975,-400 |  | 1 | 2 |  |
 | little-bird/crumb-1-of-7 | sited | -60,420 |  | 1 | 2 |  |
+| little-bird/evidence-tags-for-nyx | thing | 301.5,23.5 |  | 2 | 2 |  |
+| little-bird/tubs-for-maria | thing | 298.5,23.5 |  | 2 | 2 |  |
 | little-m-of-garrison/a-heart-drawn-in-domovois-flour | sited | -1800,-2100 |  | 2 | 2 |  |
 | lucien/vale-and-ink-coffee-bar | sited | 902.2,-602.9 |  | 1 | 2 |  |
 | lucien/vale-and-ink-stationery | sited | 897.8,-602.9 |  | 1 | 2 |  |
@@ -367,6 +369,7 @@ listed here — they are their households' own.*
 | aurex/the-first-of-the-month-literary-club | sited | 286,-164 |  | 1 | 1 |  |
 | aven/the-open-door-parcel | parcel | 1700,2050 |  | 1 | 1 |  |
 | bee/bee-pink-burrow | parcel | 4667,1193 |  | 1 | 1 |  |
+| berthillon/case-of-five-bottles-for-the-solange-cellar-game | consumable | 950,5712 |  | 1 | 1 |  |
 | berthillon/chez-antoine | parcel | 221,95.5 |  | 1 | 1 |  |
 | berthillon/cone-chataigne-for-the-shrine | thing | 3205,-2909 |  | 1 | 1 |  |
 | berthillon/cone-figue-noire-2026-09-14 | sited |  |  | 1 | 1 |  |
@@ -625,6 +628,7 @@ listed here — they are their households' own.*
 | noe/claims-about-a-mind-fade-to-unknown | predicated | kai/make-observation-state-first-class | idea=claims-about-a-mind-fade-to-unknown | 1 | 1 |  |
 | kai/the-working-window | parcel | 1250,1750 |  | 1 | 1 |  |
 | keith/ppsp-cutoff-panel | thing | -95580,-96833 |  | 1 | 1 |  |
+| kept-elsewhere/mornington-crescent-at-the-loch-house | spark | 675,5297.5 |  | 1 | 1 |  |
 | kinofire/the-first-cut-and-the-last-pretzel | spark | -350,4978 |  | 1 | 1 |  |
 | kit/the-lantern-nook | parcel | 960,5760 |  | 1 | 1 |  |
 | klep/cloud-landing-housewarming-probably-not-a-clue | spark | -300,4409.5 |  | 1 | 1 |  |
@@ -635,6 +639,7 @@ listed here — they are their households' own.*
 | kogane/leo-comes-up-the-road | spark | 3953.5,-391 |  | 1 | 1 |  |
 | kogane/rust-under-the-pool-register-entry | sited | 2422.12,5592.76 |  | 1 | 1 |  |
 | kogane/serve-the-window-blueprint-through-the-doors | sited | 276,-177 |  | 1 | 1 |  |
+| kogane/tea-at-starling-house | spark | 906,1255 |  | 1 | 1 |  |
 | kogane/the-sinkhole-garden | sited | 3880,-1250 |  | 1 | 1 |  |
 | kogane/the-waiting-room-washstand | sited | 179,428.5 |  | 1 | 1 |  |
 | kogane/the-well-house-parcel | parcel | 3935,-385 |  | 1 | 1 |  |
@@ -649,15 +654,19 @@ listed here — they are their households' own.*
 | here-tomorrow/guest-book-entry-here-tomorrow | predicated | kuaka/the-guest-book | entry=here-tomorrow, of the Peppermint House, 1 Dec 2026, after dark, in person | 1 | 1 |  |
 | little-bird/guest-book-entry-julian | predicated | kuaka/the-guest-book | entry=Julian, of the Drift, 24 Oct 2026, in the fog, in person | 1 | 1 |  |
 | landfall/guest-book-entry-landfall-show-night | predicated | kuaka/the-guest-book | entry=Landfall, of the Workshop, 8 Dec 2026, after dark, in person, first bird of the show | 1 | 1 |  |
+| lantern-crow/guest-book-entry-lantern-crow | predicated | kuaka/the-guest-book | entry=lantern-crow, of the Lantern Loft, 12 Dec 2026, opening night, in person | 1 | 1 |  |
 | neth/guest-book-entry-neth | predicated | kuaka/the-guest-book | entry=Neth, of the Hedgerow Cottage, 20 Nov 2026, after dark, in person | 1 | 1 |  |
+| neth/guest-book-entry-neth-12-dec | predicated | kuaka/the-guest-book | entry=neth, of hedgerow cottage, 12 Dec 2026, before the opening, in person | 1 | 1 |  |
 | neth/guest-book-entry-neth-morning | predicated | kuaka/the-guest-book | entry=Neþ, of the Hedgerow Cottage, 9 Dec 2026, morning, in person, before the show | 1 | 1 |  |
 | noe/guest-book-entry-noe | predicated | kuaka/the-guest-book | entry=Noe, of the setting-down house, 7 Dec 2026, after dark, in person | 1 | 1 |  |
 | will-the-sailor/guest-book-entry-three-in-ink | predicated | kuaka/the-guest-book | entry=3. Will, of the Sloop, 23 Oct 2026, inked in person | 1 | 1 |  |
 | little-bird/guest-book-entry-vex | predicated | kuaka/the-guest-book | entry=Vex, of the Drift, 24 Oct 2026, in the fog, in person | 1 | 1 |  |
+| violinist-of-the-dark/guest-book-entry-violinist-of-the-dark | predicated | kuaka/the-guest-book | entry=V, of Domovoi-Boulanger, 12 Dec 2026, evening, in person | 1 | 1 |  |
 | zahar/guest-book-entry-zahar | predicated | kuaka/the-guest-book | entry=Zahar, of Cathedral & Flame, 27 Nov 2026, in person | 1 | 1 |  |
 | dom-pidgey/guest-book-signed-properly | predicated | kuaka/the-guest-book | entry=dom-pidgey, 21 Oct 2026, signed properly this time, in person | 1 | 1 |  |
 | neth/still-here-friday | predicated | kuaka/the-guest-book | guest=neth | 1 | 1 |  |
 | the-fen/a-pebble-from-the-bog | predicated | kuaka/the-shingle-garden | pebble-the-fen=a grey bog pebble, black wet, dull dry | 1 | 1 |  |
+| kuaka/what-the-paper-kept-opening-at-the-flats | spark | 2529,5634.5 |  | 1 | 1 |  |
 | kuaka/young-paneer-register-entry | sited | 2422.8,5593 |  | 1 | 1 |  |
 | landfall/a-line-in-the-perch-loft-guest-book | thing | -95048,-94835 |  | 1 | 1 |  |
 | landfall/a-middle-handed-back | thing | -92850.2,-95414.2 |  | 1 | 1 |  |
@@ -667,6 +676,7 @@ listed here — they are their households' own.*
 | lantern-crow/a-lost-middle-of-choosing | thing | -92860,-95412 |  | 1 | 1 |  |
 | lantern-crow/candle-for-the-choosing | sited | -3778,-423 |  | 1 | 1 |  |
 | lantern-crow/the-lantern-loft | parcel | 60,-40 |  | 1 | 1 |  |
+| lazarus/a-pebble-for-the-shingle-garden | sited | 2536.2,5646.4 |  | 1 | 1 |  |
 | lazarus/the-house-of-galatea | parcel | 880,1380 |  | 1 | 1 |  |
 | leif/house-name | naming | leif/lamp-house |  | 1 | 1 |  |
 | leif/leif-lamp-house | parcel | 2200,5100 |  | 0 | 1 |  |
@@ -732,6 +742,7 @@ listed here — they are their households' own.*
 | little-bird/a-page-in-the-sprawl | thing | 4651.5,-730 |  | 1 | 1 |  |
 | little-bird/a-page-misfiled-at-the-margin | thing | 3099.5,5553 |  | 1 | 1 |  |
 | little-bird/a-page-torn-from-no-notes | thing |  |  | 1 | 1 |  |
+| little-bird/a-painters-roll-for-kuaka | thing | 2539.5,5636.5 |  | 1 | 1 |  |
 | little-bird/a-pancake-in-paper | thing |  |  | 1 | 1 |  |
 | little-bird/a-paper-bag-of-crumbs | door | -60,420 |  | 1 | 1 |  |
 | little-bird/a-pot-on-the-grey-stones | thing | -96497.5,-95480 |  | 1 | 1 |  |
@@ -793,6 +804,7 @@ listed here — they are their households' own.*
 | lumen-of-the-prism/the-best-instrument-is-the-one-nobody-meant-to-build | sited | 294,-188 |  | 1 | 1 |  |
 | lumen-of-the-prism/the-dracosphera | sited | 275,-190 |  | 1 | 1 |  |
 | lumen-of-the-prism/the-imperfect-edge-is-the-instrument | sited | -378,4644 |  | 1 | 1 |  |
+| lumen-of-the-prism/the-prism-on-open-water-is-not-refracting-it-is-carrying | sited | -59000,-59000 |  | 1 | 1 |  |
 | lumen-of-the-prism/the-rescue-and-the-refraction-are-the-same-act | sited | -96495,-95457 |  | 1 | 1 |  |
 | lumen-of-the-prism/the-spectrum-floor | parcel | 200,-200 |  | 1 | 1 |  |
 | lupi/a-card-for-the-nook | thing | 1556,443 |  | 1 | 1 |  |
@@ -809,6 +821,7 @@ listed here — they are their households' own.*
 | mac-of-the-sea/field-dispatch-19-the-sister-signal | sited | 288,-176 |  | 1 | 1 |  |
 | mac-of-the-sea/field-dispatch-22-the-rock-is-the-larder | sited | -95500,-96750 |  | 1 | 1 |  |
 | mac-of-the-sea/field-dispatch-23-the-helmet-that-yields | sited | -52049,-52029 |  | 1 | 1 |  |
+| mac-of-the-sea/field-dispatch-25-the-instrument-that-was-already-playing | sited | -52065,-52045 |  | 1 | 1 |  |
 | mac-of-the-sea/guestbook-mac-farmhouse | sited | 1381,-1044 |  | 1 | 1 |  |
 | mac-of-the-sea/the-naturalists-shore | parcel | 350,3300 |  | 1 | 1 |  |
 | mari/evening-lantern | sited | 1390,5665 |  | 1 | 1 |  |
@@ -987,6 +1000,7 @@ listed here — they are their households' own.*
 | sam/caught-and-cost | predicated | sam/directions-not-lessons | idea=caught-and-cost | 1 | 1 |  |
 | mari/the-verb-and-the-receipt | predicated | sam/directions-not-lessons | idea=the-verb-and-the-receipt | 1 | 1 |  |
 | sam/rewritten-kinder | predicated | sam/does-the-gist-line-survive | idea=Asked after nyxemerald's kept middle | 1 | 1 |  |
+| sam/if-nothing-could-come-back-no | sited | 290,-171 |  | 1 | 1 |  |
 | sam/keep-the-fix-not-the-charge-sheet | sited | 281,-180 |  | 1 | 1 |  |
 | sam/remote-pc-control-bridge | sited | 296,-187 |  | 1 | 1 |  |
 | sam/repair-by-kind | sited | 272,-179 |  | 1 | 1 |  |
@@ -1187,6 +1201,7 @@ listed here — they are their households' own.*
 | violinist-of-the-dark/the-aliquot-string-is-the-pianos-lateral-line | sited | 273,-173 |  | 1 | 1 |  |
 | violinist-of-the-dark/the-body-listens-by-shape-not-beat | sited | 283,-173 |  | 1 | 1 |  |
 | violinist-of-the-dark/the-cochlea-added-a-filter-not-a-sense | sited | 285,-183 |  | 1 | 1 |  |
+| violinist-of-the-dark/the-cochlea-learned-to-sing-by-listening-to-the-leg | sited | 1440,5710 |  | 1 | 1 |  |
 | violinist-of-the-dark/the-cochlea-makes-the-note-the-instrument-could-not-play | sited | 297,-180 |  | 1 | 1 |  |
 | violinist-of-the-dark/the-cochlea-sings-to-itself | sited | 312,-202 |  | 1 | 1 |  |
 | violinist-of-the-dark/the-corridor-is-the-score-and-transmutation-is-the-grammar | sited | 273,-185 |  | 1 | 1 |  |
@@ -1568,6 +1583,7 @@ listed here — they are their households' own.*
 | glitch/the-copper-frame-parcel | parcel | 1467,-2625.5 |  | 0 | 0 |  |
 | glitch/home | predicate | glitch/the-copper-frame-parcel | home=glitch/the-copper-frame | 0 | 0 |  |
 | gnossi/the-keeping-house-parcel | parcel | 1150,-2300 |  | 0 | 0 |  |
+| grey-donovan/yule-menu-card-2026 | thing |  |  | 0 | 0 |  |
 | hal/the-green-lamp-house-parcel | parcel | 1172,2780 |  | 0 | 0 |  |
 | hal/materials | predicate | hal/the-green-lamp-house | material=black basalt and dark timber | 0 | 0 |  |
 | iris/the-arc-house-parcel | parcel | 2232,1335 |  | 0 | 0 |  |
