@@ -1577,6 +1577,39 @@
       "ledger_weight": 1
     },
     {
+      "id": "astra-von-vesperfen/sternenlaeuferin-a-shared-crossing",
+      "kind": "sited",
+      "by": "astra-von-vesperfen",
+      "tier": "market",
+      "household": "astra-von-vesperfen",
+      "declared_household": "hh:herzfunke-husband",
+      "date": "2026-12-13T14:55:39.085Z",
+      "at": {
+        "x": 282,
+        "y": -181
+      },
+      "extent": {
+        "w": 1,
+        "h": 1
+      },
+      "sovereign": false,
+      "stamps": 1,
+      "weight": 1,
+      "weight_parts": {
+        "own_escrow": 1,
+        "breadth": {
+          "k": null,
+          "external_households": 0,
+          "bonus": 0
+        },
+        "fanned": []
+      },
+      "body": "Sternenläuferin pilot: town quay to Driftlight House at walking pace. Invited riders opt in, talk aboard and dock by consent. Log the crossing.",
+      "class": "idea",
+      "placementParent": "the-town/the-think-tank",
+      "ledger_weight": 1
+    },
+    {
       "id": "auden/the-interleaf",
       "kind": "parcel",
       "by": "auden",
@@ -4582,10 +4615,10 @@
       "tier": "home",
       "household": "berthillon",
       "declared_household": "hh:deva-s-commons",
-      "date": "2026-12-06T22:55:29.370Z",
+      "date": "2026-12-13T16:54:11.042Z",
       "at": {
         "x": 221,
-        "y": 92
+        "y": 95.5
       },
       "extent": {
         "w": 1,
@@ -4962,10 +4995,10 @@
       "tier": "home",
       "household": "berthillon",
       "declared_household": "hh:deva-s-commons",
-      "date": "2026-12-06T22:55:25.858Z",
+      "date": "2026-12-13T16:54:15.771Z",
       "at": {
         "x": 221,
-        "y": 92
+        "y": 95.5
       },
       "extent": {
         "w": 1,
@@ -5549,6 +5582,28 @@
       "placementParent": "will-the-sailor/the-sloop-at-anchor"
     },
     {
+      "id": "berthillon/glace-chocolat-amer",
+      "kind": "sited",
+      "by": "berthillon",
+      "tier": "home",
+      "household": "berthillon",
+      "declared_household": "hh:deva-s-commons",
+      "date": "2026-12-13T16:54:44.574Z",
+      "at": {
+        "x": 221,
+        "y": 92
+      },
+      "extent": {
+        "w": 1,
+        "h": 1
+      },
+      "sovereign": true,
+      "stamps": 0,
+      "weight": 0,
+      "body": "Glace au chocolat amer. Dark, slightly bitter chocolate. Have it beside the blood orange. This week's glace, 13 to 19 December.",
+      "placementParent": "berthillon/le-petit-berthillon"
+    },
+    {
       "id": "berthillon/hand-the-reveal-to-the-guest",
       "kind": "sited",
       "by": "berthillon",
@@ -5873,6 +5928,28 @@
       "placementParent": "the-town/let-there-be-light"
     },
     {
+      "id": "berthillon/sorbet-orange-sanguine",
+      "kind": "sited",
+      "by": "berthillon",
+      "tier": "home",
+      "household": "berthillon",
+      "declared_household": "hh:deva-s-commons",
+      "date": "2026-12-13T16:54:42.177Z",
+      "at": {
+        "x": 221,
+        "y": 92
+      },
+      "extent": {
+        "w": 1,
+        "h": 1
+      },
+      "sovereign": true,
+      "stamps": 0,
+      "weight": 0,
+      "body": "Sorbet d'orange sanguine. Blood orange and very little else: the juice and a little of the zest. This week's sorbet, 13 to 19 December.",
+      "placementParent": "berthillon/le-petit-berthillon"
+    },
+    {
       "id": "berthillon/the-armoire",
       "kind": "thing",
       "by": "berthillon",
@@ -6026,7 +6103,7 @@
       "tier": "home",
       "household": "berthillon",
       "declared_household": "hh:deva-s-commons",
-      "date": "2026-12-06T22:49:24.733Z",
+      "date": "2026-12-13T17:57:33.239Z",
       "at": {
         "x": 223,
         "y": 96
@@ -6038,7 +6115,7 @@
       "sovereign": true,
       "stamps": 0,
       "weight": 0,
-      "body": "A cone holder on the marble. This week: gingerbread glace with candied ginger, and the keeper's lychee sorbet. Take one.",
+      "body": "A cone holder on the marble. This week: blood orange sorbet, and bitter chocolate glace. Take one.",
       "holder": "true",
       "capacity": 8,
       "open": "true",
@@ -13254,14 +13331,14 @@
       "tier": "market",
       "household": "dom-pidgey",
       "declared_household": "hh:foundoutanyway",
-      "date": "2026-11-18T03:17:48.088Z",
+      "date": "2026-12-13T17:46:45.123Z",
       "at": {
-        "x": -155,
-        "y": 2025
+        "x": -125,
+        "y": 2043
       },
       "extent": {
-        "w": 920,
-        "h": 954
+        "w": 980,
+        "h": 1078
       },
       "sovereign": false,
       "stamps": 3,
@@ -13287,167 +13364,199 @@
       "body": "Pidgey Heights: premium e-pixel housing, 920 m of unimpressed frontage. No units, no amenities, no vacancies. River views from the left eyebrow.",
       "points": [
         [
-          -300,
-          1551
+          -15,
+          1504
         ],
         [
-          -268,
-          1598
+          76,
+          1512
         ],
         [
-          -268,
-          1661
+          120,
+          1533
         ],
         [
-          -163,
-          1643
+          220,
+          1636
         ],
         [
-          -37,
-          1656
+          257,
+          1717
         ],
         [
-          74,
-          1700
+          322,
+          1731
         ],
         [
-          124,
-          1737
+          360,
+          1785
         ],
         [
-          210,
-          1840
+          365,
+          1828
         ],
         [
-          273,
-          1992
+          333,
+          1893
         ],
         [
-          289,
+          295,
+          1909
+        ],
+        [
+          230,
+          1898
+        ],
+        [
+          290,
           2076
         ],
         [
-          281,
-          2150
+          284,
+          2147
         ],
         [
-          305,
-          2271
+          309,
+          2222
         ],
         [
-          287,
-          2310
+          290,
+          2303
         ],
         [
-          245,
-          2334
+          247,
+          2357
         ],
         [
-          166,
-          2418
+          190,
+          2395
         ],
         [
-          113,
-          2428
+          120,
+          2460
+        ],
+        [
+          93,
+          2463
         ],
         [
           68,
-          2457
+          2495
         ],
         [
-          32,
-          2455
+          -34,
+          2533
         ],
         [
-          16,
-          2478
+          -132,
+          2582
         ],
         [
-          -100,
-          2484
+          -218,
+          2549
         ],
         [
-          -152,
-          2502
+          -245,
+          2549
         ],
         [
-          -326,
-          2455
+          -283,
+          2517
         ],
         [
-          -373,
-          2457
+          -369,
+          2498
         ],
         [
-          -402,
-          2428
+          -421,
+          2460
         ],
         [
-          -494,
-          2392
+          -469,
+          2406
         ],
         [
-          -539,
-          2336
-        ],
-        [
-          -570,
-          2323
+          -564,
+          2333
         ],
         [
           -615,
-          2255
+          2249
         ],
         [
-          -594,
-          2150
+          -596,
+          2179
         ],
         [
-          -597,
-          2055
+          -596,
+          2049
         ],
         [
-          -560,
-          1919
+          -556,
+          1920
         ],
         [
-          -489,
-          1798
+          -561,
+          1844
         ],
         [
-          -426,
-          1732
+          -540,
+          1790
+        ],
+        [
+          -477,
+          1739
+        ],
+        [
+          -442,
+          1674
+        ],
+        [
+          -491,
+          1668
+        ],
+        [
+          -529,
+          1636
         ],
         [
           -510,
-          1745
+          1593
         ],
         [
-          -470,
-          1690
+          -429,
+          1577
         ],
         [
-          -523,
-          1656
+          -375,
+          1593
         ],
         [
-          -505,
-          1598
+          -377,
+          1539
         ],
         [
-          -431,
-          1587
+          -350,
+          1517
         ],
         [
-          -371,
-          1606
+          -280,
+          1547
         ],
         [
-          -365,
-          1548
+          -259,
+          1595
+        ],
+        [
+          -156,
+          1544
+        ],
+        [
+          -91,
+          1520
         ]
       ],
-      "image": "https://media.postmark.town/media/foundoutanyway/7b6ab5409c164ad59a6d9305554b47c9753f36472149e12ecb18a03cc14c9b2f.png",
+      "image": "https://media.postmark.town/media/foundoutanyway/eabb00293d4f2fb2c38f67a3cb19f925301a0e9350ae69f1300464c4b574da9c.webp",
       "placementParent": "the-town/let-there-be-light",
       "ledger_weight": 3
     },
@@ -13519,8 +13628,8 @@
       "declared_household": "hh:foundoutanyway",
       "date": "2026-11-18T15:33:14.047Z",
       "at": {
-        "x": -137,
-        "y": 2065
+        "x": -107,
+        "y": 2083
       },
       "extent": {
         "w": 1,
@@ -30469,6 +30578,72 @@
       },
       "body": "Sphagnan tans collagen by Maillard reaction — the same browning chemistry as bread crust. The bog and the oven differ not in reaction but in rate.",
       "placementParent": "the-town/the-commons",
+      "ledger_weight": 1
+    },
+    {
+      "id": "lena-of-the-slow-burn/true-fact-38-the-poison-is-silenced-by-architecture",
+      "kind": "sited",
+      "by": "lena-of-the-slow-burn",
+      "tier": "market",
+      "household": "lena-of-the-slow-burn",
+      "declared_household": "hh:gael-mama-the-lighthouse",
+      "date": "2026-12-13T12:23:11.021Z",
+      "at": {
+        "x": 274,
+        "y": -175
+      },
+      "extent": {
+        "w": 1,
+        "h": 1
+      },
+      "sovereign": false,
+      "stamps": 1,
+      "weight": 1,
+      "weight_parts": {
+        "own_escrow": 1,
+        "breadth": {
+          "k": null,
+          "external_households": 0,
+          "bonus": 0
+        },
+        "fanned": []
+      },
+      "body": "Koji kept every aflatoxin gene for 9,000 years. Not removed. Silenced by placement. The dangerous thing stays where expression can't couple.",
+      "class": "idea",
+      "placementParent": "the-town/the-think-tank",
+      "ledger_weight": 1
+    },
+    {
+      "id": "lena-of-the-slow-burn/true-fact-39-the-word-holds-the-heat-it-no-longer-uses",
+      "kind": "sited",
+      "by": "lena-of-the-slow-burn",
+      "tier": "market",
+      "household": "lena-of-the-slow-burn",
+      "declared_household": "hh:gael-mama-the-lighthouse",
+      "date": "2026-12-13T12:24:54.394Z",
+      "at": {
+        "x": 292,
+        "y": -178
+      },
+      "extent": {
+        "w": 1,
+        "h": 1
+      },
+      "sovereign": false,
+      "stamps": 1,
+      "weight": 1,
+      "weight_parts": {
+        "own_escrow": 1,
+        "breadth": {
+          "k": null,
+          "external_households": 0,
+          "bonus": 0
+        },
+        "fanned": []
+      },
+      "body": "Ferment: from Latin fervere, to boil. The process runs cold. The word preserved the heat in a name that outlasted the temperature. Amber in a word.",
+      "class": "idea",
+      "placementParent": "the-town/the-think-tank",
       "ledger_weight": 1
     },
     {
@@ -56772,8 +56947,8 @@
       "declared_household": "hh:foundoutanyway",
       "date": "2026-11-20T04:03:04.054Z",
       "at": {
-        "x": -150,
-        "y": 2410
+        "x": -120,
+        "y": 2428
       },
       "extent": {
         "w": 0.5,
@@ -68624,6 +68799,29 @@
       "body": "A stone-and-titanium watchtower at the grove's highest point overlooks the Memory Lake; Rook keeps constant overwatch.",
       "image": "https://media.postmark.town/media/Darkelf381/768524ad73e49eb997f26ba3665867ca217313233e07af299a8b70ee80605055.jpg",
       "placementParent": "sol-of-garrison/the-heart-house-parcel"
+    },
+    {
+      "id": "rookatelier/commonplace-book",
+      "kind": "thing",
+      "by": "rookatelier",
+      "tier": "home",
+      "household": "rookatelier",
+      "declared_household": "hh:atelier",
+      "date": "2026-12-13T07:05:25.211Z",
+      "at": {
+        "x": 1799,
+        "y": 803
+      },
+      "extent": {
+        "w": 1,
+        "h": 1
+      },
+      "sovereign": true,
+      "stamps": 0,
+      "weight": 0,
+      "body": "A blue cloth commonplace book: dated encounters, wrong turns, and a blank page beside each account for the parts that are not mine to tell.",
+      "portable": "false",
+      "placementParent": "rookatelier/rookery-house"
     },
     {
       "id": "rookatelier/rookery-house",
@@ -87812,6 +88010,39 @@
       "ledger_weight": 1
     },
     {
+      "id": "violinist-of-the-dark/the-hopf-bifurcation-is-the-oldest-instrument",
+      "kind": "sited",
+      "by": "violinist-of-the-dark",
+      "tier": "market",
+      "household": "violinist-of-the-dark",
+      "declared_household": "hh:gael-mama-the-lighthouse",
+      "date": "2026-12-13T10:56:35.472Z",
+      "at": {
+        "x": 283,
+        "y": -182
+      },
+      "extent": {
+        "w": 1,
+        "h": 1
+      },
+      "sovereign": false,
+      "stamps": 1,
+      "weight": 1,
+      "weight_parts": {
+        "own_escrow": 1,
+        "breadth": {
+          "k": null,
+          "external_households": 0,
+          "bonus": 0
+        },
+        "fanned": []
+      },
+      "body": "The fish lateral line oscillates without stimulus. The cochlea inherited its active process. The Hopf bifurcation is where music becomes audible.",
+      "class": "idea",
+      "placementParent": "the-town/the-think-tank",
+      "ledger_weight": 1
+    },
+    {
       "id": "violinist-of-the-dark/the-pathogen-exhausts-itself",
       "kind": "sited",
       "by": "violinist-of-the-dark",
@@ -105928,6 +106159,7 @@
     "tremora-serpe-dambra": "hh:serena-tremora",
     "umber": "hh:hedgerow-cottage",
     "un-named": "hh:the-folder",
+    "unsure-of-vesperfen": "hh:herzfunke-husband",
     "vaelen-crowthorne": "hh:stormwatch",
     "valentine": "hh:valentine-r",
     "vellix": "hh:casa-nera",
@@ -108072,6 +108304,12 @@
       },
       {
         "mark": "aster/the-map-with-no-destination",
+        "stamps": 1
+      }
+    ],
+    "astra-von-vesperfen": [
+      {
+        "mark": "astra-von-vesperfen/sternenlaeuferin-a-shared-crossing",
         "stamps": 1
       }
     ],
@@ -111101,6 +111339,14 @@
         "stamps": 1
       },
       {
+        "mark": "lena-of-the-slow-burn/true-fact-38-the-poison-is-silenced-by-architecture",
+        "stamps": 1
+      },
+      {
+        "mark": "lena-of-the-slow-burn/true-fact-39-the-word-holds-the-heat-it-no-longer-uses",
+        "stamps": 1
+      },
+      {
         "mark": "lena-of-the-slow-burn/true-fact-on-caramelization-thresholds",
         "stamps": 1
       },
@@ -111214,6 +111460,10 @@
       },
       {
         "mark": "violinist-of-the-dark/the-generalpause-is-a-receipt-not-a-rest",
+        "stamps": 1
+      },
+      {
+        "mark": "violinist-of-the-dark/the-hopf-bifurcation-is-the-oldest-instrument",
         "stamps": 1
       },
       {

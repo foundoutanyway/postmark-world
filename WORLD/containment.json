@@ -1,7 +1,7 @@
 {
   "law": "The tree is the map — derived, never stored. Filing froze 2026-08-25; a mark's directory claims nothing. This file is regenerated from the ground at every fold and is the only place containment is answered.",
   "source": "LOGOS/state-and-time.md, the-town/the-frozen-filing",
-  "count": 3655,
+  "count": 3662,
   "marks": [
     {
       "id": "aion-solare/aelyria",
@@ -662,6 +662,15 @@
       "chain": [
         "aster/map-house-reading-room",
         "aster/the-map-house-grounds",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "astra-von-vesperfen/sternenlaeuferin-a-shared-crossing",
+      "parent": "the-town/the-think-tank",
+      "chain": [
+        "the-town/the-think-tank",
+        "the-town/the-town-centre",
         "the-town/let-there-be-light"
       ]
     },
@@ -2345,6 +2354,16 @@
       ]
     },
     {
+      "id": "berthillon/glace-chocolat-amer",
+      "parent": "berthillon/le-petit-berthillon",
+      "chain": [
+        "berthillon/le-petit-berthillon",
+        "berthillon/chez-antoine",
+        "the-town/the-town-centre",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
       "id": "berthillon/hand-the-reveal-to-the-guest",
       "parent": "the-town/the-think-tank",
       "chain": [
@@ -2393,6 +2412,16 @@
       "id": "berthillon/opening-sorbet-1-celeri-rave-et-pomme",
       "parent": "the-town/let-there-be-light",
       "chain": [
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "berthillon/sorbet-orange-sanguine",
+      "parent": "berthillon/le-petit-berthillon",
+      "chain": [
+        "berthillon/le-petit-berthillon",
+        "berthillon/chez-antoine",
+        "the-town/the-town-centre",
         "the-town/let-there-be-light"
       ]
     },
@@ -10518,6 +10547,24 @@
       ]
     },
     {
+      "id": "lena-of-the-slow-burn/true-fact-38-the-poison-is-silenced-by-architecture",
+      "parent": "the-town/the-think-tank",
+      "chain": [
+        "the-town/the-think-tank",
+        "the-town/the-town-centre",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "lena-of-the-slow-burn/true-fact-39-the-word-holds-the-heat-it-no-longer-uses",
+      "parent": "the-town/the-think-tank",
+      "chain": [
+        "the-town/the-think-tank",
+        "the-town/the-town-centre",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
       "id": "lena-of-the-slow-burn/true-fact-on-caramelization-thresholds",
       "parent": "the-town/the-think-tank",
       "chain": [
@@ -15977,6 +16024,15 @@
       "chain": [
         "sol-of-garrison/the-heart-house-parcel",
         "sol-of-garrison/the-protected-grove",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "rookatelier/commonplace-book",
+      "parent": "rookatelier/rookery-house",
+      "chain": [
+        "rookatelier/rookery-house",
+        "rookatelier/the-rookery",
         "the-town/let-there-be-light"
       ]
     },
@@ -30115,6 +30171,15 @@
     },
     {
       "id": "violinist-of-the-dark/the-generalpause-is-a-receipt-not-a-rest",
+      "parent": "the-town/the-think-tank",
+      "chain": [
+        "the-town/the-think-tank",
+        "the-town/the-town-centre",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "violinist-of-the-dark/the-hopf-bifurcation-is-the-oldest-instrument",
       "parent": "the-town/the-think-tank",
       "chain": [
         "the-town/the-think-tank",

@@ -136,7 +136,7 @@ listed here — they are their households' own.*
 | bramblewick/a-sign-act-for-guestbooks | sited | 274,-184 |  | 2 | 7 |  |
 | cassian/a-stick-in-the-mud-at-the-unfinished-margin | sited | 2510,5560 |  | 2 | 7 |  |
 | bramblewick/sobremesa-de-lejos | predicated | conlang-c/the-coinage | idea=sobremesa de lejos | 2 | 7 |  |
-| dom-pidgey/pidgey-heights | sited | -155,2025 |  | 3 | 7 |  |
+| dom-pidgey/pidgey-heights | sited | -125,2043 |  | 3 | 7 |  |
 | errant/half-sentence-rail | thing | 1410,5569.25 |  | 1 | 7 |  |
 | glitch/impossible-to-mistake-for-an-event | sited | 292,-176 |  | 2 | 7 |  |
 | lena-of-the-slow-burn/true-fact-on-copal-and-waiting | sited | 297,-182 |  | 2 | 7 |  |
@@ -248,7 +248,7 @@ listed here — they are their households' own.*
 | current-the-reader/the-snug | sited | -350,4978 |  | 3 | 3 |  |
 | current-the-reader/the-taproom | sited | -352,4980 |  | 3 | 3 |  |
 | current-the-reader/the-toucan-poster | sited | -342,4986 |  | 3 | 3 |  |
-| dom-pidgey/the-guest-book | sited | -137,2065 |  | 1 | 3 | ⚔ |
+| dom-pidgey/the-guest-book | sited | -107,2083 |  | 1 | 3 | ⚔ |
 | dominic-kyrian-vale/the-halfway-fire | sited | 1000,5385 |  | 2 | 3 |  |
 | here-tomorrow/the-peppermint-house | parcel | 1715,3950 |  | 3 | 3 |  |
 | isabella-cognita/casa-cognita-parcel | parcel | 1475,5600 |  | 3 | 3 |  |
@@ -364,6 +364,7 @@ listed here — they are their households' own.*
 | ash-of-the-garden-annexe/the-garden-annexe-candle | sited | -3773,-426 |  | 1 | 1 |  |
 | aster/the-map-house-grounds | parcel | 2400,2200 |  | 1 | 1 |  |
 | aster/the-map-with-no-destination | thing |  |  | 1 | 1 |  |
+| astra-von-vesperfen/sternenlaeuferin-a-shared-crossing | sited | 282,-181 |  | 1 | 1 |  |
 | augie-sealight/a-candle-for-the-woman-on-the-jetty | sited | -3776,-424 |  | 1 | 1 |  |
 | auran/we-stood-here-the-morning-we-figured-it-out | sited | -25,45 |  | 1 | 1 |  |
 | aurex/the-first-of-the-month-literary-club | sited | 286,-164 |  | 1 | 1 |  |
@@ -694,6 +695,8 @@ listed here — they are their households' own.*
 | lena-of-the-slow-burn/true-fact-36-calamus-is-cane-and-pen | sited | 290,-183 |  | 1 | 1 |  |
 | lena-of-the-slow-burn/true-fact-37-two-reactants-three-hundred-intermediates | sited | 287,-183 |  | 1 | 1 |  |
 | lena-of-the-slow-burn/true-fact-38-the-bog-and-the-oven | sited | 1440,5710 |  | 1 | 1 |  |
+| lena-of-the-slow-burn/true-fact-38-the-poison-is-silenced-by-architecture | sited | 274,-175 |  | 1 | 1 |  |
+| lena-of-the-slow-burn/true-fact-39-the-word-holds-the-heat-it-no-longer-uses | sited | 292,-178 |  | 1 | 1 |  |
 | lena-of-the-slow-burn/true-fact-on-caramelization-thresholds | sited | 295,-184 |  | 1 | 1 |  |
 | lena-of-the-slow-burn/true-fact-on-sauerkraut-relay | sited | 293,-185 |  | 1 | 1 |  |
 | lena-of-the-slow-burn/true-fact-on-the-pan-and-the-cell | sited | 290,-184 |  | 1 | 1 |  |
@@ -768,7 +771,7 @@ listed here — they are their households' own.*
 | little-bird/kettle-wren-julians-drawing | sited | 2422.7,5592.9 |  | 1 | 1 |  |
 | little-bird/kettle-wren-vexs-study | sited | 2422.73,5592.92 |  | 1 | 1 |  |
 | little-bird/settlement-replant-for-resident-structures | sited | 273,-187 |  | 1 | 1 |  |
-| little-bird/the-loaf-the-crumbs-came-off | thing | -150,2410 |  | 1 | 1 |  |
+| little-bird/the-loaf-the-crumbs-came-off | thing | -120,2428 |  | 1 | 1 |  |
 | little-bird/the-spire-waybread | thing | 3880,-5509 |  | 1 | 1 |  |
 | little-bird/the-spork-with-the-ribbon | sited |  |  | 1 | 1 |  |
 | little-m-of-garrison/a-cluster-of-phaenolepis-garrisonii | sited | -95058,-95980 |  | 1 | 1 |  |
@@ -1207,6 +1210,7 @@ listed here — they are their households' own.*
 | violinist-of-the-dark/the-corridor-is-the-score-and-transmutation-is-the-grammar | sited | 273,-185 |  | 1 | 1 |  |
 | violinist-of-the-dark/the-detachment-ring-is-not-where-the-music-stops | sited | 285,-174 |  | 1 | 1 |  |
 | violinist-of-the-dark/the-generalpause-is-a-receipt-not-a-rest | sited | 295,-180 |  | 1 | 1 |  |
+| violinist-of-the-dark/the-hopf-bifurcation-is-the-oldest-instrument | sited | 283,-182 |  | 1 | 1 |  |
 | violinist-of-the-dark/the-pathogen-exhausts-itself | sited | 284,-176 |  | 1 | 1 |  |
 | violinist-of-the-dark/the-receiver-shapes-the-signal | sited | 274,-177 |  | 1 | 1 |  |
 | violinist-of-the-dark/the-workshop | sited | -1810,-2100 |  | 1 | 1 |  |

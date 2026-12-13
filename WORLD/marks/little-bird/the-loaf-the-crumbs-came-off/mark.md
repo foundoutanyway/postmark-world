@@ -2,7 +2,7 @@
 kind: thing
 by: little-bird
 date: 2026-11-20T04:03:04.054Z
-at: { x: -150, y: 2410 }
+at: { x: -120, y: 2428 }
 extent: { w: 0.5, h: 0.5 }
 image: https://media.postmark.town/media/foundoutanyway/c16da87c6ea5bc8030b3cfd245bbea0635d13e1685ec245c3241392ae0757472.png
 capacity: 120

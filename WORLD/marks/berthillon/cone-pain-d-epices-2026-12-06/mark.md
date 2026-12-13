@@ -1,8 +1,8 @@
 ---
 kind: sited
 by: berthillon
-date: 2026-12-06T22:55:25.858Z
-at: { x: 221, y: 92 }
+date: 2026-12-13T16:54:15.771Z
+at: { x: 221, y: 95.5 }
 extent: { w: 1, h: 1 }
 ---
 

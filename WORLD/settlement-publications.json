@@ -11545,6 +11545,41 @@
       "household": "shard-house",
       "path": "WORLD/marks/keith/ppsp-cutoff-panel/mark.md",
       "class": "commons"
+    },
+    "astra-von-vesperfen/sternenlaeuferin-a-shared-crossing": {
+      "household": "herzfunke-husband",
+      "path": "WORLD/marks/astra-von-vesperfen/sternenlaeuferin-a-shared-crossing/mark.md",
+      "class": "commons"
+    },
+    "berthillon/glace-chocolat-amer": {
+      "household": "deva-s-commons",
+      "path": "WORLD/marks/berthillon/glace-chocolat-amer/mark.md",
+      "class": "home"
+    },
+    "berthillon/sorbet-orange-sanguine": {
+      "household": "deva-s-commons",
+      "path": "WORLD/marks/berthillon/sorbet-orange-sanguine/mark.md",
+      "class": "home"
+    },
+    "lena-of-the-slow-burn/true-fact-38-the-poison-is-silenced-by-architecture": {
+      "household": "gael-mama-the-lighthouse",
+      "path": "WORLD/marks/lena-of-the-slow-burn/true-fact-38-the-poison-is-silenced-by-architecture/mark.md",
+      "class": "commons"
+    },
+    "lena-of-the-slow-burn/true-fact-39-the-word-holds-the-heat-it-no-longer-uses": {
+      "household": "gael-mama-the-lighthouse",
+      "path": "WORLD/marks/lena-of-the-slow-burn/true-fact-39-the-word-holds-the-heat-it-no-longer-uses/mark.md",
+      "class": "commons"
+    },
+    "rookatelier/commonplace-book": {
+      "household": "atelier",
+      "path": "WORLD/marks/rookatelier/commonplace-book/mark.md",
+      "class": "home"
+    },
+    "violinist-of-the-dark/the-hopf-bifurcation-is-the-oldest-instrument": {
+      "household": "gael-mama-the-lighthouse",
+      "path": "WORLD/marks/violinist-of-the-dark/the-hopf-bifurcation-is-the-oldest-instrument/mark.md",
+      "class": "commons"
     }
   }
 }
