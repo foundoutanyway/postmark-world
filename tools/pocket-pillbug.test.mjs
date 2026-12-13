@@ -9,7 +9,8 @@
 //   4. the office not answering is said, never a blank or a dead press
 //   5. the keyboard keeps its place, and a screen reader hears which list a name is in
 //   6. nothing off the map is drawn on it
-//   7. "held by" a resident the page has no body for is said plainly, never a button that does nothing
+//   7. "held by" a resident the page has no body for is said plainly, never a button that does nothing,
+//      even when they walk off after the panel is painted (7b)
 //
 // THE CAN-FAIL FLIP: the press handler back to `if (byId.has(id)) followInBubble(id)` reds 1, 2, 3 and 4.
 
@@ -48,12 +49,15 @@ const HOUSE = "rig-ash/the-rig-house", TABLE = "rig-ash/a-table", NEXT = "rig-cl
 // made in hand: in NO read's records, so the page's index has none of them
 const BAG = "rig-ash/a-satchel", LAME = "rig-ash/a-lame-for-dom", DISH = "rig-ash/a-dish", FEATHER = "rig-fen/a-heron-feather", GONE = "rig-ash/a-lost-thing";
 const PIC = "https://media.postmark.town/media/rig/aa.jpg";
-const PAN = "rig-cleo/a-borrowed-pan";
+const PAN = "rig-cleo/a-borrowed-pan", CUP = "rig-ash/a-lent-cup";
+let cleoWalks = true;   // test 7b walks rig-cleo off the page, and back
 const parcel = (id, by, at) => ({ id, by, household: by, kind: "parcel", tier: "market", at, extent: { w: 25, h: 25 }, body: "A house." });
 const RECORDS = {
   [HOUSE]: parcel(HOUSE, ACTOR, { ...HERE }), [NEXT]: parcel(NEXT, CLEO, { x: 261, y: 95.5 }),
   [TABLE]: { id: TABLE, by: ACTOR, household: ACTOR, kind: "sited", tier: "market", at: { x: 222, y: 96 }, extent: { w: 1, h: 1 }, body: "A table.", parent: HOUSE },
   // held by a resident the page has no body for (nobody walks as rig-zed here)
+  // held by a resident who is on the page until test 7b walks her off it
+  [CUP]: { id: CUP, by: ACTOR, household: ACTOR, kind: "thing", class: "thing", tier: "market", at: { x: 224, y: 96 }, extent: { w: 1, h: 1 }, body: "A lent cup.", held_by: CLEO },
   [PAN]: { id: PAN, by: CLEO, household: CLEO, kind: "thing", class: "thing", tier: "market", at: { x: 223, y: 96 }, extent: { w: 1, h: 1 }, body: "A borrowed pan.", held_by: "rig-zed" },
 };
 const READ = {
@@ -68,6 +72,7 @@ const look = (id, body, extra = {}) => ({ id, kind: "thing", household: "a-login
 const FOCUS = {
   [LAME]: look(LAME, "An olive-wood lame.", { image: PIC, held_by: ACTOR }),
   [BAG]: look(BAG, "A worn canvas satchel.", { held_by: ACTOR, holder: { capacity: 60, open: false },
+    predicates: [{ slot: "strap", value: "leather", body: "A long leather strap, worn soft at the shoulder." }],
     holds: { holder: BAG, count: 5, class: "thing", shows: "5 things", kinds: [{ kind: "candy", count: 2, shows: "2 candies" }], whole: [whole(DISH, "A Dish", 1)] } }),
   [DISH]: look(DISH, "A shallow dish.", { held_by: BAG, holder: { capacity: 9, open: false },
     holds: { holder: DISH, count: 1, class: "thing", shows: "1 thing", kinds: [], whole: [whole(FEATHER, "A Heron Feather")] } }),
@@ -108,8 +113,8 @@ async function bootStubOffice() {
       return send(READ);
     }
     if (url.pathname === "/world/investigate") return send(INSPECT[q.get("mark")] ?? { error: "bounce", defect: "no mark" });
-    if (url.pathname === "/world/present") return send({ at: 1000, residents: [{ handle: ACTOR, at: { ...HERE }, source: "walk", standing: true }, { handle: CLEO, at: { ...HERE }, source: "walk", standing: true }] });
-    if (url.pathname === "/world/walkers") return send({ at: 1000, walkers: [], standing: [{ handle: ACTOR, x: HERE.x, y: HERE.y, standing: true }, { handle: CLEO, x: HERE.x, y: HERE.y, standing: true }] });
+    if (url.pathname === "/world/present") return send({ at: 1000, residents: [{ handle: ACTOR, at: { ...HERE }, source: "walk", standing: true }, ...(cleoWalks ? [{ handle: CLEO, at: { ...HERE }, source: "walk", standing: true }] : [])] });
+    if (url.pathname === "/world/walkers") return send({ at: 1000, walkers: [], standing: [{ handle: ACTOR, x: HERE.x, y: HERE.y, standing: true }, ...(cleoWalks ? [{ handle: CLEO, x: HERE.x, y: HERE.y, standing: true }] : [])] });
     if (url.pathname === "/world/conversations") return send(CONVERSATIONS);
     // the resident's portfolio: nothing of theirs is published, so the read is the page's index
     if (url.pathname === "/world/my-marks") return send({ handle: ACTOR, drafts: [], docket: [], published: [RECORDS[TABLE]], backed: [{ ...RECORDS[HOUSE], yours: true, stamps: 1 }], complete: true, counts: { drafts: 0, docket: 0, published: 1, backed: 1 } });
@@ -274,7 +279,7 @@ test("5c. a spectator, with no key, opens a carried thing too", async (t) => {
   await p.close();
 });
 
-test("5d. the keyboard keeps its place: Enter on a name lands on the new column's name; a repaint of it keeps the scroll", async (t) => {
+test("5d. the keyboard keeps its place: Enter on a name lands on the new column's name; a repaint of it keeps the scroll and what was opened", async (t) => {
   if (!chromium) return t.skip(skipReason);
   await columnFor(me, { until: "whole things" });
   await page.locator(`.wv-homecol [data-homecol-go="${BAG}"]`).focus();
@@ -283,6 +288,7 @@ test("5d. the keyboard keeps its place: Enter on a name lands on the new column'
   assert.equal(await page.evaluate(() => document.activeElement?.closest(".wv-homecol-title")?.textContent ?? document.activeElement?.tagName), "A Satchel", "never thrown to the top of the page");
   assert.equal(await page.getByRole("group", { name: "things inside" }).getByRole("button", { name: "A Dish" }).count(), 1, "and a screen reader hears which list a name is in");
   await page.setViewportSize({ width: 1400, height: 320 });
+  await page.locator(".wv-homecol-fact-more summary").first().click();
   await page.evaluate(() => { document.querySelector(".wv-homecol-scroll").scrollTop = 90; });
   const was = await page.evaluate(() => document.querySelector(".wv-homecol-scroll").scrollTop);
   assert.ok(was > 0, "premise: it scrolls");
@@ -295,6 +301,7 @@ test("5d. the keyboard keeps its place: Enter on a name lands on the new column'
   FOCUS[BAG].holds = kept;
   assert.match(after.text, /6 things/, "premise: the column was told again");
   assert.equal(await page.evaluate(() => document.querySelector(".wv-homecol-scroll").scrollTop), was);
+  assert.equal(await page.evaluate(() => document.querySelector(".wv-homecol-fact-more").open), true, "and the line the reader opened stays open");
   assert.equal(await page.evaluate(() => document.activeElement?.getAttribute("data-homecol-go")), DISH);
   await page.setViewportSize({ width: 1400, height: 900 });
 });
@@ -330,6 +337,26 @@ test("7. \"held by\" a resident the page has no body for is named plainly, not a
   const group = page.getByRole("group", { name: "held by" });
   assert.equal(await group.getByRole("button").count(), 0, "nothing to press");
   assert.match(await group.textContent(), /rig-zed/, "and still named");
+});
+
+test("7b. a holder who walks off the page while the panel is open stops being a button", async (t) => {
+  if (!chromium) return t.skip(skipReason);
+  await columnFor(CUP, { until: "held by" });
+  const group = () => page.getByRole("group", { name: "held by" });
+  assert.equal(await group().getByRole("button").count(), 1, "premise: she is on the page, so it opens her");
+  cleoWalks = false;
+  try {
+    // only the walkers' own poll (every 15 s) learns she left: nothing else about the record moves, so nothing else repaints
+    await page.waitForFunction(() => {
+      const g = document.querySelector('.wv-homecol [role="group"][aria-label="held by"]');
+      return !!g && !g.querySelector("button") && /rig-cleo/i.test(g.textContent);
+    }, null, { timeout: 20000 }).catch(() => {});
+    assert.equal(await group().getByRole("button").count(), 0, "no button left that would press into nothing");
+    assert.match(await group().textContent(), /rig-cleo/i, "and still named");
+  } finally {
+    cleoWalks = true;
+    await page.evaluate(() => window.__pmViewer.reload());
+  }
 });
 
 test("6. nothing off the map is drawn on it, and the page threw nothing", async (t) => {

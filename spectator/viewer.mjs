@@ -14935,6 +14935,12 @@ export function mountViewer(appEl) {
     }
     walkState.walkers = rows;
     drawWalkers();
+    // a resident coming or going can change what an open column offers: a held thing's "held by" opens its holder only while
+    // they have a body here, so that column is told again (its key carries the presence; an unchanged key paints nothing)
+    const open = markInteraction.getState().selectedId;
+    const openMark = open ? byId.get(open) ?? offMapRecord(open) : null;
+    const holder = openMark ? heldBy(openMark) : null;
+    if (holder && !isThingId(holder)) renderBubbles();
     return true;
   }
   // The town's bodies for the resident path: the public `/world/walkers`, the
@@ -16226,7 +16232,9 @@ export function mountViewer(appEl) {
       // repaint happens exactly when one is owed (the column's own law)
       key: [id, d ? "read" : unread ?? "-", worldEpoch, enterExitEpoch, cameFrom ?? "", enter ?? "", inside.join(","), where.detail,
         icons.map((i) => `${i.key}${i.count ?? ""}`).join(","),
-        holding ? `${holding.count}/${holding.capacity}/${holding.open}/${holding.kinds.map((k) => k.shows).join(",")}/${(holding.things ?? []).map((x) => holding.names?.get(x) ?? x).join(",")}` : "-", carriedBy ?? "", heldIn ?? ""].join("|"),
+        holding ? `${holding.count}/${holding.capacity}/${holding.open}/${holding.kinds.map((k) => k.shows).join(",")}/${(holding.things ?? []).map((x) => holding.names?.get(x) ?? x).join(",")}` : "-", carriedBy ?? "", heldIn ?? "",
+        // whether a resident holder has a body on the page decides button or plain text, so it is part of what was painted
+        holderOfIt && !isThingId(holderOfIt) ? ((walkState.walkers ?? []).some((w) => w?.handle === holderOfIt) ? "here" : "away") : ""].join("|"),
       handle: String(mark.by ?? mark.household ?? "the town"),
       residentLink: false,
       kicker: kickerOf(mark),
