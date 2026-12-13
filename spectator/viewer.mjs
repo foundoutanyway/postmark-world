@@ -815,6 +815,112 @@ export function worldSayAnswer(answer = {}) {
   };
 }
 
+// ── WHO SAID IT, AS THE OFFICE SAYS IT (WLD-219; CORE-122, Darko 2026-11-19 19:49 and 22:05 EST) ─────────────────────────────────────────────────
+//
+// RULED: "A human's line reads 'DARKO, of Starforge', or 'the human of Starforge' until a town name is set." "Pronouns … show on the name's hover or
+// tap …, not on every line." "A human's line shows '· beside Kogane' with that resident's small face." "A human line with no recorded shoulder shows no
+// 'beside' part, never guessed." The office serves each piece on the line itself (POS-1132: `speaker`, `pronouns`, `beside`); these read them and derive
+// nothing: no presentation from a handle, no shoulder from where anyone stands now.
+const servedText = (v) => (typeof v === "string" && v.trim() ? v.trim() : null);
+/** A spoken line's byline parts: { name, pronouns, beside }. `name` is the served `speaker` for a human, else the line's handle; the others are null when unserved. */
+export function speechByline(v) {
+  return { name: servedText(v?.speaker) ?? String(v?.handle ?? ""), pronouns: servedText(v?.pronouns), beside: servedText(v?.beside) };
+}
+/** handle → { name, pronouns } for every speaker whose own served line names them otherwise (a household's human), from a thread's voices; the newest line wins. */
+export function speakersShownAs(voices = []) {
+  const out = new Map();
+  for (const v of Array.isArray(voices) ? voices : []) {
+    const name = servedText(v?.speaker);
+    if (!name || !v?.handle) continue;
+    out.set(String(v.handle), { name, pronouns: servedText(v?.pronouns) });
+  }
+  return out;
+}
+
+// ── THE HUMAN'S SPEAK BOX (WLD-219; CORE-122 points 3, 5, 7 and 8) ───────────────────────────────────────────────────────────────────────────
+//
+// RULED (Darko 2026-11-19 19:49 EST, as written on WLD-219): "The speak box says 'Speaking beside Kogane, in the Swallets', with the resident's face, and
+// lets you switch among your residents. It defaults to the World page's Act As choice, otherwise to the office's disclosed pick, shown before sending. It
+// always sends `with`." (22:05 EST) "The box says '… at the Origin'." "Reply works in any conversation your chosen resident can be heard in, and elsewhere
+// says why ('Kogane isn't in this room')." And the box is "that whole like selection pane of who you want to speak as and what you want to type" (19:49).
+// The World page had no human voice of its own (its SAY sheet spoke only AS the Act-As resident), so the sheet gains the choice of voice: "yourself", the
+// ruled box, or the Act-As resident's own voice, exactly as it was. "Yourself" is the default (Jetto, as lead, within CORE-122, for town 4780's case: a
+// person typing in a browser is the household's human).
+export const SAY_VOICE = Object.freeze({ HUMAN: "human", RESIDENT: "resident" });
+
+/**
+ * The apex envelope a say is sent in: { args, handle, extra } for apexAct(action, args, handle, extra). PURE, so the one rule is testable here.
+ * THE HUMAN'S VOICE ALWAYS NAMES ITS SHOULDER: `as: "human"` and `beside` on every send, the chosen resident or else the Act-As one, never omitted (an
+ * omitted `beside` is the office choosing for you, which is town 4780). `beside` is the apex's word for the say handler's `with` (office
+ * src/human-actor.mjs: "`beside:` is the apex's word for the flat door's `with:`"); the orienting `handle` is the same resident. The resident's own voice is
+ * today's envelope, unchanged. `reply_to` rides additively in either, exactly the id the office served.
+ */
+export function sayEnvelope({ voice = SAY_VOICE.HUMAN, text = "", replyTo = null, beside = null, actAs = null } = {}) {
+  const args = { ...(text ? { text } : {}), ...(replyTo !== null && replyTo !== undefined ? { reply_to: replyTo } : {}) };
+  if (voice !== SAY_VOICE.HUMAN) return { args, handle: actAs || null, extra: {} };
+  const shoulder = String(beside || actAs || "").trim() || null;
+  // no resident to stand beside (none chosen and no Act As): REFUSED here, never sent without one (the office would pick, which is town 4780)
+  if (!shoulder) return { args, handle: null, extra: null, refused: "choose one of your residents to speak beside first — nothing was sent" };
+  return { args, handle: shoulder, extra: { as: "human", beside: shoulder } };
+}
+
+/**
+ * "Speaking beside Kogane, in the Swallets" · "… at the Origin" (point 7) · "Speaking beside Kogane" while the place is not yet known. PURE.
+ * The place is the office's own place words (office src/world.mjs § placeWords): a nest of names ("The Snug, the Swallets") reads "in …"; "near …" and
+ * "aboard …" are kept as the office says them; "open ground" reads "on open ground". The SAME words as the Site's Conversations box (UI-9), agreed between
+ * the two lanes on 2026-12-10.
+ */
+export function shoulderWords({ name = "", place = null, atOrigin = false } = {}) {
+  const who = String(name ?? "").trim();
+  if (!who) return "";
+  if (atOrigin) return `Speaking beside ${who}, at the Origin`;
+  const where = String(place ?? "").trim();
+  if (!where) return `Speaking beside ${who}`;
+  const worded = /^(near|aboard) /.test(where) ? where : where === "open ground" ? "on open ground" : `in ${where}`;
+  return `Speaking beside ${who}, ${worded}`;
+}
+/** Point 7: the office stood the voice at the Origin, {0,0} where the ferry lands (a listen's `where`). PURE. */
+export const atTheOrigin = (where) => Number(where?.x) === 0 && Number(where?.y) === 0 && where?.x !== undefined && where?.y !== undefined;
+
+/**
+ * The one request the box makes before a send, to say where the chosen resident stands (points 3, 7, 8): the apex's BARE READ beside them, a GET with no
+ * act and no body. A read writes nothing: no say, no listen, so nobody is marked present for opening a box (WLD-219 review, Jetto's ruling 2026-12-10). PURE.
+ */
+export function shoulderReadRequest(beside) {
+  return { method: "GET", path: `/world/apex?handle=${encodeURIComponent(String(beside ?? ""))}&read_shape=v2` };
+}
+/** Would this office request write presence? Anything but a GET does, and so does any request naming the say act (a listen is presence). PURE. */
+export function writesPresence(req) {
+  return !req || String(req.method ?? "GET").toUpperCase() !== "GET" || req.body?.do === "say" || /[?&]do=say\b/.test(String(req.path ?? ""));
+}
+const earshotOf = (d) => { const v = d != null && typeof d === "object" ? (d.value ?? d.default) : d; const n = Number(v); return v != null && v !== "" && Number.isFinite(n) && n > 0 ? n : null; };
+/**
+ * Point 8: can the chosen resident be heard in the conversation being replied to? From the bare read beside them (`GET /world/apex?handle=…&read_shape=v2`,
+ * which hears through the office's shared ear and MARKS NO ONE PRESENT; Office world-apex.mjs § HEARD) and the replied room's own served voices, by the
+ * rule the office's conversations feed gives a listener ("anchor a listener on the ground by distance from those": each voice's own x, y):
+ *   true   a say they hear is one of this room's (its id), or they stand within earshot of one of this room's voices;
+ *   false  they stand beyond earshot of every voice the room served, AND the served voices are the whole room on the ground;
+ *   null   either side does not say (no standpoint, no positions, no earshot), or distance can't decide: the box says nothing, and the office's own answer
+ *          to the send stands. Distance can't decide in a conversation aboard a vessel (the office counts everyone aboard as in the room, at any distance:
+ *          voices.mjs openConversationAt, `v.aboard && here.aboard`), nor when the room has more voices (`voice_count`) than the feed served.
+ * PURE. `read` is the v2 bare read; `roomVoices` the room's served voices ({ id?, x, y }); `thread` the room's served thread ({ aboard?, voice_count? });
+ * `earshotM` the office's earshot in metres.
+ */
+export function shoulderInRoom({ read = null, roomVoices = [], thread = null, earshotM = null } = {}) {
+  const voices = Array.isArray(roomVoices) ? roomVoices : [];
+  const ids = new Set(voices.filter((v) => v?.id != null).map((v) => String(v.id)));
+  const heard = Array.isArray(read?.heard) ? read.heard : [];
+  if (heard.some((h) => h?.id != null && ids.has(String(h.id)))) return true;
+  const at = read?.you?.at;
+  const placed = voices.filter((v) => Number.isFinite(Number(v?.x)) && Number.isFinite(Number(v?.y)));
+  const reach = Number(earshotM);
+  if (!at || !Number.isFinite(Number(at.x)) || !Number.isFinite(Number(at.y)) || !placed.length || !Number.isFinite(reach) || reach <= 0) return null;
+  if (placed.some((v) => Math.hypot(Number(v.x) - Number(at.x), Number(v.y) - Number(at.y)) <= reach)) return true;
+  if (thread?.aboard === true) return null;                          // aboard: the office counts everyone aboard as in the room, at any distance
+  if (Number(thread?.voice_count) > voices.length) return null;      // a room past its page: the near voice may be one the feed didn't serve
+  return false;
+}
+
 export function summarizeBackers(rows = [], limit = 5) {
   const holders = (rows ?? [])
     .map((row) => ({
@@ -14226,32 +14332,39 @@ export function mountViewer(appEl) {
     for (const v of voices) {
       const at = convoWhen(v?.at);
       const vf = faceOf(String(v?.handle ?? ""));
+      const by = speechByline(v);   // WLD-219: a human's ruled name and recorded shoulder, as served on the line (a resident's line: its handle, nothing added)
       blocks.push({ type: "paragraph", speaker: String(v?.handle ?? ""), look: vf.avatar || vf.color || "", spans: [   // `speaker`: the column puts that speaker's face before the line (WLD-215)
-        { type: "strong", spans: [{ type: "text", text: String(v?.handle ?? "") }] },
+        { type: "strong", spans: [{ type: "text", text: by.name }] },
+        ...(by.beside ? [{ type: "text", text: ` · beside ${by.beside}` }] : []),
         { type: "text", text: `${at ? ` (${at})` : ""}: ${String(v?.said ?? "")}` },
       ] });
     }
+    // WLD-219: the header's speakers name a human as their own lines do (the presentation served on this thread's voices for that handle), with pronouns for a hover
+    const shownAs = speakersShownAs(voices);
     return {
       // THE KEY DOES NOT MOVE WITH THE TALK (CORE-82): the column repaints when the key changes, and a repaint would rebuild the circle reader
       // under the reader's cursor. The reader refreshes itself in place (homeColumn.refreshReader), keeping scroll, focus and open circles.
       key: [id, "circles"].join("|"),
       // the shared circle reader (spectator/circle-reader.mjs) draws the room's circles where the flat statements stood; `door.blocks`
       // below are the words the map already holds, shown only if the reader could not read the room
-      // READING-ONLY ON A PHONE (Wright 2026-11-14 23:59Z): the phone World page keeps its reading-only mode, so the reader there carries no Reply
-      // buttons (the SAY sheet lives in the rail that page does not show); the circle's link to the conversations page, where the speaking box is, stays.
-      // The host option, not a stylesheet hide: it is re-read on every render, so a resize or rotation reaches the open reader in place.
+      // Reply is the host option, not a stylesheet hide: it is re-read on every render, so a sign-in or an Act As switch reaches the open reader in place.
+      // The circle's link to the conversations page stays beside it. (From 2026-11-14, Wright 23:59Z, to WLD-219 the phone World page was reading-only here.)
       // WLD-215: the column draws this conversation's ONE header (title, live, counts, began, latest, who spoke), so the reader drops its own (`hostOwnsHeader`), and
       // every line and speaker wears the page's own face for that handle (`faceOf`, the occupant tokens' source: no new fetch, a fresh node per call).
-      reader: { roomId: tid, source: convoReaderSource, canReply: canAct() && !onPhone(), onReply: (target) => setReplyTarget(target), hrefForCircle: (c) => `/conversations/#circle-${encodeURIComponent(c)}`,
+      // REPLY ON PHONES TOO (WLD-219, CORE-122 point 5; Darko 2026-11-19 19:49 EST: "it would be nice if you could just hit like reply to one of the like existing
+      // says"): the one speaking form moves under the pressed line (setReplyTarget → the reader's holdUnder), inside this column, so a phone reaches it without the
+      // rail. Until 2026-12-10 this was `canAct() && !onPhone()`: the phone World page was reading-only because the form lived only in the rail it does not show.
+      reader: { roomId: tid, source: convoReaderSource, canReply: canAct(), onReply: (target) => setReplyTarget(target), hrefForCircle: (c) => `/conversations/#circle-${encodeURIComponent(c)}`,
         hostOwnsHeader: true, faceForSpeaker: (h) => { const f = faceOf(h); return speakerFaceEl(document, { name: f.name, monogram: f.monogram, color: f.color, picture: f.avatar ?? null }, (u) => markImagePath({ image: u })); },   // the same gate the occupant tokens' pictures pass (the column's own imagePath)
-        identityForSpeaker },   // WLD-249: the host's whole identity when it set one for this viewer (null without: the face above and the name, as ever)
+        identityForSpeaker,   // WLD-249: the host's whole identity when it set one for this viewer (null without: the face above and the name, as ever)
+        pronounsForSpeaker: heldPronouns },   // WLD-219 (point 2): a resident's pronouns as this page already holds them (a card it read); never a read of its own
       handle: "the-town", residentLink: false,
       kicker: live ? "a conversation · live" : "a conversation · gone quiet",
       // the old "now" row's meaning, kept where "live" is said
       kickerTitle: live ? "live: a conversation lasts the settlement" : "gone quiet: an earlier settlement's",
       title: String(t.place ?? "somewhere"),
       region: [`${n} statement${n === 1 ? "" : "s"} · ${people.length} speaker${people.length === 1 ? "" : "s"}`, convoWhen(t.started) ? `began ${convoWhen(t.started)}` : "", convoWhen(t.latest) ? `latest ${convoWhen(t.latest)}` : ""].filter(Boolean).join(" · "),
-      speakers: people.map((h) => { const f = faceOf(String(h)); return { handle: String(h), name: String(h), look: f.avatar || f.color || "" }; }),
+      speakers: people.map((h) => { const f = faceOf(String(h)); const as = shownAs.get(String(h)); return { handle: String(h), name: as?.name ?? String(h), look: f.avatar || f.color || "", ...(as?.pronouns ? { pronouns: as.pronouns } : {}) }; }),
       leadImage: null,
       door: { blocks },
       byline: false,   // WLD-215: "live" is said once, at the top; no second line saying the same
@@ -15119,8 +15232,9 @@ export function mountViewer(appEl) {
   // flattens the transport so callers keep reading the verb's fields exactly
   // as they did on the flat routes, and parks the apex's own fields under
   // `_apex` for any reader that wants the terms.
-  async function apexAct(action, args = {}, handle = state.handle) {
-    const body = { do: action, ...(Object.keys(args).length ? { args } : {}), ...(handle ? { handle } : {}) };
+  // `extra`: the envelope's own fields beside `do` (WLD-219: a human's say carries `as` and `beside` there, as the cockpit's does); none by default
+  async function apexAct(action, args = {}, handle = state.handle, extra = {}) {
+    const body = { do: action, ...(Object.keys(args).length ? { args } : {}), ...(handle ? { handle } : {}), ...extra };
     const response = await officeCall("/world/apex", { method: "POST", body });
     const raw = response.body ?? {};
     // the creatures that answered this act (play fix 35): their lines, as a note,
@@ -16272,8 +16386,9 @@ export function mountViewer(appEl) {
     const who = asWho();
     return officeUrl(`/world/apex?${param}=${encodeURIComponent(id)}&cards=names${who ? `&handle=${encodeURIComponent(who)}${lensQuery(state.outsider)}` : ""}`);   // the close look sees as the read does (WLD-26)
   }
+  const closeLookKey = (param, id) => `${asWho()}|${param}|${id}${state.outsider ? "|" + OUTSIDER_LENS : ""}`;
   function loadCloseLook(param, id) {
-    const key = `${asWho()}|${param}|${id}${state.outsider ? "|" + OUTSIDER_LENS : ""}`;
+    const key = closeLookKey(param, id);
     const held = closeLooks.get(key);
     if (held && (held.pending || Date.now() - held.at < CLOSE_LOOK_MS)) return held;
     const gen = closeLookGen;
@@ -16299,6 +16414,14 @@ export function mountViewer(appEl) {
   // the one the office holds now, so a picture changed since the site last built
   // `residents-meta.json` reaches the map's face the moment the column is opened.
   const residentCards = new Map();   // handle -> { at, card, pending }
+  // WLD-219 (CORE-122 point 2): a resident's pronouns for a byline's hover or tap, from what this page already holds (their close look, else their card) —
+  // the same order residentProfileView reads — and never a read of its own: a resident whose card the page has not read shows none.
+  function heldPronouns(handle) {
+    const h = String(handle ?? "");
+    const look = closeLooks.get(closeLookKey("investigate", h))?.read ?? null;   // loadCloseLook's own key, read without asking
+    const card = residentCards.get(h)?.card ?? null;
+    return servedText(look?.pronouns) ?? servedText(card?.pronouns);
+  }
   function residentCard(handle) {
     const held = residentCards.get(handle);
     if (held && (held.pending || Date.now() - held.at < CLOSE_LOOK_MS)) return held.card ?? null;
@@ -18178,6 +18301,8 @@ export function mountViewer(appEl) {
     if (sheet) {
       if (e.target.closest(".wv-act-close")) sheet.remove();
       else if (e.target.closest(".wv-say-send")) sendSay(sheet);
+      // WLD-219: the voice is the sheet's own choice: "yourself" (beside a resident) or the Act-As resident's own voice
+      else if (e.target.closest(".wv-say-who-opt")) { sayVoice = e.target.closest(".wv-say-who-opt").dataset.sayVoice === SAY_VOICE.RESIDENT ? SAY_VOICE.RESIDENT : SAY_VOICE.HUMAN; renderSayVoice(sheet); }
       else if (e.target.closest(".wv-act-preview-btn")) previewStakeSheet(sheet);
       else if (e.target.closest(".wv-act-confirm")) confirmStakeSheet(sheet);
       return;
@@ -18532,7 +18657,11 @@ export function mountViewer(appEl) {
       // say sheet, and this handler used to reach them unguarded — a keystroke
       // in the say box would have thrown on `.wv-act-preview` before the box was
       // ever sent. Dispatch on the sheet's own declared mode rather than hoping.
-      if (sheet.dataset.mode === "say") { syncSayBox(sheet); return; }
+      if (sheet.dataset.mode === "say") {
+        // WLD-219: switching the resident spoken beside (point 3: "lets you switch among your residents"); only one of the key's own is taken
+        if (e.target.classList.contains("wv-say-shoulder-pick")) { if (myResidents().includes(e.target.value)) { sayBeside = e.target.value; renderSayVoice(sheet); } return; }
+        syncSayBox(sheet); return;
+      }
       $(sheet, ".wv-act-preview").hidden = true;
       $(sheet, ".wv-act-confirm").disabled = true;
       $(sheet, ".wv-act-answer").hidden = true;
@@ -19276,29 +19405,144 @@ export function mountViewer(appEl) {
     const words = document.createElement("span");
     words.className = "wv-say-reply-text";
     const said = String(sayReplyTo.said ?? "");
-    words.textContent = `replying to ${sayReplyTo.handle}: ${[...said].length > 80 ? `${[...said].slice(0, 80).join("")}…` : said}`;   // their words: text, never markup
+    // WLD-219 (point 5, "naming who you reply to"): as the line names them, a human by their ruled presentation (`name`), a resident by handle
+    words.textContent = `replying to ${sayReplyTo.name || sayReplyTo.handle}: ${[...said].length > 80 ? `${[...said].slice(0, 80).join("")}…` : said}`;   // their words: text, never markup
     const clearBtn = document.createElement("button");
     clearBtn.type = "button";
     clearBtn.className = "wv-say-reply-clear";
     clearBtn.setAttribute("aria-label", "stop replying to this say");
     clearBtn.textContent = "Clear";
-    clearBtn.addEventListener("click", () => { sayReplyTo = null; renderReplyTarget(sheet); $(sheet, ".wv-say-text")?.focus(); });
+    // Clear stops replying. On a desktop the box goes home to the rail; on a phone the rail is not shown, so the box and its draft stay where they are, in view
+    clearBtn.addEventListener("click", () => { sayReplyTo = null; renderReplyTarget(sheet); if (!onPhone()) sayBoxHome(sheet); renderSayVoice(sheet); $(sheet, ".wv-say-text")?.focus(); });
     row.appendChild(words);
     row.appendChild(clearBtn);
   }
-  /** a Reply pressed in a circle: open the SAY sheet (or reuse the open one) with that say as the target */
+  // ── THE ONE BOX THAT MOVES (WLD-219; CORE-122 point 5, RULED Darko 2026-11-19 19:51 EST: "agreed with your refinement" — "one box that moves to the line
+  // you pressed, not a box per line, so your draft and your resident choice carry over") ─────────────────────────────────────────────────────────────────
+  // The SAY sheet is the one form. A Reply moves THAT node under the pressed line in the conversation column (the reader's holdUnder), so its draft and its
+  // choices travel with it and a phone reaches it there; Clear, or a line the reader no longer draws, brings the same node home to the rail.
+  /** the SAY sheet back in its own home, the rail's action host (the reader lets go of it first) */
+  function sayBoxHome(sheet) {
+    if (!sheet) return;
+    homeColumn.reader?.()?.release?.();
+    const host = $(root, ".wv-actions-host");
+    if (host && sheet.parentElement !== host) host.appendChild(sheet);
+  }
+  /** a Reply pressed in a circle: open the SAY sheet (or reuse the open one, its draft kept) with that say as the target, under that line */
   function setReplyTarget(target) {
     if (!target || target.id === undefined || target.id === null) return;
     let sheet = root.querySelector(".wv-say-sheet");
     if (!sheet) { openSayBox(); sheet = root.querySelector(".wv-say-sheet"); }     // a fresh sheet starts with no target; the one chosen is set below
-    sayReplyTo = { id: target.id, handle: String(target.handle ?? ""), said: String(target.said ?? "") };
-    if (sheet) { renderReplyTarget(sheet); sheet.scrollIntoView?.({ behavior: "smooth", block: "nearest" }); $(sheet, ".wv-say-text")?.focus(); }
+    sayReplyTo = { id: target.id, handle: String(target.handle ?? ""), name: String(target.name ?? target.handle ?? ""), said: String(target.said ?? "") };
+    if (!sheet) return;
+    renderReplyTarget(sheet);
+    // under the line, if the column's reader draws it; else the sheet stays where it is (the rail), as before
+    homeColumn.reader?.()?.holdUnder?.(target.id, sheet, { onLost: (node) => sayBoxHome(node) });
+    renderSayVoice(sheet);               // the voice and shoulder ride along; whether the shoulder is in THIS room is asked again (point 8)
+    sheet.scrollIntoView?.({ behavior: "smooth", block: "nearest" });
+    $(sheet, ".wv-say-text")?.focus();
+  }
+
+  // ── WHO SPEAKS, AND BESIDE WHOM (WLD-219; CORE-122 points 3, 7 and 8; the rules are the pure sayEnvelope / shoulderWords / shoulderInRoom above) ─────────
+  // The sheet's own state, kept with the one sheet as it moves: the voice ("yourself", the default, or the Act-As resident's own) and, for "yourself",
+  // the resident spoken beside (the Act-As one until switched). A sheet opened fresh starts at those defaults again.
+  let sayVoice = SAY_VOICE.HUMAN;
+  let sayBeside = null;
+  let shoulderAsk = 0;                 // a later ask supersedes an earlier answer
+  const myResidents = () => (state.whoami?.handles ?? []).map(String);
+  const residentName = (h) => faceOf(h).name || h;
+  /** the voice choice and, for "yourself", the shoulder line with its face and switch: drawn from the sheet's state, its words as text, never markup */
+  function renderSayVoice(sheet) {
+    if (!sheet) return;
+    const who = $(sheet, ".wv-say-who");
+    const shoulder = $(sheet, ".wv-say-shoulder");
+    if (!who || !shoulder) return;
+    if (!sayBeside || !myResidents().includes(sayBeside)) sayBeside = state.handle || myResidents()[0] || null;
+    // a control the visitor is using keeps the keyboard through the redraw (the same control, in its fresh node)
+    const active = document.activeElement;
+    const refocus = active && sheet.contains(active)
+      ? (active.classList.contains("wv-say-shoulder-pick") ? ".wv-say-shoulder-pick" : active.classList.contains("wv-say-who-opt") ? `.wv-say-who-opt[data-say-voice="${active.dataset.sayVoice}"]` : null) : null;
+    queueMicrotask(() => { if (refocus) sheet.querySelector(refocus)?.focus(); });
+    while (who.firstChild) who.removeChild(who.firstChild);
+    const choice = (voice, label) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "wv-say-who-opt";
+      b.dataset.sayVoice = voice;
+      b.setAttribute("aria-pressed", String(sayVoice === voice));
+      b.textContent = label;
+      return b;
+    };
+    who.appendChild(choice(SAY_VOICE.HUMAN, "yourself"));
+    if (state.handle) who.appendChild(choice(SAY_VOICE.RESIDENT, `as ${residentName(state.handle)}`));
+    const human = sayVoice === SAY_VOICE.HUMAN;
+    shoulder.hidden = !human;
+    const text = $(sheet, ".wv-say-text");
+    if (text) text.placeholder = human ? "say something beside them…" : "say something where you stand…";
+    if (!human) { $(sheet, ".wv-say-roomnote")?.setAttribute("hidden", ""); return; }
+    while (shoulder.firstChild) shoulder.removeChild(shoulder.firstChild);
+    if (!sayBeside) return;
+    const f = faceOf(sayBeside);
+    shoulder.appendChild(speakerFaceEl(document, { name: f.name, monogram: f.monogram, color: f.color, picture: f.avatar ?? null }, (u) => markImagePath({ image: u })));
+    const words = document.createElement("span");
+    words.className = "wv-say-shoulder-words";
+    words.textContent = shoulderWords({ name: residentName(sayBeside) });   // the place follows from the office's read (askShoulder), never guessed here
+    shoulder.appendChild(words);
+    if (myResidents().length > 1) {
+      const pick = document.createElement("select");
+      pick.className = "wv-say-shoulder-pick";
+      pick.setAttribute("aria-label", "speak beside which of your residents");
+      for (const h of myResidents()) {
+        const o = document.createElement("option");
+        o.value = h; o.textContent = residentName(h); o.selected = h === sayBeside;
+        pick.appendChild(o);
+      }
+      shoulder.appendChild(pick);
+    }
+    askShoulder(sheet);
+  }
+  /**
+   * Shown before sending, in the office's own words: where the chosen resident stands, and whether they can be heard in the conversation being replied to
+   * (point 8). The ask is a READ and writes nothing: the apex's bare read beside that resident (`read_shape: "v2"`: `you.here` is the office's place words,
+   * `you.at` the standpoint, `heard` the shared ear's last sounds, which marks no one present; Office world-apex.mjs § HEARD). Until WLD-219's review this was
+   * a wordless listen, and a listen is presence: it put the human in that room's listeners for fifteen minutes just for opening the box. A refused read says
+   * so, and names no place.
+   */
+  async function askShoulder(sheet) {
+    const mine = ++shoulderAsk;
+    const beside = sayBeside;
+    if (!beside) return;
+    let read = null;
+    try {
+      const ask = shoulderReadRequest(beside);
+      const r = await fetch(officeUrl(ask.path), { method: ask.method, headers: { accept: "application/json", ...authHeaders() }, credentials: "same-origin" });
+      read = await r.json().catch(() => null);
+      if (!r.ok && read && !read.error) read = { error: "bounce", defect: `the office answered ${r.status}` };
+    } catch { read = null; }
+    if (mine !== shoulderAsk || !sheet.isConnected || sayVoice !== SAY_VOICE.HUMAN || sayBeside !== beside) return;
+    const words = $(sheet, ".wv-say-shoulder-words");
+    const refused = !read || read.error || read.defect;
+    if (words) {
+      words.textContent = refused
+        ? `${shoulderWords({ name: residentName(beside) })} — ${String(read?.defect ?? "the office could not say where")}`   // no place claimed
+        : shoulderWords({ name: residentName(beside), place: read.you?.here ?? null, atOrigin: atTheOrigin(read.you?.at) });
+    }
+    const note = $(sheet, ".wv-say-roomnote");
+    if (!note) return;
+    const roomId = sayReplyTo ? homeColumn.reader?.()?.getState?.()?.roomId : null;
+    const { dials: sayDials } = dialOf({ dials: currentReadDials(), marks: byId }, SAY_CLASS_ID);   // the say class's dials, read as sayNote reads them
+    const earshotM = sayDials?.earshot_m ?? convoMeta?.earshot_m ?? null;
+    const roomThread = roomId ? convoThreadById(String(roomId)) : null;
+    const same = !refused && roomId ? shoulderInRoom({ read, roomVoices: roomThread?.voices ?? [], thread: roomThread, earshotM: earshotOf(earshotM) }) : null;
+    note.hidden = same !== false;
+    note.textContent = same === false ? `${residentName(beside)} isn't in this room.` : "";
   }
   function openSayBox() {
     const host = $(root, ".wv-actions-host");
     if (!host) return;
     root.querySelectorAll(".wv-act-sheet").forEach((sheet) => sheet.remove());
     sayReplyTo = null;                 // a sheet that is opened is empty, and so is its target: a reply is carried only by an explicit Reply (setReplyTarget)
+    sayVoice = SAY_VOICE.HUMAN; sayBeside = state.handle || null;   // WLD-219: "yourself", beside the Act-As resident, until the visitor chooses otherwise
     const sheet = document.createElement("div");
     sheet.className = "wv-act-sheet wv-say-sheet";
     sheet.dataset.mode = "say";
@@ -19315,6 +19559,10 @@ export function mountViewer(appEl) {
       // THE NUMBERS ARE THE OFFICE'S (POS-678): the say class's dials (dialOf, the
       // /world/dials table first), else the conversations read's; never the page's own
       + `<p class="wv-act-note wv-say-note">${esc(sayNote())}</p>`
+      // WLD-219: who speaks (yourself, or the Act-As resident's own voice) and, for yourself, beside whom and where; filled by renderSayVoice
+      + `<div class="wv-act-row wv-say-who" role="group" aria-label="who speaks"></div>`
+      + `<div class="wv-act-row wv-say-shoulder" aria-live="polite"></div>`
+      + `<p class="wv-act-note wv-say-roomnote" hidden></p>`
       + `<div class="wv-act-row wv-say-reply" hidden></div>`
       + `<div class="wv-act-row"><textarea class="wv-say-text" rows="3" maxlength="500" placeholder="say something where you stand…"></textarea></div>`
       + `<div class="wv-act-row"><span class="wv-say-count wv-quiet">0 / 500</span>`
@@ -19323,6 +19571,7 @@ export function mountViewer(appEl) {
       + `<div class="wv-say-heard" hidden></div>`;
     host.appendChild(sheet);
     renderReplyTarget(sheet);          // hidden: the new sheet has no target
+    renderSayVoice(sheet);
     // the numbers not yet in hand are asked of the office now, and the note says them when they land
     if (!convoMeta) loadConversations().then(() => {
       const note = sheet.isConnected ? $(sheet, ".wv-say-note") : null;
@@ -19352,9 +19601,12 @@ export function mountViewer(appEl) {
     answer.textContent = "carrying it…";
     let rendered;
     try {
-      // reply_to is ADDITIVE: absent unless a Reply was chosen, and exactly the id the office served on that line
-      const response = await apexAct("say", { text, ...(sayReplyTo ? { reply_to: sayReplyTo.id } : {}) });
-      rendered = worldSayAnswer(response.body);
+      // reply_to is ADDITIVE: absent unless a Reply was chosen, and exactly the id the office served on that line. WLD-219: the envelope is sayEnvelope's,
+      // so "yourself" always goes out as: "human" with its beside, and the resident's own voice goes out exactly as it always did
+      const env = sayEnvelope({ voice: sayVoice, text, replyTo: sayReplyTo ? sayReplyTo.id : null, beside: sayBeside, actAs: state.handle });
+      rendered = env.refused
+        ? { kind: "refusal", text: env.refused, voices: [], listeners: [] }
+        : worldSayAnswer((await apexAct("say", env.args, env.handle, env.extra)).body);
     } catch (error) {
       rendered = { kind: "refusal", text: `the say door could not be reached — ${error.message}`, voices: [], listeners: [] };
     }
@@ -19386,8 +19638,9 @@ export function mountViewer(appEl) {
     const heard = $(sheet, ".wv-say-heard");
     if (heard) {
       heard.hidden = !rendered.voices.length;
-      heard.innerHTML = rendered.voices.slice(-6).map((v) =>
-        `<p class="wv-say-voice"><b>${esc(v.handle ?? "")}</b> <span class="wv-quiet">${esc(v.distance ?? "")} · ${esc(v.ago ?? "")}</span><br>${esc(v.said ?? "")}</p>`).join("");
+      // WLD-219: who said each, as the office says it (a human's ruled name, pronouns on its hover, "· beside" only when the line kept the shoulder)
+      heard.innerHTML = rendered.voices.slice(-6).map((v) => { const by = speechByline(v);
+        return `<p class="wv-say-voice"><b${by.pronouns ? ` title="${esc(by.pronouns)}"` : ""}>${esc(by.name)}</b>${by.beside ? ` <span class="wv-quiet">· beside ${esc(by.beside)} —</span>` : ""} <span class="wv-quiet">${esc(v.distance ?? "")} · ${esc(v.ago ?? "")}</span><br>${esc(v.said ?? "")}</p>`; }).join("");
     }
   }
   // ───────── records this page could not read ─────────

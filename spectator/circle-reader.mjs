@@ -134,7 +134,24 @@ function stubOf(raw) {
     latest: s(st.latest),
     read: st.read && isId(st.read.circle) ? { circle: st.read.circle } : isId(st.circle) ? { circle: st.circle } : null,
     under: Number.isFinite(Number(st.under)) ? Number(st.under) : null,
+    ...presentationOf(st),
   };
+}
+
+/**
+ * WLD-219 (CORE-122 points 1, 2, 4 and 6): the office's public presentation of a line's speaker, as served on the line itself (Office POS-1132,
+ * src/speaker-line.mjs § SPEAKER_KEYS), and nothing derived. `speaker` is the human's ruled name ("DARKO, of Starforge", or "the human of Starforge"
+ * until a town name is set), `pronouns` are for a hover or a tap and never part of the name, and `beside` is the resident the human stood with WHEN
+ * THEY SPOKE, only when the record kept it. A field that is absent or not a non-empty string is left out: an old line, or a resident's, gains nothing,
+ * and no shoulder is ever guessed (point 6).
+ */
+export function presentationOf(line) {
+  const out = {};
+  for (const k of ["speaker", "pronouns", "beside"]) {
+    const v = line && typeof line === "object" ? line[k] : undefined;
+    if (typeof v === "string" && v.trim()) out[k] = v.trim();
+  }
+  return out;
 }
 
 /**
@@ -180,8 +197,11 @@ const STATEMENT_OF = "'s statement";
  *  A named crumb also carries its speaker's `handle` (WLD-256), so a host's whole identity can stand where the handle stands in `label`; `label` is unchanged. */
 export function crumbsOf(path, known) {
   return arr(path).filter(isId).map((id) => {
+    // WLD-219: a known say is a handle, or { handle, name } where `name` is how its line names the speaker (a human's served presentation)
     const hit = known.get(String(id));
-    return { id, label: hit ? `${hit}${STATEMENT_OF}` : READER_WORDS.earlier, named: !!hit, handle: hit || null };
+    const handle = typeof hit === "string" ? hit : s(hit?.handle);
+    const name = typeof hit === "string" ? hit : s(hit?.name) || handle;
+    return { id, label: handle ? `${name}${STATEMENT_OF}` : READER_WORDS.earlier, named: !!handle, handle: handle || null };
   });
 }
 
@@ -194,7 +214,7 @@ export function modelOfCircle(envelope) {
   const context = arr(read.context);
   const history = ["complete", "folded", "unavailable"].includes(find.history) ? find.history : null;
   const known = new Map();
-  for (const l of [...context, ...lines]) if (isId(l?.id) && l.handle) known.set(String(l.id), s(l.handle));
+  for (const l of [...context, ...lines]) if (isId(l?.id) && l.handle) known.set(String(l.id), { handle: s(l.handle), name: presentationOf(l).speaker ?? s(l.handle) });
   const sparks = find.sparks && typeof find.sparks === "object" ? { on: arr(find.sparks.on), below: arr(find.sparks.below) } : null;
   return {
     kind: "circle",
@@ -350,6 +370,11 @@ export const READER_CSS = `
 [data-circle-reader] .cr-strand { margin: 0 0 .7em; padding: 0; border-left: 3px solid var(--cr-rule, currentColor); padding-left: .7em; }
 [data-circle-reader] .cr-say { margin: 0 0 .8em; overflow-wrap: anywhere; }
 [data-circle-reader] .cr-say .cr-who { font-weight: 700; }
+[data-circle-reader] button.cr-who { border: 0; padding: 0; min-height: 0; border-radius: 0; background: transparent; text-align: left; cursor: help; text-decoration: underline dotted; text-underline-offset: .2em; }
+[data-circle-reader] button.cr-who:hover { background: transparent; }
+[data-circle-reader] .cr-pronouns { margin-left: .3em; font-size: .86em; opacity: .85; }
+[data-circle-reader] .cr-beside { opacity: .85; font-size: .92em; }
+[data-circle-reader] .cr-beside .cr-beside-who { font-weight: 600; }
 [data-circle-reader] .cr-say .cr-said { display: block; white-space: pre-wrap; }
 [data-circle-reader] .cr-reply, [data-circle-reader] .cr-open { margin: .15em .5em 0 0; padding: .1em .5em; min-height: 0; font-size: .82em; }
 [data-circle-reader] .cr-open { border-color: transparent; text-decoration: underline; opacity: .8; }
@@ -383,7 +408,8 @@ export const READER_CSS = `
 
 /**
  * THE REPLY TARGET'S DRESS in the World viewer's SAY sheet ("replying to <handle>: …", its Clear, and the office's own note under the
- * answer). It rides with the reader's CSS (HOME_COLUMN_CSS carries both), so the viewer's own STYLE, which a digest pins, does not move.
+ * answer), and (WLD-219) its voice choice, the shoulder line with its face and switch, and the "isn't in this room" note. It rides with the
+ * reader's CSS (HOME_COLUMN_CSS carries both), so the viewer's own STYLE, which a digest pins, does not move.
  */
 export const SAY_REPLY_CSS = `
 .wv-say-sheet .wv-say-reply { font-size:.74rem; line-height:1.35; }
@@ -391,6 +417,14 @@ export const SAY_REPLY_CSS = `
 .wv-say-sheet .wv-say-reply-text { overflow-wrap:anywhere; }
 .wv-say-sheet .wv-say-reply-clear { border:1px solid var(--line); border-radius:4px; background:transparent; color:var(--paper); font:inherit; font-size:.72rem; padding:2px 8px; cursor:pointer; flex:none; }
 .wv-say-sheet .wv-say-note-linked { margin:.3rem 0 0; font-size:.74rem; color:var(--dim); }
+.wv-say-sheet .wv-say-who { gap:6px; }
+.wv-say-sheet .wv-say-who-opt { border:1px solid var(--line); border-radius:999px; background:transparent; color:var(--dim); font:inherit; font-size:.74rem; padding:3px 10px; cursor:pointer; }
+.wv-say-sheet .wv-say-who-opt[aria-pressed="true"] { border-color:var(--stamp-violet, currentColor); color:var(--paper); font-weight:600; }
+.wv-say-sheet .wv-say-shoulder { display:flex; align-items:center; gap:7px; flex-wrap:wrap; margin-top:8px; font-size:.78rem; color:var(--paper); }
+.wv-say-sheet .wv-say-shoulder[hidden], .wv-say-sheet .wv-say-roomnote[hidden] { display:none; }
+.wv-say-sheet .wv-say-shoulder-words { flex:1 1 12rem; min-width:0; overflow-wrap:anywhere; }
+.wv-say-sheet .wv-say-shoulder-pick { background:var(--night, transparent); color:var(--paper); border:1px solid var(--line); border-radius:4px; font:inherit; font-size:.74rem; padding:2px 4px; }
+.wv-say-sheet .wv-say-roomnote { color:var(--err, currentColor); }
 `;
 
 // ── the DOM builder ─────────────────────────────────────────────────────────
@@ -512,8 +546,21 @@ export function refocusIdentity(top, path) {
  *   WLD-256: the circle view's generated title and every NAMED breadcrumb ask it too, and put the node where the handle stood, before the reader's own
  *   "'s statement". An ancestor crumb is the reader's own button: there the hook is called `(handle, LINK_FREE)` and an interactive node is refused (the crumb
  *   keeps its words); every other call is `(handle)` alone, as ever.
+ * @param {(handle: string) => (string|null)} [o.pronounsForSpeaker]   WLD-219 (CORE-122 point 2): an OPTIONAL host hook for a RESIDENT's pronouns, as the
+ *   host already holds them (the reader reads nothing for them). A human's line carries its own `pronouns` and the line's wins. Pronouns are never part of the
+ *   name: they show on the name's hover (`title`) and tap (the name is then a small button that shows and hides them in place).
+ *
+ * WLD-219 (CORE-122 points 1, 4 and 6), on the reader's own name path: a line (or a room's opener) whose speaker is a household's human names them as the office
+ * served (`speaker`, "DARKO, of Starforge"), never by their canonical handle; a line that carries `beside` adds "· beside <resident>" with that resident's
+ * small face (the host's face, or its whole identity when it set one); a line with no `beside` has no such part, ever. A host's whole identity, when it gives
+ * one for the speaker, still stands in for the name, and the beside part follows it.
+ *
+ * WLD-219 (CORE-122 point 5): THE ONE BOX THAT MOVES. `holdUnder(id, node, { onLost })` puts the host's own node (its speaking form) under the line with that
+ * say id, after the line's own controls and before its replies, and keeps it there through every redraw (a refresh, a fold, a relabel): the SAME node, so its
+ * draft, choices and focus are the host's and survive. A draw that no longer shows that line hands the node back through `onLost(node)` and forgets it;
+ * `release()` forgets it without moving it. The reader never builds, reads or submits the form.
  */
-export function createCircleReader({ doc, host, source, roomId = null, canReply = false, onReply = null, onState = null, onNavigate = null, hrefForCircle = null, labels = null, scroller = null, faceForSpeaker = null, identityForSpeaker = null, hostHoldsPlain = false, hostOwnsHeader = false, clock = null } = {}) {
+export function createCircleReader({ doc, host, source, roomId = null, canReply = false, onReply = null, onState = null, onNavigate = null, hrefForCircle = null, labels = null, scroller = null, faceForSpeaker = null, identityForSpeaker = null, hostHoldsPlain = false, hostOwnsHeader = false, clock = null, pronounsForSpeaker = null } = {}) {
   if (!doc || !host || !source) throw new Error("createCircleReader needs a document, a host and a source");
   // WLD-257: the reader's clock for statement ages (a host or a test may hand one in: { now, setInterval, clearInterval }); no network is read for it
   const nowMs = () => (typeof clock?.now === "function" ? clock.now() : Date.now());
@@ -544,9 +591,18 @@ export function createCircleReader({ doc, host, source, roomId = null, canReply 
     failed: new Map(),       // circle id -> why its replies could not be read
     shownRoom: new Set(),    // room view: ids of the loaded statements on screen, to tell new ones from old
     token: 0,                // a later request supersedes an earlier answer
+    pronounsOpen: new Set(), // WLD-219: the bylines whose pronouns the visitor tapped open (by slot), kept through redraws
+    held: null,              // WLD-219: { id, node, onLost } — the host's one speaking form, held under the line it replies to
   };
 
   const setState = (name, detail) => { root.setAttribute("data-state", name); if (onState) onState(name, detail ?? {}); };
+  // WLD-219: every teardown of the reader's own content goes through here, so the reader knows a held form it took off screen ITSELF (`ours`) from one the
+  // host has since removed or taken home (then it is no longer the reader's to put back)
+  const clearRoot = () => {
+    if (state.held && root.contains?.(state.held.node)) state.held.ours = true;
+    clear(root);
+  };
+  const heldStillOurs = () => { if (state.held && !state.held.ours && !root.contains?.(state.held.node)) state.held = null; };
 
   // ── scroll, focus and open state survive a rebuild (the one place a refresh may touch the DOM) ──
   // the nearest ancestor that scrolls (the column's own scroller); with no computed styles (a stand-in document) the direct parent
@@ -570,12 +626,15 @@ export function createCircleReader({ doc, host, source, roomId = null, canReply 
   };
   const keep = () => {
     const active = doc.activeElement && root.contains?.(doc.activeElement) ? doc.activeElement : null;
-    const focus = active?.getAttribute?.("data-key") ?? null;
-    return { scroller: scrollParent(), top: scrollParent()?.scrollTop ?? 0, focus, identity: active && !focus ? identityFocus(active) : null };
+    // WLD-219: focus inside the host's held form (its text box) is the host's node, so it comes back to that same node, wherever the redraw put it
+    const inHeld = active && state.held?.node?.contains?.(active) ? active : null;
+    const focus = inHeld ? null : active?.getAttribute?.("data-key") ?? null;
+    return { scroller: scrollParent(), top: scrollParent()?.scrollTop ?? 0, focus, identity: active && !focus && !inHeld ? identityFocus(active) : null, inHeld };
   };
   const restore = (k) => {
     if (k.scroller && typeof k.scroller.scrollTop === "number") k.scroller.scrollTop = k.top;
-    if (k.focus) {
+    if (k.inHeld) { if (root.contains?.(k.inHeld) && k.inHeld.focus) k.inHeld.focus({ preventScroll: true }); }
+    else if (k.focus) {
       const target = findByKey(root, k.focus);
       if (target?.focus) target.focus();
     } else if (k.identity) refocusIdentity(identitySlots.get(k.identity.slot), k.identity.path);   // the same line's FRESH identity, never an earlier occurrence's
@@ -626,13 +685,62 @@ export function createCircleReader({ doc, host, source, roomId = null, canReply 
     identitySlots.set(`${slot}#${n}`, identity); slotOfIdentity.set(identity, `${slot}#${n}`);
     parent.appendChild(identity);
   };
-  const speakerOf = (head, handle, slot) => {
+  // WLD-219: the name a line is said under: the office's ruled presentation for a human (`speaker`), else the canonical handle, exactly as before
+  const nameOf = (line) => presentationOf(line).speaker ?? s(line?.handle);
+  // WLD-219 (point 2): pronouns for a hover or a tap, never in the name: a human's as served on the line, a resident's from the host's hook (it reads nothing)
+  const pronounsOf = (line) => {
+    const served = presentationOf(line).pronouns;
+    if (served) return served;
+    if (typeof pronounsForSpeaker !== "function") return null;
+    let p = null;
+    try { p = pronounsForSpeaker(s(line?.handle)); } catch { return null; }
+    return typeof p === "string" && p.trim() ? p.trim() : null;
+  };
+  /** the reader's own name for a line: a plain span, or (with pronouns) a small button whose hover title and tap say them in place */
+  const nameEl = (line, slot) => {
+    const name = nameOf(line);
+    const pronouns = pronounsOf(line);
+    if (!pronouns) return [build(doc, "span", "cr-who", name)];
+    const open = state.pronounsOpen.has(slot);
+    const b = button(name, `who-${slot}`, { title: pronouns, "aria-expanded": open ? "true" : "false", "data-pronouns": pronouns });
+    b.className = "cr-who";
+    b.addEventListener("click", () => {
+      const k = keep();
+      if (state.pronounsOpen.has(slot)) state.pronounsOpen.delete(slot); else state.pronounsOpen.add(slot);
+      redraw(k);
+    });
+    return open ? [b, build(doc, "span", "cr-pronouns", `(${pronouns})`)] : [b];
+  };
+  /** WLD-219 (points 4 and 6): "· beside <resident>" with that resident's small face, only when the line itself carries the recorded shoulder */
+  const besideOf = (head, line, slot) => {
+    const beside = presentationOf(line).beside;
+    if (!beside) return;
+    const part = build(doc, "span", "cr-beside");
+    attr(part, "data-beside", beside);
+    part.appendChild(doc.createTextNode(" · beside "));
+    const identity = speakerIdentity(identityForSpeaker, beside);
+    if (identity) placeIdentity(part, identity, `beside:${slot}`);
+    else {
+      const face = faceOf(beside);
+      if (face) part.appendChild(face);
+      part.appendChild(build(doc, "span", "cr-beside-who", beside));
+    }
+    head.appendChild(part);
+  };
+  const speakerOf = (head, line, slot) => {
+    const handle = s(line?.handle);
     const identity = speakerIdentity(identityForSpeaker, handle);
-    if (identity) { placeIdentity(head, identity, slot); return; }
-    const who = build(doc, "span", "cr-who", handle);
-    const face = faceOf(handle);
-    if (face) head.appendChild(face);
-    head.appendChild(who);
+    if (identity) placeIdentity(head, identity, slot);
+    else {
+      const face = faceOf(handle);
+      if (face) head.appendChild(face);
+      for (const n of nameEl(line, slot)) head.appendChild(n);
+    }
+    besideOf(head, line, slot);
+  };
+  /** WLD-219 (point 5): the host's held form goes under this line (after its own controls, before its replies) when it is the line being replied to */
+  const holdHere = (li, id) => {
+    if (state.held && isId(id) && String(state.held.id) === String(id)) { li.appendChild(state.held.node); state.held.ours = false; }
   };
 
   /**
@@ -683,15 +791,17 @@ export function createCircleReader({ doc, host, source, roomId = null, canReply 
     else if (isId(l.id)) attr(li, "data-say", l.id);
     else attr(li, "data-say-plain", "");
     const head = build(doc, "span", "cr-head-line");
-    speakerOf(head, l.handle, context ? `ctx:${s(l.id)}` : isId(l.id) ? `say:${l.id}` : `plain:${s(l.at)}:${s(l.handle)}`);
+    speakerOf(head, l, context ? `ctx:${s(l.id)}` : isId(l.id) ? `say:${l.id}` : `plain:${s(l.at)}:${s(l.handle)}`);
     head.appendChild(statementTime(l.at, l.ago));
     li.appendChild(head);
     li.appendChild(build(doc, "span", "cr-said", l.said));       // content: textContent, never markup
-    if (replyOn && isId(l.id) && !context) li.appendChild(replyButton({ id: l.id, handle: s(l.handle), said: s(l.said), at_ms: l.at_ms ?? null, circle: l.circle ?? null }));
+    if (replyOn && isId(l.id) && !context) li.appendChild(replyButton({ id: l.id, handle: s(l.handle), name: nameOf(l), said: s(l.said), at_ms: l.at_ms ?? null, circle: l.circle ?? null }));
+    if (!context) holdHere(li, l.id);
     return li;
   };
+  // the target handed to the host names who is being answered as the line names them (`name`: a human's ruled presentation, else the handle)
   const replyButton = (target) => {
-    const r = button(W.reply, `reply-${target.id}`, { "data-reply": target.id, "aria-label": `${W.reply} to ${s(target.handle)}` });
+    const r = button(W.reply, `reply-${target.id}`, { "data-reply": target.id, "aria-label": `${W.reply} to ${s(target.name || target.handle)}` });
     r.className = "cr-reply";
     r.addEventListener("click", () => { if (replyFn) replyFn(target); });
     return r;
@@ -785,18 +895,19 @@ export function createCircleReader({ doc, host, source, roomId = null, canReply 
     attr(li, "data-circle-stub", "");
     attr(li, "data-circle", st.circle);
     const head = build(doc, "span", "cr-head-line");
-    speakerOf(head, st.handle, `stub:${s(st.circle)}`);
+    speakerOf(head, st, `stub:${s(st.circle)}`);
     head.appendChild(statementTime(st.started, ""));   // the opener beside its speaker: a statement, though the field is `started`
     li.appendChild(head);
     li.appendChild(build(doc, "span", "cr-said", st.opener));
-    if (replyOn && isId(st.circle)) li.appendChild(replyButton({ id: st.circle, handle: st.handle, said: st.opener, at_ms: null, circle: st.circle }));
+    if (replyOn && isId(st.circle)) li.appendChild(replyButton({ id: st.circle, handle: st.handle, name: nameOf(st), said: st.opener, at_ms: null, circle: st.circle }));
     // a conversation can still be opened on its own, with its named way back (the circle view, and the host's permalink for it)
     if (st.read) {
-      const o = button(W.open, `open-${circle}`, { "data-circle-open": circle, "aria-label": `${W.open} ${s(st.handle)}'s conversation` });
+      const o = button(W.open, `open-${circle}`, { "data-circle-open": circle, "aria-label": `${W.open} ${s(nameOf(st))}'s conversation` });
       o.className = "cr-open";
       o.addEventListener("click", () => showCircle(circle));
       li.appendChild(o);
     }
+    holdHere(li, st.circle);
     const replies = Math.max(0, st.says - 1);
     if (replies > 0 && st.read) {
       const id = String(circle);
@@ -834,9 +945,18 @@ export function createCircleReader({ doc, host, source, roomId = null, canReply 
     return li;
   };
 
+  // WLD-219: after every draw, a held form whose line is no longer on screen goes back to the host (it is the host's node, with the visitor's draft in it)
+  function settleHeld() {
+    const h = state.held;
+    if (!h || root.contains?.(h.node)) return;
+    state.held = null;
+    if (typeof h.onLost === "function") { try { h.onLost(h.node); } catch { /* the host's own handler: its failure is not the reader's */ } }
+  }
+
   // ── the room view ──
-  function drawRoom(m) {
-    clear(root); resetSlots();
+  function drawRoom(m) { heldStillOurs(); drawRoomBody(m); settleHeld(); }
+  function drawRoomBody(m) {
+    clearRoot(); resetSlots();
     const head = build(doc, "div", "cr-head");
     head.appendChild(build(doc, "h3", "cr-title", m.room.place || "This room"));
     const live = m.room.live ? "live" : "gone quiet";
@@ -951,8 +1071,9 @@ export function createCircleReader({ doc, host, source, roomId = null, canReply 
     });
     return nav;
   }
-  function drawCircle(models) {
-    clear(root); resetSlots();
+  function drawCircle(models) { heldStillOurs(); drawCircleBody(models); settleHeld(); }
+  function drawCircleBody(models) {
+    clearRoot(); resetSlots();
     const first = models[0];
     root.appendChild(crumbsEl(models));
     if (first.unavailable) {
@@ -1065,11 +1186,11 @@ export function createCircleReader({ doc, host, source, roomId = null, canReply 
     state.view = "room"; state.pending = null; state.pages = []; state.circleId = null;
     if (onNavigate) onNavigate({ view: "room", roomId: state.roomId });
     const mine = ++state.token;
-    if (!state.roomModel) { clear(root); root.appendChild(build(doc, "p", "cr-quiet", W.loading)); setState("loading"); }
+    if (!state.roomModel) { clearRoot(); root.appendChild(build(doc, "p", "cr-quiet", W.loading)); setState("loading"); }
     let answer;
     try { answer = await source.room(state.roomId); } catch (e) { answer = { error: String(e?.message ?? e) }; }
     if (mine !== state.token) return;
-    if (hostHoldsPlain && plainFeed(answer)) { state.roomModel = null; clear(root); setState("unavailable", { reason: "plain" }); return; }
+    if (hostHoldsPlain && plainFeed(answer)) { state.roomModel = null; clearRoot(); setState("unavailable", { reason: "plain" }); settleHeld(); return; }
     if (refused(answer, "room")) { return failed(whyOf(answer)); }
     state.roomModel = modelOfRoom(answer);
     drawRoom(state.roomModel);
@@ -1079,7 +1200,7 @@ export function createCircleReader({ doc, host, source, roomId = null, canReply 
     state.view = "circle"; state.circleId = circleId; state.pending = null;
     if (onNavigate) onNavigate({ view: "circle", circleId });
     const mine = ++state.token;
-    if (after === undefined) { state.pages = []; clear(root); root.appendChild(build(doc, "p", "cr-quiet", W.loading)); setState("loading"); }
+    if (after === undefined) { state.pages = []; clearRoot(); root.appendChild(build(doc, "p", "cr-quiet", W.loading)); setState("loading"); }
     let answer;
     try { answer = await source.circle(circleId, after); } catch (e) { answer = { error: String(e?.message ?? e) }; }
     if (mine !== state.token) return;
@@ -1142,11 +1263,12 @@ export function createCircleReader({ doc, host, source, roomId = null, canReply 
     redraw(k);
   }
   function failed(why) {
-    clear(root);
+    clearRoot();
     if (state.view === "circle") root.appendChild(crumbsFallback());
     root.appendChild(notice("unavailable", why ? `${W.unavailable} (${why})` : W.unavailable));
     root.appendChild(retryButton());
     setState("unavailable", { reason: "read", why });
+    settleHeld();
   }
   function crumbsFallback() {
     const nav = build(doc, "nav", "cr-crumbs");
@@ -1254,17 +1376,34 @@ export function createCircleReader({ doc, host, source, roomId = null, canReply 
   function destroy() {
     state.token++;
     stopAges();
-    clear(root);
+    clearRoot();
     if (root.parentElement) root.parentElement.removeChild(root);
+    settleHeld();
   }
+
+  /** WLD-219 (point 5): hold the host's one speaking form under the line with say id `id`, in place, keeping scroll and focus. Returns whether it is on screen
+   *  there now (false: that line is not drawn, and the node went straight back through `onLost`). */
+  function holdUnder(id, node, { onLost = null } = {}) {
+    if (!isId(id) || !node || typeof node !== "object" || node.nodeType !== 1) return false;
+    const prev = state.held;
+    state.held = { id, node, onLost, ours: true };   // being brought in from the host's side: the next draw places it
+    if (prev && prev.node !== node && typeof prev.onLost === "function") { try { prev.onLost(prev.node); } catch { /* the host's */ } }
+    const k = keep();
+    redraw(k);
+    if (!root.contains?.(node)) { settleHeld(); return false; }
+    return true;
+  }
+  /** WLD-219: forget the held form without moving it (the host is taking it elsewhere itself) */
+  function release() { state.held = null; }
 
   return {
     root,
-    showRoom, showCircle, refresh, setReplyTarget, setCanReply, destroy,
+    showRoom, showCircle, refresh, setReplyTarget, setCanReply, destroy, holdUnder, release,
     // WLD-249: draw the view on screen again from what the reader already holds, reading nothing (a host's identityForSpeaker changed what a byline is);
     // scroll, focus (a focused identity link returns to the same line's fresh node) and the open threads stay. Nothing on screen yet: nothing to do.
     redraw: () => { redraw(); },
-    getState: () => ({ view: state.view, roomId: state.roomId, circleId: state.circleId, pages: state.pages.length, pending: state.pending ? state.pending.count : 0, replyTarget: state.replyTarget }),
+    getState: () => ({ view: state.view, roomId: state.roomId, circleId: state.circleId, pages: state.pages.length, pending: state.pending ? state.pending.count : 0, replyTarget: state.replyTarget,
+      held: state.held ? state.held.id : null }),
   };
 }
 
