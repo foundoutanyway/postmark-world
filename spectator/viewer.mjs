@@ -2812,6 +2812,44 @@ export function farWalkLegsSVG(bodies, px, skip = () => false) {
 }
 /** One walking leg as the far tier draws it (the stylesheet's `.wv-walk-leg`: its colour, dash and non-scaling stroke); the tour card draws the same line inline. */
 export const walkLegLineSVG = (a, b) => `<line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" class="wv-walk-leg"/>`;
+// THE LEGS OF WALKERS THE CULL LEFT OUT (lovelyloro, 2026-12-10: zoomed in on
+// one house, the dashed line of a neighbour walking toward it — or toward the
+// house next door — was gone, so you could not tell which door they were
+// bound for, which is the one thing the close view is for). The cull is right
+// to drop a BODY drawn half a viewport and more off the screen; it was wrong to
+// drop that body's LINE with it, because a line runs across ground the reader
+// IS looking at. Your own household's routes already asked the right question
+// (walkPathsSVG: the segment clipped to the box, not the walker tested against
+// it); this asks it of everyone else the box culled. One `wv-walk-leg` per mover
+// whose remaining leg crosses the drawn box, clipped to it, and the destination
+// ring when the destination itself is in the box (`ring`, the near tiers; the
+// far tier draws no rings). Bodies already drawn are skipped (`drawn`): their
+// leg is drawn with them. `endOf(w)` is where the drawn leg ends (the first
+// point on the target's ground), the same end the drawn bodies' legs use.
+// Pure over its arguments; reads no camera beyond the box it is handed.
+export function passingWalkLegsSVG(walkers, bounds, px, { drawn = () => false, endOf = (w) => w.toward, ring = false } = {}) {
+  if (!bounds) return "";
+  let s = "";
+  for (const w of walkers ?? []) {
+    if (!w || !w.toward || drawn(w)) continue;
+    if (!(w.moving ?? (!w.arrived && !w.standing))) continue;
+    // the cheap question first: the drawn end lies on the way to `toward`, so a
+    // leg to `toward` that misses the box is a drawn leg that misses it too, and
+    // `endOf` (a look-up in the record) is asked only of legs that can show
+    if (!clipSegmentToBox(w, w.toward, bounds)) continue;
+    const end = endOf(w) ?? w.toward;
+    const seg = clipSegmentToBox(w, end, bounds);
+    if (!seg) continue;                                   // the whole leg is off the screen
+    const a = px(seg.from), b = px(seg.to);
+    if (![a.x, a.y, b.x, b.y].every(Number.isFinite)) continue;
+    s += walkLegLineSVG(a, b);
+    if (ring && pointInDrawnBounds(end, bounds)) {
+      const d = px(end);
+      s += `<g transform="translate(${d.x} ${d.y})"><g class="ov-s"><circle cx="0" cy="0" r="5" class="wv-walk-dest"/></g></g>`;
+    }
+  }
+  return s;
+}
 // YOUR HOUSEMATES' RING (POS-373, Darko 2026-10-09: "the residents of your
 // signed-in household are always highlighted, visible with their full profile
 // art"). `ring` is the colour a housemate's frame is drawn in: their own colour,
@@ -14377,6 +14415,7 @@ export function mountViewer(appEl) {
     // screen, an edge chevron points at it (drawHousemateEdges). The roof
     // still holds: indoors the map is the room.
     const bodies = inView.filter((w) => isOwnHandle(w.handle) || pointInDrawnBounds(w, bounds));
+    const drawnSet = new Set(bodies);
     // under every body, at both tiers: a route is ground, not a person
     const paths = residentsOff() ? "" : walkPathsSVG();
     // …then the TIER. At town width a face is eleven pixels of photograph with
@@ -14432,17 +14471,16 @@ export function mountViewer(appEl) {
       // THE TOWN'S LEGS, UNDER THE BODIES (Darko, 2026-10-26): own household's
       // routes are already drawn above in their own colour (walkPathsSVG)
       const legs = farWalkLegsSVG(bodies, px, (w) => isOwnHandle(w.handle));
-      writeWalkLayer(paths + legs + s, bodies);
+      // …and the legs of movers the cull left out, where they cross the screen
+      const passing = passingWalkLegsSVG(inView, bounds, px, { drawn: (w) => drawnSet.has(w) || isOwnHandle(w.handle) });
+      writeWalkLayer(paths + passing + legs + s, bodies);
       return;
     }
-    for (const w of bodies) {
-      // The drawn leg ends where the WALK ends — the first point on the
-      // target's ground, not its centre (Keemin, party night: the dotted line
-      // overshot into the mark while the derivation stopped at the edge).
-      // Clipped with the engine's own entry math. One honest approximation:
-      // the ledger's frozen `within` doesn't ride the walkers payload, so the
-      // target's CURRENT extent stands in — identical unless a mark resized
-      // mid-walk.
+    // The drawn leg ends where the WALK ends — the first point on the
+    // target's ground, not its centre (see the loop below). One helper, so a
+    // body drawn here and a leg drawn without its body (passingWalkLegsSVG)
+    // end at the same place.
+    const legEnd = (w) => {
       let towardM = w.toward ?? w;
       if (w.moving && w.toward && w.mark_id) {
         const tm = marks.find((m) => m.id === w.mark_id);
@@ -14452,6 +14490,20 @@ export function mountViewer(appEl) {
           if (t < 1) towardM = { x: w.x + (w.toward.x - w.x) * t, y: w.y + (w.toward.y - w.y) * t };
         }
       }
+      return towardM;
+    };
+    // the movers the cull left out, where their leg crosses the screen: under
+    // every body, like the household's routes (lovelyloro, 2026-12-10)
+    const passing = passingWalkLegsSVG(inView, bounds, px, { drawn: (w) => drawnSet.has(w), endOf: legEnd, ring: true });
+    for (const w of bodies) {
+      // The drawn leg ends where the WALK ends — the first point on the
+      // target's ground, not its centre (Keemin, party night: the dotted line
+      // overshot into the mark while the derivation stopped at the edge).
+      // Clipped with the engine's own entry math. One honest approximation:
+      // the ledger's frozen `within` doesn't ride the walkers payload, so the
+      // target's CURRENT extent stands in — identical unless a mark resized
+      // mid-walk.
+      const towardM = legEnd(w);
       const now = px(w), dest = px(towardM);
       // TWO states, not three. "arrived" and "standing" were never different
       // things — both are a person at rest at a place; what differed was only
@@ -14510,7 +14562,7 @@ export function mountViewer(appEl) {
         art: face.avatar ? { avatar: face.avatar } : { monogram: face.monogram, color: face.color },
         thumb: face.avatar ? thumbFor(FACE_UNITS, mine) : null, ring: ringOf(w.handle, face, actor) });
     }
-    writeWalkLayer(paths + hulls + s, bodies);
+    writeWalkLayer(paths + passing + hulls + s, bodies);
   }
   // THE LAYER IS WRITTEN WHEN ITS MARKUP CHANGED, AND NOT OTHERWISE (#2912
   // (4)). The settle pass rebuilds the overlay whenever the camera crosses a
