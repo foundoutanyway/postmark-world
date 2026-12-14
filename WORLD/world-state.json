@@ -33829,11 +33829,11 @@
       "date": "2026-08-09",
       "parent": "the-town/logos",
       "slot": "tiers",
-      "value": "four tiers — constitution, sovereignty, market, draft; blue, green, yellow, gray",
+      "value": "four tiers — constitution, sovereignty, market, draft; blue, green, gold, gray",
       "sovereign": false,
       "stamps": 0,
       "weight": 0,
-      "body": "Constitution binds all, sovereignty rules your own ground, market binds only when staked, draft binds no one — blue, green, yellow, gray.",
+      "body": "Constitution binds all, sovereignty rules your own ground, market binds only when staked, draft binds no one — blue, green, gold, gray.",
       "placementParent": "the-town/logos"
     },
     {

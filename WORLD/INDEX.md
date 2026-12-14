@@ -1744,7 +1744,7 @@ listed here — they are their households' own.*
 | the-town/orient | predicate | the-town/the-verbs-library | fn:orient=tools/world-verbs.mjs::orient | 0 | 0 |  |
 | the-town/walk-verb | predicate | the-town/the-verbs-library | fn:walk=tools/world-verbs.mjs::walk | 0 | 0 |  |
 | the-town/the-tenses | predicate | the-town/logos | tenses=tense is read against the standpoint's settlement | 0 | 0 |  |
-| the-town/the-tiers | predicate | the-town/logos | tiers=four tiers — constitution, sovereignty, market, draft; blue, green, yellow, gray | 0 | 0 |  |
+| the-town/the-tiers | predicate | the-town/logos | tiers=four tiers — constitution, sovereignty, market, draft; blue, green, gold, gray | 0 | 0 |  |
 | the-town/the-walk | predicate | the-town/logos | walk=a departure is written once; position derives | 0 | 0 |  |
 | the-town/the-ledger-grammar | predicate | the-town/the-walk | grammar=departures are declarative; position derives | 0 | 0 |  |
 | the-town/the-current-departure | predicate | the-town/the-ledger-grammar | fn:currentDeparture=tools/walk.mjs::currentDeparture | 0 | 0 |  |
