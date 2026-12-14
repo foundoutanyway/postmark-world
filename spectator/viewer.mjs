@@ -3835,7 +3835,7 @@ export const TOUR_SLIDES = [
 // draw, and the words still stand.
 //
 // The commons exemplar was the Town Centre until the founder raised it to
-// constitution tier (2026-08-11) — a blue mark cannot illustrate amber. A pot on
+// constitution tier (2026-08-11) — a blue mark cannot illustrate the market's gold. A pot on
 // the quay stones is the better lesson anyway: it is market tier, it stands on
 // the town's own ground, and it WINS that ground contest, which is the commons
 // rule doing something rather than being asserted.
@@ -9691,7 +9691,7 @@ export function mountViewer(appEl) {
   // a painting outranked the record for two months.
   //
   // the tier accent for any mark or within-node: green (home/sovereign) → blue
-  // (constitution) → market (amber default). FOV marks lack a tier field, so look
+  // (constitution) → market (gold, the default). FOV marks lack a tier field, so look
   // the full mark up by id.
   // (markTierOf, above, is the rule: the fold's homes first, then ONE standing rule (tools/mark-standing.mjs): in a parcel's
   // directory → home, via the fold's parent chain — reaches predicated laws with no coordinates, which `sovereign`
