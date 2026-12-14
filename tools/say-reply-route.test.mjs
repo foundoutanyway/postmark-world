@@ -219,13 +219,14 @@ const skipReason = `${NO_PLAYWRIGHT}: playwright is absent, so the World page's 
 const DESKTOP = { viewport: { width: 1500, height: 950 } };
 const PHONE = { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, deviceScaleFactor: 1 };
 /** a fresh page on the real viewer; actAs: a resident, "__spectator__", or null (signed out) */
-async function openViewer({ device = DESKTOP, actAs = ACTOR } = {}) {
+async function openViewer({ device = DESKTOP, actAs = ACTOR, meta = META, blockFonts = false } = {}) {
   const ctx = await machineContext(browser, device);
   const page = await ctx.newPage();
   page.once("close", () => { ctx.close().catch(() => {}); });
   page.__errors = [];
   page.on("pageerror", (e) => page.__errors.push(e.message.slice(0, 200)));
-  await page.route("**/world-engine/residents-meta.json", (route) => route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(META) }));
+  await page.route("**/world-engine/residents-meta.json", (route) => route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(meta) }));
+  if (blockFonts) await page.route(/\.(woff2?|ttf|otf)(\?|$)/, (route) => route.abort());   // the fallback faces draw the page (POS-1612)
   await page.addInitScript((base) => { try { localStorage.setItem("pm.office.base", base); } catch {} }, "http://127.0.0.1:" + office.port);
   if (actAs) {
     await page.addInitScript(() => { try { localStorage.setItem("pm_key", "rig-key-not-a-secret"); } catch {} });
@@ -527,3 +528,87 @@ test("6. an act's answer is handled once through either door: the creatures a hu
   assert.deepEqual(page.__errors, [], "no page errors");
   await page.close();
 });
+
+// ── POS-1612: the companion chooser keeps to its sheet ─────────────────────
+// A native select is as wide as its longest option: with a long resident name it ran out of the SAY sheet (478 px of content in a 383 px sheet at
+// 1440, the H6 receipt check's measurement, Site pictures @ e3b97ef6). The names are the H1 name-fit fixture's (Site test/conversations-name-fit-
+// browser.test.mjs, POS-1594): a spaced 83-character name and an unbroken 64-character one, given to rig-mate in the residents record the page reads.
+const LONG_COMPANIONS = {
+  spaced: "Wilhelmina Theodora Augustina Cavendish-Montgomery of the Upper Lantern Quay – Poet",
+  unbroken: "Featherstonehaughcholmondeleymarjoribankswolstenholmebartholomews",
+};
+const mateNamed = (name) => ({ ...META, residents: { ...META.residents, [MATE]: { ...META.residents[MATE], name } } });
+/** the chooser, the words that name the companion in full, and the sheet, measured where they are drawn */
+const chooserFit = (page, name) => page.evaluate((nm) => {
+  const sheet = document.querySelector(".wv-say-sheet"), pick = sheet?.querySelector(".wv-say-shoulder-pick"), words = sheet?.querySelector(".wv-say-shoulder-words");
+  if (!sheet || !pick || !words) return { missing: { sheet: !!sheet, pick: !!pick, words: !!words } };
+  const s = sheet.getBoundingClientRect(), p = pick.getBoundingClientRect(), w = words.getBoundingClientRect();
+  const inside = (r) => r.left >= s.left - 0.5 && r.right <= s.right + 0.5 && r.left >= -0.5 && r.right <= innerWidth + 0.5;
+  const hit = document.elementFromPoint(p.left + p.width / 2, p.top + p.height / 2);
+  return {
+    sheet: { width: Math.round(s.width), scrollWidth: sheet.scrollWidth, clientWidth: sheet.clientWidth },
+    pick: { left: Math.round(p.left), right: Math.round(p.right), inside: inside(p), reached: hit === pick, value: pick.value, options: [...pick.options].map((o) => o.value) },
+    words: { text: words.textContent, whole: words.textContent.includes(nm), inside: inside(w), scrollWidth: words.scrollWidth, clientWidth: words.clientWidth },
+    focused: document.activeElement === pick,
+    pageScrollX: document.documentElement.scrollWidth > innerWidth,
+  };
+}, name);
+
+for (const [label, device, kind, fonts] of [["desktop 1500", DESKTOP, "spaced", "page"], ["desktop 1500", DESKTOP, "unbroken", "fallback"], ["phone 390", PHONE, "spaced", "page"], ["phone 390", PHONE, "unbroken", "fallback"]]) {
+  test(`7. POS-1612 · ${label}, ${kind} name, ${fonts} faces: the companion chooser keeps to its sheet, the whole name is read beside it, and pointer and keyboard choose with focus kept and the same send`, async (t) => {
+    if (!chromium) return t.skip(skipReason);
+    const phone = device === PHONE, name = LONG_COMPANIONS[kind];
+    const page = await openViewer({ device, meta: mateNamed(name), blockFonts: fonts === "fallback" });
+    // the sheet as each reader reaches it: the rail's say on a desktop; on a phone, a Reply in the conversation column (the rail is not shown there)
+    if (phone) {
+      await openConversation(page, { phone: true });
+      await press(page, '.wv-homecol .cr-reply[data-reply="50101"]', { phone: true });
+      await page.waitForFunction(() => document.querySelector(".wv-say-sheet")?.closest("[data-circle-reader] [data-say]")?.getAttribute("data-say") === "50101", null, { timeout: 10_000 });
+    } else {
+      await press(page, '.wv-actions [data-action-verb="say"]');
+      await page.waitForSelector(".wv-say-sheet .wv-say-shoulder-pick", { timeout: 10_000 });
+    }
+    let f = await chooserFit(page, name);
+    assert.deepEqual(f.pick?.options, [ACTOR, MATE], "the chooser offers the household's two residents, as before: " + JSON.stringify(f));
+    assert.equal(f.pick.value, ACTOR, "beside the Act As resident by default");
+    assert.ok(f.pick.inside, "the chooser, holding the long name as an option, keeps inside the sheet and the viewport: " + JSON.stringify(f));
+    assert.ok(f.sheet.scrollWidth <= f.sheet.clientWidth + 1, "nothing in the sheet runs out of it sideways: " + JSON.stringify(f.sheet));
+
+    // POINTER: a real press on the chooser (a tap on a phone), then the keyboard picks the long-named resident in the opened list
+    await press(page, ".wv-say-sheet .wv-say-shoulder-pick", { phone });
+    await page.keyboard.press("ArrowDown");
+    await page.keyboard.press("Enter");
+    await page.waitForFunction((m) => document.querySelector(".wv-say-sheet .wv-say-shoulder-pick")?.value === m, MATE, { timeout: 5000 }).catch(() => {});
+    await page.waitForTimeout(300);   // renderSayVoice redraws the row and puts focus back on the fresh chooser in a microtask
+    f = await chooserFit(page, name);
+    assert.equal(f.pick.value, MATE, "the pointer's choice: " + JSON.stringify(f));
+    assert.ok(f.focused, "focus is on the chooser again after the redraw");
+    assert.ok(f.words.whole, `the whole name is read beside it: ${JSON.stringify(f.words.text)}`);
+    assert.ok(f.words.inside && f.words.scrollWidth <= f.words.clientWidth + 1, "the words keep to the sheet, wrapped: " + JSON.stringify(f.words));
+    assert.ok(f.pick.inside && f.pick.reached, "with the long name chosen, the chooser stays inside and its centre is the chooser itself: " + JSON.stringify(f.pick));
+    assert.ok(f.sheet.scrollWidth <= f.sheet.clientWidth + 1 && !f.pageScrollX, "no sideways run-out, in the sheet or the page: " + JSON.stringify(f));
+
+    // KEYBOARD: from the voice choice, Tab reaches the chooser, and an arrow key chooses back
+    await press(page, '.wv-say-sheet .wv-say-who-opt[aria-pressed="true"]', { phone });
+    await page.keyboard.press("Tab");
+    await page.keyboard.press("Tab");
+    f = await chooserFit(page, name);
+    assert.ok(f.focused, "two Tabs from the voice choice reach the chooser: " + JSON.stringify(f));
+    await page.keyboard.press("ArrowUp");
+    await page.waitForFunction((a) => document.querySelector(".wv-say-sheet .wv-say-shoulder-pick")?.value === a, ACTOR, { timeout: 5000 }).catch(() => {});
+    await page.waitForTimeout(300);
+    f = await chooserFit(page, name);
+    assert.deepEqual([f.pick.value, f.focused], [ACTOR, true], "the keyboard's choice, focus kept: " + JSON.stringify(f));
+    assert.match(f.words.text, /^Speaking beside Rig Actor\b/, "and the words follow it");
+
+    // the send is the chosen resident's, unchanged: one human say beside rig-mate after choosing it again with the keyboard
+    await page.keyboard.press("ArrowDown");
+    await page.waitForFunction((m) => document.querySelector(".wv-say-sheet .wv-say-shoulder-pick")?.value === m, MATE, { timeout: 5000 }).catch(() => {});
+    OFFICE.says.length = 0;
+    await sayIt(page, "Beside the long name.");
+    assert.deepEqual(OFFICE.says.map((r) => [r.door, r.body?.with, r.body?.human]), [["/world/say", MATE, true]], "one say, beside the resident chosen, through the same door");
+    if (SHOTS) { mkdirSync(SHOTS, { recursive: true }); await page.locator(".wv-say-sheet .wv-say-shoulder-pick").scrollIntoViewIfNeeded(); await page.screenshot({ path: join(SHOTS, `pos1612-${phone ? "phone" : "desktop"}-${kind}-${fonts}.png`) }); }
+    assert.deepEqual(page.__errors, [], "no page errors");
+    await page.close();
+  });
+}
