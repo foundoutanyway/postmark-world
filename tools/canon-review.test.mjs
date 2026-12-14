@@ -1,7 +1,7 @@
 // canon-review.test.mjs — WLD-159: a PR touching canon waits for Darko's look, recorded as an approval at its head (his, or Wright's recording it).
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { canonVerdict, isCanon } from "./canon-review.mjs";
+import { canonVerdict, changedPaths, isCanon } from "./canon-review.mjs";
 
 const HEAD = "2d98c3be".padEnd(40, "0");
 const OLD = "1111aaaa".padEnd(40, "0");
@@ -65,4 +65,21 @@ test("a PR with no canon passes at once (residents' sketches, tools, notes)", ()
 test("weakening the gate needs the same review", () => {
   assert.equal(canonVerdict([".github/workflows/lane.yml"], [review("bevel-starforge[bot]", "APPROVED")], HEAD).ok, false);
   assert.equal(canonVerdict(["tools/canon-review.mjs"], [review("keeminlee", "APPROVED")], HEAD).ok, true);
+});
+
+test("STAR-144: a rename counts for both its paths, so a move into or out of canon (or of the gate's own files) is held", () => {
+  const OUTSIDE = "WORLD/marks/let-there-be-light/the-harbor-reach/some-household/a-moved-class/mark.md";
+  // GitHub's pull-request file objects: a rename carries its old path as previous_filename
+  const outOfCanon = [{ filename: OUTSIDE, status: "renamed", previous_filename: RESIDENT_CLASS }];
+  const intoCanon = [{ filename: RESIDENT_CLASS, status: "renamed", previous_filename: OUTSIDE }];
+  const gateMoved = [{ filename: "tools/canon-review-old.mjs", status: "renamed", previous_filename: "tools/canon-review.mjs" }];
+  assert.deepEqual(changedPaths(outOfCanon), [OUTSIDE, RESIDENT_CLASS], "both the new path and the old");
+  assert.equal(canonVerdict(changedPaths(outOfCanon), [], HEAD).ok, false, "a move OUT of canon is held");
+  assert.match(canonVerdict(changedPaths(outOfCanon), [], HEAD).why, /entity\/resident\/mark\.md/, "and the reason names the canon path it left");
+  assert.equal(canonVerdict(changedPaths(intoCanon), [], HEAD).ok, false, "a move INTO canon is held");
+  assert.equal(canonVerdict(changedPaths(gateMoved), [], HEAD).ok, false, "moving the gate's own file away is held");
+  assert.equal(canonVerdict(changedPaths(outOfCanon), [review("keeminlee", "APPROVED")], HEAD).ok, true, "Darko's look at the head still lets it pass");
+  // a plain edit (no previous_filename) is unchanged
+  assert.deepEqual(changedPaths([{ filename: SKETCH, status: "modified" }]), [SKETCH]);
+  assert.equal(canonVerdict(changedPaths([{ filename: SKETCH, status: "modified" }]), [], HEAD).ok, true);
 });

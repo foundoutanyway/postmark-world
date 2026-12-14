@@ -481,8 +481,12 @@ test("investigate relatives inherit names and backing without duplicated byline 
 
   assert.match(line, /class="wv-rnode t-home"/);
   assert.match(line, /data-id="wright\/the-crossing-door"/);
-  assert.match(line, /role="button" tabindex="0"/);
-  assert.match(line, /<b class="cname is-determined">The Crossing Door<\/b>/);
+  // a named group holding a real button for its name, never a button inside a
+  // button (opie, #5056): the name is what a screen reader announces and what
+  // a keyboard presses
+  assert.match(line, /role="group" aria-label="The Crossing Door"/);
+  assert.doesNotMatch(line, /role="button"/);
+  assert.match(line, /<b class="cname is-determined"><button type="button" class="wv-pick">The Crossing Door<\/button><\/b>/);
   assert.match(line, /class="wv-backing"[^>]*>✦ 12<\/button>/);
   assert.doesNotMatch(line, /wv-details|wv-detail-author|wv-detail-date|by wright|2026-07-29/i);
   assert.doesNotMatch(line, /entire quoted body|cbody|tbody/);
@@ -491,7 +495,7 @@ test("investigate relatives inherit names and backing without duplicated byline 
 
 test("a stamp chip is a symbol and a number, and zero says zero", () => {
   const line = investigateNameLine({ id: "wright/the-crossing-door", stamps: 0 });
-  assert.match(line, /<b class="cname">The Crossing Door<\/b>/);
+  assert.match(line, /<b class="cname"><button type="button" class="wv-pick">The Crossing Door<\/button><\/b>/);
   assert.match(line, />✦ 0<\/button>/);
   assert.doesNotMatch(line, /pre-mark|awaiting its resident/);
 
@@ -2395,4 +2399,15 @@ test("FALSIFIER, POS-702: the town's deck and quay are walk targets; a law node 
   assert.equal(isWalkableTarget(deck), true);
   assert.equal(isWalkableTarget(quay), true);
   assert.equal(isWalkableTarget(law), false);
+});
+
+test("a Telling card's name is a real button, and the card is a named group with no button around its buttons (opie, #5056)", () => {
+  const plain = markCellTitle({ name: "The Town Centre", tier: "constitution" });
+  assert.match(plain, /<span>The Town Centre<\/span>/);
+  assert.doesNotMatch(plain, /<button/);
+  const picked = markCellTitle({ name: "The Town Centre", tier: "constitution", pick: true });
+  assert.match(picked, /<button type="button" class="wv-pick" aria-pressed="false">The Town Centre<\/button>/);
+  assert.match(picked, /wv-chip t-constitution/);
+  const hostile = markCellTitle({ name: '<img src=x onerror=1>"', pick: true });
+  assert.doesNotMatch(hostile, /<img/);
 });

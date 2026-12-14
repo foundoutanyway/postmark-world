@@ -374,6 +374,56 @@ test("G9 · a dungeon that declares no rooms checks nothing", () => {
   assert.deepEqual(portalFindings(w.marks), []);
 });
 
+// ── WLD-271 (Panda's proposal; Darko 2026-12-02 "Yes, a warning only"): a rooms list on a class that does not read one ──
+
+const unused = (marks) => portalFindings(marks).filter((f) => f.rule === "rooms-list-unused");
+const LEFTOVER = { id: "spire/leftover-door", kind: "door", by: "the-town", at: { x: 1005, y: 1005 }, extent: { w: 2, h: 2 }, body: "A door with a list left on it.", entry: { word: "neutral" }, rooms: ["spire/hall", "spire/chapel"] };
+const SPARK_AT_HALL = { id: "spire/a-spark", kind: "spark", by: "spire", at: { x: 1040, y: 1010 }, recounting: "A remembered thing.", experienced_at: "2026-11-01T00:00:00Z", rooms: ["spire/hall"], body: "A spark." };
+
+test("WLD-271 · FALSIFIER: an unused door list and a lawful Spark source-room list warn ONCE, for the door only, and only as a WARN", () => {
+  const w = world();
+  w.marks.push(LEFTOVER, SPARK_AT_HALL);
+  const found = unused(w.marks);
+  assert.deepEqual(found.map((f) => [f.mark, f.sev]), [[LEFTOVER.id, "WARN"]], "one finding, the door; the spark is not warned; never an ERROR");
+  assert.match(found[0].msg, /spire\/leftover-door: the rooms list \(2 entries\) is unused here — class door does not read one/);
+  assert.doesNotMatch(found[0].msg, /forbid|must not|re-?kind|remove|delete/i, "it describes the unused list; it is no ban and gives no instruction");
+  assert.deepEqual(portalFindings(w.marks).filter((f) => f.sev === "ERROR"), [], "the advisory adds no error");
+  assert.equal(JSON.stringify(w.marks.find((m) => m.id === LEFTOVER.id).rooms), '["spire/hall","spire/chapel"]', "nothing is rewritten");
+});
+
+test("WLD-271 · the dungeon's own list is read, not warned: the ruled instance and a dungeon with no extent or a bad list stay as they were", () => {
+  assert.deepEqual(unused(world().marks), [], "the Spire declares rooms and is a dungeon");
+  const w = world();
+  const spire = w.marks.find((m) => m.id === SPIRE);
+  spire.rooms = ["nowhere/at-all"];                       // still a dungeon whose list is judged (a different, existing finding), never 'unused'
+  assert.deepEqual(unused(w.marks), []);
+  assert.ok(portalFindings(w.marks).some((f) => f.rule === "rooms-name-marks"), "the existing dungeon check still fires");
+  const old = world();
+  old.marks.find((m) => m.id === SPIRE).extent = undefined;   // a malformed dungeon is still the class that reads a list: nothing is inferred from the list
+  assert.deepEqual(unused(old.marks), []);
+});
+
+test("WLD-271 · an absent, null or empty list says nothing; a list on a plain sited mark or another class does", () => {
+  for (const rooms of [undefined, null, []]) {
+    const w = world();
+    w.marks.push({ ...LEFTOVER, rooms });
+    assert.deepEqual(unused(w.marks), [], JSON.stringify(rooms));
+  }
+  const w = world();
+  w.marks.push({ id: "spire/plain", kind: "sited", by: "spire", at: { x: 1000, y: 1000 }, extent: { w: 3, h: 3 }, body: "plain", rooms: ["spire/hall"] },
+    { id: "spire/old-spark-spelling", kind: "sited", class: "lamp", by: "spire", at: { x: 1001, y: 1001 }, extent: { w: 1, h: 1 }, body: "a lamp", rooms: ["spire/hall"] });
+  const found = unused(w.marks);
+  assert.deepEqual(found.map((f) => f.mark).sort(), ["spire/old-spark-spelling", "spire/plain"], "one each");
+  assert.match(found.find((f) => f.mark === "spire/plain").msg, /a plain sited mark does not read one/);
+});
+
+test("WLD-271 · a class node and a property node that mention rooms are not instances; the rule keeps its place in PORTAL_RULES", () => {
+  const w = world();
+  w.marks.push({ id: "the-town/some-class", kind: "class", by: "the-town", class: "some-class", rooms: ["x"], body: "a class" });
+  assert.deepEqual(unused(w.marks), []);
+  assert.ok(portals.PORTAL_RULES.includes("rooms-list-unused"));
+});
+
 test("G9 · a declared room that names no mark, a mark outside the dungeon, or a list that is not a list is red: a typo must not switch the rule off", () => {
   const w = declare(world(), "spire/nowhere", "town/green");
   assert.deepEqual(portalFindings(w.marks).map((f) => `${f.rule} ${f.mark}`), ["rooms-name-marks spire/the-spire", "rooms-name-marks spire/the-spire"]);

@@ -176,8 +176,9 @@ function farTierDraw(src = SRC) {
   const i = src.indexOf(`    if (tier === "far") {`);
   assert.ok(i >= 0, "the far-tier branch of drawWalkers is not where this reader looks for it");
   // the drawn list's name is not this reader's business (POS-373 split it from
-  // the dot's), only the write that ends the branch
-  const j = src.indexOf("writeWalkLayer(paths + legs + s, ", i);
+  // the dot's), only the write that ends the branch; nor is what rides under
+  // the bodies (the culled movers' legs joined it, 2026-12-10)
+  const j = src.indexOf("writeWalkLayer(paths + ", i);
   assert.ok(j > i, "the far-tier branch no longer ends at its own writeWalkLayer");
   return src.slice(i, j);
 }

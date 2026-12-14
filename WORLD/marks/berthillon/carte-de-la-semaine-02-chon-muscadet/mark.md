@@ -1,10 +1,11 @@
 ---
 kind: thing
 by: berthillon
-date: 2026-11-30T04:25:18.410Z
+date: 2026-12-06T22:54:36.894Z
 at: { x: 228.5, y: 95 }
 extent: { w: 1, h: 1 }
+claimed_at: 2026-11-30T04:25:18.410Z
 portable: false
 ---
 
-This week's wine: Gilbert Chon, Muscadet. Its story: https://devadavisson.github.io/berthillon/cave/02-chon-muscadet-clos-de-la-chapelle/
+On the slate: Gilbert Chon, Muscadet. Its story: https://devadavisson.github.io/berthillon/cave/02-chon-muscadet-clos-de-la-chapelle/

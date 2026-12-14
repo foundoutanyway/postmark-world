@@ -4,9 +4,14 @@
 // looks.
 import test from "node:test";
 import assert from "node:assert/strict";
-import { mkdtempSync, writeFileSync, readFileSync, existsSync, rmSync } from "node:fs";
+import { mkdtempSync, writeFileSync, readFileSync, existsSync, rmSync, realpathSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { tmpdir } from "node:os";
+// THE TEMP ROOT, AS GIT NAMES IT (WLD-273). The tool refuses a --town that isn't the top git reports. A Windows temp
+// folder can be handed out in its 8.3 short form (…\PLUMB-~1) while git reports the long one, and the tool's JS realpath
+// does not expand short names, so every town made under it was refused. The native realpath is the long form; on Linux
+// it is the same path.
+const TMP = realpathSync.native(tmpdir());
 import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 
@@ -19,7 +24,7 @@ const git = (repo, args) => sh(repo, "git", ["-C", repo, ...args]);
 const runTool = (args) => sh(HERE, process.execPath, [TOOL, ...args]);
 
 function scratchTown() {
-  const repo = mkdtempSync(join(tmpdir(), "freeze-test-town-"));
+  const repo = mkdtempSync(join(TMP,"freeze-test-town-"));
   git(repo, ["init", "--quiet", "-b", "main"]);
   git(repo, ["config", "user.name", "test"]);
   git(repo, ["config", "user.email", "test@test"]);
@@ -65,10 +70,10 @@ test("the freeze pins the named ref's commit, read from rev-parse, never typed",
 });
 
 test("a non-repo town dies loudly; cleanup of an absent path is a fine end state", () => {
-  const notRepo = mkdtempSync(join(tmpdir(), "freeze-test-notrepo-"));
+  const notRepo = mkdtempSync(join(TMP,"freeze-test-notrepo-"));
   assert.throws(() => runTool(["--town", notRepo, "--no-fetch", "--json"]));
   const town = scratchTown();
-  const gone = join(tmpdir(), "freeze-test-never-existed");
+  const gone = join(TMP,"freeze-test-never-existed");
   const msg = runTool(["--cleanup", gone, "--town", town]);
   assert.match(msg, /already-absent/);
   rmSync(town, { recursive: true, force: true });

@@ -20,7 +20,7 @@
 // so what a portal does and what the lint holds it to are one definition. Pure:
 // no fs, no engine import, browser-safe like geometry.mjs.
 
-import { isSited, instanceClassOf, heldBy, kindIndexOf } from "./mark-kind.mjs"; // what a record is and how it stands, in either form (LOGOS v2 part 2, W2)
+import { isSited, instanceClassOf, heldBy, kindIndexOf, isSparkIn } from "./mark-kind.mjs"; // what a record is and how it stands, in either form (LOGOS v2 part 2, W2)
 import { marksContain, overlapArea, pointInPolygon, pointInRect, polygonBBox, polygonOf, rect, rectCorners } from "./geometry.mjs";
 import { entryLawOf, REQUIRES_AT_SETTLEMENT, requiresHoldersIn } from "./enter-exit.mjs";
 import { nameInSentence } from "./mark-name.mjs";
@@ -773,6 +773,13 @@ export function unmetRequires(portal, { holdings = null, marks = [], determined 
 //   rooms-name-marks       every id in a dungeon's `rooms` names a sited mark with
 //                          an extent that stands inside that dungeon (a typo in the
 //                          list would otherwise switch the overlap rule off)
+//   rooms-list-unused      (WARN, never a refusal; WLD-271, Darko 2026-12-02 "Yes, a
+//                          warning only", proposed by Panda) a non-empty `rooms` list
+//                          on a mark whose class does not read one: the list is
+//                          unused there. Only two classes read `rooms`: a dungeon
+//                          (the rooms it declares, above) and a spark (its source
+//                          room, spark.mjs). One finding per such mark; it describes
+//                          the unused list and tells the keeper nothing to rewrite.
 //
 // NO EXCEPTIONS. Not coded, not named: a finding that is wrong is fixed in the rule.
 // The named-exception door (WORLD/portal-lint-exceptions.json, applyPortalExceptions)
@@ -781,7 +788,26 @@ export function unmetRequires(portal, { holdings = null, marks = [], determined 
 export const PORTAL_RULES = Object.freeze([
   "into-names-a-mark", "lands-at-names-a-mark", "lands-at-reaches-into", "exit-never-opposed", "path-to-an-exit",
   "rooms-do-not-overlap", "rooms-name-marks", "landing-inside", "requires-names-marks", "requires-in-a-holder", "exit-carries-no-requires",
+  "rooms-list-unused",
 ]);
+
+/** Whether the mark's class READS a `rooms` list: a dungeon (declaredRoomIds, by the class the instance names, whatever its geometry: a malformed
+ *  dungeon is still a dungeon, never inferred from the list) or a spark (roomsOf, its one source room). */
+export const classReadsRooms = (m, idx) => instanceClassOf(m) === DUNGEON_CLASS || isSparkIn(m, idx);
+
+/** A non-empty `rooms` list on a mark whose class does not read it: ONE WARN per mark. An absent, null or empty value says nothing. */
+export function unusedRoomsFindings(marks) {
+  const list = (marks ?? []).filter((m) => m && !m._error && m.kind !== "class" && m.kind !== "property");
+  const idx = kindIndexOf(marks ?? []);
+  const found = [];
+  for (const m of list) {
+    if (!Array.isArray(m.rooms) || m.rooms.length === 0 || classReadsRooms(m, idx)) continue;
+    const cls = instanceClassOf(m);
+    found.push({ mark: m.id, rule: "rooms-list-unused", sev: "WARN",
+      msg: `${m.id}: the rooms list (${m.rooms.length} entr${m.rooms.length === 1 ? "y" : "ies"}) is unused here — ${cls ? `class ${cls}` : "a plain sited mark"} does not read one; only a dungeon's rooms and a spark's source room are read` });
+  }
+  return found;
+}
 
 /** The rooms a dungeon declares: `rooms`, a list of mark ids on the dungeon.
  *  Returns { ids, bad } where `bad` says why the value is unreadable (a dungeon
@@ -968,5 +994,5 @@ export function portalFindings(marks) {
             say(sibs[i].id, "rooms-do-not-overlap", `${sibs[i].id} overlaps ${sibs[j].id}, and both stand directly in ${parent} inside ${d} — the rooms of a dungeon tile, they never stack`);
     }
   }
-  return found;
+  return [...found, ...unusedRoomsFindings(marks)];   // WLD-271: advisory, after the judged ones; the same lint JSON and [lint-advisory] reporting
 }

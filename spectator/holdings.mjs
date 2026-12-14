@@ -32,6 +32,8 @@
 //                                    a world_holdings row `{ thing }`, or a bare id
 //   holdingParts(lines, { nameOf })  a holding (the lines above) as plain `head`,
 //                                    `items` and `open` for the column to build
+//   recordFromLook(id, look)         a thing the page holds no record of (made in hand,
+//                                    so unprinted), as a record, from its close look
 //   isThingId(id)                    a thing's id is `<by>/<slug>`; a resident is
 //                                    a bare handle
 //   thingKindLedger()                what the page has learned about which kinds
@@ -189,6 +191,29 @@ export function holdingParts(lines, { nameOf = (id) => id } = {}) {
 
 /** A thing's id is `<by>/<slug>`; a resident is a bare handle. */
 export const isThingId = (id) => typeof id === "string" && id.includes("/");
+
+/**
+ * A THING THE PAGE HOLDS NO RECORD OF, AS A RECORD. A thing made in someone's
+ * hands is live and public from the act that made it, and no settlement prints
+ * it while it is held, so it is in no read's records and no fold. The office's
+ * close look (`world { mark: id }`) answers for it whole: this is that answer in
+ * a record's shape, for a COLUMN only. It is never indexed, drawn or walked to.
+ * Its `household` there is the store's own key (a login), no name a resident
+ * goes by, so its maker stands in. `look` is null until the office has answered.
+ */
+export function recordFromLook(id, look = null) {
+  if (!isThingId(id)) return null;
+  const by = String(id).split("/")[0];
+  return {
+    id: String(id), by, household: by, kind: String(look?.kind ?? "thing"),
+    ...(look?.class ? { class: look.class } : {}),
+    body: typeof look?.body === "string" ? look.body : "",
+    ...(look?.image ? { image: look.image } : {}),
+    ...(look?.at ? { at: look.at } : {}), ...(look?.extent ? { extent: look.extent } : {}),
+    ...(look?.held_by ? { held_by: look.held_by } : {}), ...(look?.owned_by ? { owned_by: look.owned_by } : {}),
+    weight: Number(look?.weight) || 0,
+  };
+}
 
 /** "in your hands", "in sb-ash's hands", "inside A Halloween Bowl"; null when nobody holds it. */
 export function heldWords(holder, { self = null, nameOf = (id) => id } = {}) {

@@ -98,7 +98,7 @@ test("THE 44: 3 + 41 distinct names, each re-kinded to door with its maker and i
   const residents = LIVE.filter((m) => isDoorMark(m, IDX) && m.by !== TOWN).map((m) => m.id);
   assert.deepEqual(residents.filter((id) => !isRekindedDoor(id)), []);
   assert.deepEqual(LIVE.filter((m) => m.kind !== "class" && m.kind !== "property" && doorRefusal(m, { marks: IDX })).map((m) => m.id), []);
-  assert.deepEqual(allowedDoors(LIVE), [...REKINDED_DOORS].sort());
+  assert.deepEqual(allowedDoors(LIVE).filter((id) => byId.get(id).by !== TOWN), [...REKINDED_DOORS].sort());
   const logos = readFileSync(join(HERE, "..", "LOGOS", "classes.md"), "utf8");
   const start = logos.indexOf("- **Door is a class, and doors are the town's");
   const line = logos.slice(start, logos.indexOf("tools/door-law.mjs", start));

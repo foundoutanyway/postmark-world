@@ -11,4 +11,4 @@ affordances: []
 source: LOGOS/the-response-function.md
 ---
 
-A stance is a revisable word on an edge: welcomed, opposed or a declared neutral, latest wins; silence leaves it awaiting. The ground's holder speaks.
+Ground words can change. Your thing taken: neutral lends; welcomed gives it for good; opposed returns it. Set down: answer neutral or opposed only.

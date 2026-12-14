@@ -114,3 +114,18 @@ test("3 · boxVerdict fires: in well inside, out far away and in the notch, null
   assert.equal(boxVerdict(FRAME, box(INNERS["far outside"])), "out");
   assert.equal(boxVerdict(FRAME, { x0: 7900, x1: 8100, y0: 100, y1: 200 }), null, "a box over the frame's edge");
 });
+
+// ── 4 · WLD-251 · why mark-lint refuses a non-finite vertex ─────────────────────────────────────────────────────────────────────────────────────────
+// "Identical answers" (#440) assumes every vertex is a finite number. Give the U one NaN y (vertex 5, the notch's corner) and 49 x 49 = 2,401 small probes
+// across it: the box precheck and the exhaustive count (the retained reference) part ways on some of them. The same U with finite vertices: on none.
+// (#440's review measured 248 of 2,401 on its own probe grid; this fixture is this file's, so the count is this file's: 15.)
+test("4 · control: one NaN vertex makes marksContain and its exhaustive reference disagree; the finite U never does", () => {
+  const probes = [];
+  for (let i = 0; i < 49; i++) for (let j = 0; j < 49; j++) probes.push(rectMark(`p${i}-${j}`, 100 + i * 160, 100 + j * 160, 100, 100));
+  const disagreements = (outer) => probes.filter((p) => marksContain(outer, p) !== marksContain(outer, p, { exhaustive: true })).length;
+  const withVertex5 = (v) => ({ ...U, points: U.points.map((p, i) => (i === 5 ? v : p)) });
+  assert.equal(probes.length, 2401);
+  assert.equal(disagreements(U), 0, "the finite ring: identical answers");
+  assert.equal(disagreements(withVertex5({ x: 2500, y: NaN })), 15, "one NaN vertex: the two paths disagree");
+  assert.ok(disagreements(withVertex5({ x: 2500, y: Infinity })) > 0, "and an Infinity vertex");
+});

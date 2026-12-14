@@ -103,6 +103,23 @@ test("markColumnParts: the facts, the relations and the footprint the closure bu
   assert.equal(markColumnParts(MARKS[2], base).footprint, null, "a zero-width extent has none");
   assert.deepEqual(markColumnParts(MARKS[0], { ...base, holder: "somebody" }).relations[0].items, [holderEntry("somebody")], "a resident holder is the page's own link");
 });
+test("markColumnParts: a holder's whole things are links when the page opts in (2D), as a resident's are, and leave the kinds' line", () => {
+  const holding = { count: 10, shows: "A Bag holding 7 and a-feather", capacity: 60, open: false, kinds: [{ kind: "candy", shows: "1 candy", count: 1 }], things: ["inv/bag", "ann/a-feather"],
+    names: new Map([["inv/bag", "A Bag holding 7"]]) };
+  const { facts, relations } = markColumnParts(MARKS[0], { ...base, holding, icons: [], thingLinks: true });
+  assert.deepEqual(relations.find((r) => r.label === "things inside")?.items,
+    [{ id: "inv/bag", name: "A Bag holding 7" }, { id: "ann/a-feather", name: "a-feather" }], "named as the office named them, else by the page");
+  assert.equal(facts.find((f) => f.label === "by kind")?.value, "1 candy", "said once, not twice");
+  assert.equal(facts.find((f) => f.label === "contents")?.value, "10 things · 10 of 60", "and the count is untouched");
+});
+test("markColumnParts: without the opt-in (3D's column) a holder's contents are the plain line they were, with no buttons", () => {
+  const holding = { count: 10, shows: "A Bag holding 7 and a-feather", capacity: 60, open: false, kinds: [{ kind: "candy", shows: "1 candy", count: 1 }], things: ["inv/bag", "ann/a-feather"],
+    names: new Map([["inv/bag", "A Bag holding 7"]]) };
+  const parts = markColumnParts(MARKS[0], { ...base, holding, icons: [] });
+  assert.equal(parts.relations.find((r) => r.label === "things inside"), undefined, "no relation, so no button 3D's press cannot open");
+  assert.deepEqual(parts.facts.filter((f) => ["contents", "by kind", "open"].includes(f.label)), columnHoldingFacts(holding, "contents", (x) => base.nameOf({ id: x })),
+    "exactly the facts main draws");
+});
 
 // ── parcelColumnFields ──────────────────────────────────────────────────────
 test("parcelColumnFields: the fields the 2D closure and the 3D builder each wrote, and null with no handle", () => {

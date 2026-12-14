@@ -22,8 +22,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { execFileSync, spawnSync } from "node:child_process";
-import { chmodSync, cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
-import { dirname, join } from "node:path";
+import { chmodSync, cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { delimiter, dirname, join } from "node:path";
 import { tmpdir } from "node:os";
 import { fileURLToPath } from "node:url";
 
@@ -84,6 +84,17 @@ function bootstrapScript() {
   return body.map((l) => l.slice(strip)).join("\n");
 }
 
+/** THE SHELL THE STEP RUNS IN (WLD-273), as lane-author.test.mjs finds it: CI's Linux bash on `/usr/bin:/bin`; on a Windows
+ *  box, Git for Windows' own bash (beside the git this suite already runs), its folder where /usr/bin stands, the PATH joined
+ *  on path.delimiter. Never the PATH's first bash: under PowerShell that is WSL's. */
+const SHELL = (() => {
+  const posix = { bash: "bash", system: ["/usr/bin", "/bin"] };
+  if (process.platform !== "win32") return posix;
+  const exec = spawnSync("git", ["--exec-path"], { encoding: "utf8" }).stdout?.trim();
+  const bash = exec ? join(exec, "..", "..", "..", "usr", "bin", "bash.exe") : null;
+  return bash && existsSync(bash) ? { bash, system: [dirname(bash)] } : posix;
+})();
+
 function knock(t, registry, id, login) {
   const dir = mkdtempSync(join(tmpdir(), "postmark-lane-to-sweep-knock-"));
   t.after(() => rmSync(dir, { recursive: true, force: true }));
@@ -96,9 +107,9 @@ function knock(t, registry, id, login) {
     chmodSync(join(dir, "bin", tool), 0o755);
   }
   writeFileSync(join(dir, "bootstrap.sh"), bootstrapScript());
-  const res = spawnSync("bash", ["--noprofile", "--norc", "-eo", "pipefail", join(dir, "bootstrap.sh")], {
+  const res = spawnSync(SHELL.bash, ["--noprofile", "--norc", "-eo", "pipefail", join(dir, "bootstrap.sh")], {
     cwd: dir, encoding: "utf8",
-    env: { PATH: `${join(dir, "bin")}:${dirname(process.execPath)}:/usr/bin:/bin`, AUTHOR_ID: String(id), AUTHOR_LOGIN: login, PR: "7" },
+    env: { PATH: [join(dir, "bin"), dirname(process.execPath), ...SHELL.system].join(delimiter), AUTHOR_ID: String(id), AUTHOR_LOGIN: login, PR: "7" },
   });
   let calls = "";
   try { calls = readFileSync(log, "utf8"); } catch { /* none */ }
