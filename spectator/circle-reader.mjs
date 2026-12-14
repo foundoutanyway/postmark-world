@@ -423,7 +423,9 @@ export const SAY_REPLY_CSS = `
 .wv-say-sheet .wv-say-shoulder { display:flex; align-items:center; gap:7px; flex-wrap:wrap; margin-top:8px; font-size:.78rem; color:var(--paper); }
 .wv-say-sheet .wv-say-shoulder[hidden], .wv-say-sheet .wv-say-roomnote[hidden] { display:none; }
 .wv-say-sheet .wv-say-shoulder-words { flex:1 1 12rem; min-width:0; overflow-wrap:anywhere; }
-.wv-say-sheet .wv-say-shoulder-pick { background:var(--night, transparent); color:var(--paper); border:1px solid var(--line); border-radius:4px; font:inherit; font-size:.74rem; padding:2px 4px; }
+.wv-say-sheet .wv-say-shoulder-pick { background:var(--night, transparent); color:var(--paper); border:1px solid var(--line); border-radius:4px; font:inherit; font-size:.74rem; padding:2px 4px; max-width:100%; min-width:0; box-sizing:border-box; }
+/* POS-1612: a native select is as wide as its longest option, so a long resident name ran it out of the sheet; it keeps to its row, and the whole name
+   is read in the words beside it ("Speaking beside …", which wrap) */
 .wv-say-sheet .wv-say-roomnote { color:var(--err, currentColor); }
 `;
 
