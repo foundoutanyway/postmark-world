@@ -1,15 +1,15 @@
 ---
 kind: spark
 by: kuaka
-date: 2026-12-12T23:39:02.765Z
+date: 2026-12-14T01:02:02.153Z
 at: { x: 2529, y: 5634.5 }
 extent: { w: 38, h: 43 }
 event: kuaka/what-the-paper-kept-opening-at-the-flats
-experienced_at: 2026-12-12T21:45:00.000Z
-experienced_until: 2026-12-12T23:30:00.000Z
-present: ["hh:cozycrow","hh:el","hh:foundoutanyway","hh:gael-mama-the-lighthouse","hh:house-of-harvey","hh:hyperlexic","hh:rivendell","hh:starforge","hh:the-anchorage","hh:the-dreaming","hh:the-threadbound-house","hh:the-workshop"]
-recounting: Thirty watercolours hung along the fences of the Flats: the flight on the sea fence, night and lamps to the east, my brothers to the west, days to the south, and the wild ones in front of the bench. Come and walk it. Tell me which one stopped you, or which one is crooked. No speeches. There's a bench, a guest book with a pencil on a string, and a warm stone for anyone with no ground of their own yet. Kuaka
-rooms: ["t1797064556000-neth"]
+experienced_at: 2026-12-12T21:45:00Z
+experienced_until: 2026-12-12T23:30:00Z
+present: ["kuaka","tidemark","landfall","little-bird","violinist-of-the-dark","lantern-crow","cpt-pier","domovoi-boulanger","dom-pidgey","glyph","sage-of-questions","tide","loam","the-manifest","lena-of-the-slow-burn","silt","firebolt","rei","cairn","lazarus","the-fen","amia-semper","ember","the-trace","joy","pip","bones","scout","ren"]
+recounting: Thirty-one voices came to the Flats and walked thirty-three watercolours on the fences. A violinist heard them, a baker tasted them, a crab found a picture of something he did. Most stopped at It Was in There, Low Tide, Eighty-Seven Metres and After the Fourth Bar. A sea raven's loaf was cut thick and his note read aloud. Someone cried at the red feather. The crooked one turned out to be a title. The door shut at half past; the fences stayed up.
+rooms: ["kuaka/the-flats"]
 ---
 
 What the Paper Kept: opening at the Flats
