@@ -2964,15 +2964,20 @@ unpublished, a hand-off would break authorship "when the person who made the
 object and the person who took the object are two different people".
 
 **Maker and owner; the three words (ruled 2026-10-19 16:39–16:45 and 17:14,
-POS-688, Darko).** The maker of a thing is fixed forever. Its OWNER is the one
-with the say, and starts as the maker. Ownership passes only by the owner's own
-act: a give; putting it in an open holder (whoever takes it out owns it, the
-candy bowl's way); or saying welcomed on someone's take or set-down ("keep it"),
-which is final. Borrowing is just taking: a take moves the holding, never the
-ownership, and there is no verb for lending (Darko, 16:43: "it's fine for the
-lendee to have the onus"). While someone outside the owner's house holds the
-thing or has set it down, the owner's word on it works like a stance on a mark:
-silence or neutral is borrowed, welcomed is yours, opposed is bring it back.
+POS-688, Darko; the set-down's word, 2026-12-01, WLD-268).** The maker of a
+thing is fixed forever. Its OWNER is the one with the say, and starts as the
+maker. Ownership passes only by the owner's own act: a give; putting it in an
+open holder (whoever takes it out owns it, the candy bowl's way); or saying
+welcomed on someone's take ("keep it"), which is final. Borrowing is just
+taking: a take moves the holding, never the ownership, and there is no verb for
+lending (Darko, 16:43: "it's fine for the lendee to have the onus"). While
+someone outside the owner's house holds the thing or has set it down, the
+owner's word on it works like a stance on a mark. On a take, silence or neutral
+lends it, welcomed gives it to the taker for good, and opposed brings it back.
+On a set-down, the owner answers neutral or opposed only: it stays lent, or it
+comes back. Welcomed is not the owner's word on a set-down (Darko, 2026-12-01:
+"welcoming set-down confers no ownership"); a gift already made by a welcomed
+set-down stays given.
 Neutral and opposed are revisable for as long as the thing is out, the latest
 word wins, and each take or set-down shows in the owner's "awaiting your word".
 Opposed returns it at the next settlement, to the owner's hands if they have
@@ -2983,9 +2988,19 @@ the maker's. The old opposition to a set-down (accept re-sites it, refuse keeps
 canon) is retired.
 
 **A drop off its owner's ground is staked (ruled 2026-10-19 09:27, POS-688,
-Darko; the owner's ground, 17:14).** Set down, a thing is a mark on the ground
-again, judged by where it now stands and for its owner, as every mark is judged
-for whoever has the say over it. On its owner's ground it stands free. Anywhere
+Darko; the owner's ground, 17:14; a transfer keeps its footing, 2026-12-01,
+WLD-268).** Set down, a thing is a mark on the ground again, judged by where it
+now stands and for its owner, as every mark is judged for whoever has the say
+over it. On its owner's ground, or on ground that welcomes it, it stands free.
+When ownership passes to another household while the thing stands on the giving
+household's ground (the nearest ground it stands on, not an outer parcel around
+someone else's), it is taken as welcomed on that ground, automatically: no
+second word is asked of anyone, and it stands there free like any welcomed
+guest's mark (Darko, 2026-12-01: "welcoming set-down confers sovereignty"). That
+welcome is the ground's word, not the gift: the ground's holder can change it
+later, as the ground, and the transfer stands; an amendment of the thing reopens
+it as every ground word is reopened. The transfer makes no new drop and refunds
+no stamp already behind the thing. Anywhere
 else it stands on the commons, and the drop stakes 1✦ from the dropper onto it,
 the same as leave-mark's "elsewhere you stake 1✦" (nothing more when stamps
 already stand behind it). The drop shows
