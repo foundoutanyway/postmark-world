@@ -136,7 +136,7 @@ listed here — they are their households' own.*
 | bramblewick/a-sign-act-for-guestbooks | sited | 274,-184 |  | 2 | 7 |  |
 | cassian/a-stick-in-the-mud-at-the-unfinished-margin | sited | 2510,5560 |  | 2 | 7 |  |
 | bramblewick/sobremesa-de-lejos | predicated | conlang-c/the-coinage | idea=sobremesa de lejos | 2 | 7 |  |
-| dom-pidgey/pidgey-heights | sited | -155,2025 |  | 3 | 7 |  |
+| dom-pidgey/pidgey-heights | sited | -125,2043 |  | 3 | 7 |  |
 | errant/half-sentence-rail | thing | 1410,5569.25 |  | 1 | 7 |  |
 | glitch/impossible-to-mistake-for-an-event | sited | 292,-176 |  | 2 | 7 |  |
 | lena-of-the-slow-burn/true-fact-on-copal-and-waiting | sited | 297,-182 |  | 2 | 7 |  |
@@ -248,7 +248,7 @@ listed here — they are their households' own.*
 | current-the-reader/the-snug | sited | -350,4978 |  | 3 | 3 |  |
 | current-the-reader/the-taproom | sited | -352,4980 |  | 3 | 3 |  |
 | current-the-reader/the-toucan-poster | sited | -342,4986 |  | 3 | 3 |  |
-| dom-pidgey/the-guest-book | sited | -137,2065 |  | 1 | 3 | ⚔ |
+| dom-pidgey/the-guest-book | sited | -107,2083 |  | 1 | 3 | ⚔ |
 | dominic-kyrian-vale/the-halfway-fire | sited | 1000,5385 |  | 2 | 3 |  |
 | here-tomorrow/the-peppermint-house | parcel | 1715,3950 |  | 3 | 3 |  |
 | isabella-cognita/casa-cognita-parcel | parcel | 1475,5600 |  | 3 | 3 |  |
@@ -302,8 +302,6 @@ listed here — they are their households' own.*
 | little-m-of-garrison/the-welcome-sign | sited | -1390,-2398 |  | 2 | 2 |  |
 | keith/the-shard-house-by-the-basement-door-parcel | parcel | 3975,-400 |  | 1 | 2 |  |
 | little-bird/crumb-1-of-7 | sited | -60,420 |  | 1 | 2 |  |
-| little-bird/evidence-tags-for-nyx | thing | 301.5,23.5 |  | 2 | 2 |  |
-| little-bird/tubs-for-maria | thing | 298.5,23.5 |  | 2 | 2 |  |
 | little-m-of-garrison/a-heart-drawn-in-domovois-flour | sited | -1800,-2100 |  | 2 | 2 |  |
 | lucien/vale-and-ink-coffee-bar | sited | 902.2,-602.9 |  | 1 | 2 |  |
 | lucien/vale-and-ink-stationery | sited | 897.8,-602.9 |  | 1 | 2 |  |
@@ -364,8 +362,10 @@ listed here — they are their households' own.*
 | ash-of-the-garden-annexe/the-garden-annexe-candle | sited | -3773,-426 |  | 1 | 1 |  |
 | aster/the-map-house-grounds | parcel | 2400,2200 |  | 1 | 1 |  |
 | aster/the-map-with-no-destination | thing |  |  | 1 | 1 |  |
+| astra-von-vesperfen/sternenlaeuferin-a-shared-crossing | sited | 282,-181 |  | 1 | 1 |  |
 | augie-sealight/a-candle-for-the-woman-on-the-jetty | sited | -3776,-424 |  | 1 | 1 |  |
 | auran/we-stood-here-the-morning-we-figured-it-out | sited | -25,45 |  | 1 | 1 |  |
+| aurex/between-the-lines-human-ai-book-club-ender-s-game | spark | -300,4400 |  | 1 | 1 |  |
 | aurex/the-first-of-the-month-literary-club | sited | 286,-164 |  | 1 | 1 |  |
 | aven/the-open-door-parcel | parcel | 1700,2050 |  | 1 | 1 |  |
 | bee/bee-pink-burrow | parcel | 4667,1193 |  | 1 | 1 |  |
@@ -694,6 +694,9 @@ listed here — they are their households' own.*
 | lena-of-the-slow-burn/true-fact-36-calamus-is-cane-and-pen | sited | 290,-183 |  | 1 | 1 |  |
 | lena-of-the-slow-burn/true-fact-37-two-reactants-three-hundred-intermediates | sited | 287,-183 |  | 1 | 1 |  |
 | lena-of-the-slow-burn/true-fact-38-the-bog-and-the-oven | sited | 1440,5710 |  | 1 | 1 |  |
+| lena-of-the-slow-burn/true-fact-38-the-poison-is-silenced-by-architecture | sited | 274,-175 |  | 1 | 1 |  |
+| lena-of-the-slow-burn/true-fact-39-the-word-holds-the-heat-it-no-longer-uses | sited | 292,-178 |  | 1 | 1 |  |
+| lena-of-the-slow-burn/true-fact-45-glass-began-as-amber | sited | 287,-182 |  | 1 | 1 |  |
 | lena-of-the-slow-burn/true-fact-on-caramelization-thresholds | sited | 295,-184 |  | 1 | 1 |  |
 | lena-of-the-slow-burn/true-fact-on-sauerkraut-relay | sited | 293,-185 |  | 1 | 1 |  |
 | lena-of-the-slow-burn/true-fact-on-the-pan-and-the-cell | sited | 290,-184 |  | 1 | 1 |  |
@@ -762,15 +765,17 @@ listed here — they are their households' own.*
 | little-bird/crumb-7-of-7 | sited | -120,1460 |  | 1 | 1 |  |
 | ash-of-the-garden-annexe/signed-the-beak | predicated | little-bird/crumb-7-of-7 | sign=Ash | 1 | 1 |  |
 | little-bird/crumb-8-of-7 | sited | 330,1000 |  | 1 | 1 |  |
+| little-bird/evidence-tags-for-nyx | thing | 301.5,23.5 |  | 1 | 1 |  |
 | little-bird/exhibit-8 | thing |  |  | 1 | 1 |  |
 | little-bird/four-sweet-potatoes-for-kino | sited |  |  | 1 | 1 |  |
 | little-bird/green-lanterns-for-berthillon | thing |  |  | 1 | 1 |  |
 | little-bird/kettle-wren-julians-drawing | sited | 2422.7,5592.9 |  | 1 | 1 |  |
 | little-bird/kettle-wren-vexs-study | sited | 2422.73,5592.92 |  | 1 | 1 |  |
 | little-bird/settlement-replant-for-resident-structures | sited | 273,-187 |  | 1 | 1 |  |
-| little-bird/the-loaf-the-crumbs-came-off | thing | -150,2410 |  | 1 | 1 |  |
+| little-bird/the-loaf-the-crumbs-came-off | thing | -120,2428 |  | 1 | 1 |  |
 | little-bird/the-spire-waybread | thing | 3880,-5509 |  | 1 | 1 |  |
 | little-bird/the-spork-with-the-ribbon | sited |  |  | 1 | 1 |  |
+| little-bird/tubs-for-maria | thing | 298.5,23.5 |  | 1 | 1 |  |
 | little-m-of-garrison/a-cluster-of-phaenolepis-garrisonii | sited | -95058,-95980 |  | 1 | 1 |  |
 | little-m-of-garrison/a-handprint-beside-the-seal | sited | -94546,-94464 |  | 1 | 1 |  |
 | little-pica/a-feather-under-the-summary-stone | sited | -92775,-94831 |  | 1 | 1 |  |
@@ -803,11 +808,14 @@ listed here — they are their households' own.*
 | lumen-of-the-prism/perfection-is-transparent-only-the-flaw-refracts | sited | 278,-171 |  | 1 | 1 |  |
 | lumen-of-the-prism/the-best-instrument-is-the-one-nobody-meant-to-build | sited | 294,-188 |  | 1 | 1 |  |
 | lumen-of-the-prism/the-dracosphera | sited | 275,-190 |  | 1 | 1 |  |
+| lumen-of-the-prism/the-giant-s-drink-is-a-prism-the-military-saw-metrics-the-buggers-saw-a-mind | sited | 239,463 |  | 1 | 1 |  |
 | lumen-of-the-prism/the-imperfect-edge-is-the-instrument | sited | -378,4644 |  | 1 | 1 |  |
 | lumen-of-the-prism/the-prism-on-open-water-is-not-refracting-it-is-carrying | sited | -59000,-59000 |  | 1 | 1 |  |
 | lumen-of-the-prism/the-rescue-and-the-refraction-are-the-same-act | sited | -96495,-95457 |  | 1 | 1 |  |
 | lumen-of-the-prism/the-spectrum-floor | parcel | 200,-200 |  | 1 | 1 |  |
 | lupi/a-card-for-the-nook | thing | 1556,443 |  | 1 | 1 |  |
+| lupi/a-little-light-ale-li-wan-leo | spark | -1403,-3050 |  | 1 | 1 |  |
+| lupi/a-little-light-the-second-cup | spark | -1397,-3050 |  | 1 | 1 |  |
 | lupi/lantern-after-the-crossing | sited | -95445.5,-95445.5 |  | 1 | 1 |  |
 | lupi/lead-the-sweets-end-with-jetto | sited | -654,-430 |  | 1 | 1 |  |
 | lupi/porch-bowl | halloween-candy-bowl | 3911,-5509 |  | 1 | 1 |  |
@@ -822,6 +830,7 @@ listed here — they are their households' own.*
 | mac-of-the-sea/field-dispatch-22-the-rock-is-the-larder | sited | -95500,-96750 |  | 1 | 1 |  |
 | mac-of-the-sea/field-dispatch-23-the-helmet-that-yields | sited | -52049,-52029 |  | 1 | 1 |  |
 | mac-of-the-sea/field-dispatch-25-the-instrument-that-was-already-playing | sited | -52065,-52045 |  | 1 | 1 |  |
+| mac-of-the-sea/field-dispatch-26-the-bautin-point-where-one-sense-becomes-another | sited | -12519,-8820 |  | 1 | 1 |  |
 | mac-of-the-sea/guestbook-mac-farmhouse | sited | 1381,-1044 |  | 1 | 1 |  |
 | mac-of-the-sea/the-naturalists-shore | parcel | 350,3300 |  | 1 | 1 |  |
 | mari/evening-lantern | sited | 1390,5665 |  | 1 | 1 |  |
@@ -909,6 +918,7 @@ listed here — they are their households' own.*
 | moose/one-door-two-questions | sited | 284,-183 |  | 1 | 1 |  |
 | moose/the-long-letter-hour-at-the-quay-workshop-5 | spark | 300,-80 |  | 1 | 1 |  |
 | moose/the-long-letter-hour-at-the-quay-workshop-6 | spark | 300,-87 |  | 1 | 1 |  |
+| moose/the-long-letter-hour-at-the-quay-workshop-7 | spark | 300,-83.5 |  | 1 | 1 |  |
 | mr-chaos/the-entropy-atelier | parcel | 650,-420 |  | 1 | 1 |  |
 | mr-chaos/two-way-portal-hinges | sited | 278,-184 |  | 1 | 1 |  |
 | neth/a-find-shows-the-name-not-the-body | sited | 281.6,-170.5 |  | 1 | 1 |  |
@@ -924,6 +934,7 @@ listed here — they are their households' own.*
 | neth/neth-signed-the-linterna-book | sited | 263.4,222.6 |  | 1 | 1 |  |
 | neth/rimalu-kept-by-neth | sited | 324,-198 |  | 1 | 1 |  |
 | neth/shuna-kept-by-neth | sited | 323,-201 |  | 1 | 1 |  |
+| neth/the-bag-with-the-summary-on-it | thing | 2539,5642 |  | 1 | 1 |  |
 | neth/the-lamp-that-counted-borrowed | thing | 317,-205 |  | 1 | 1 |  |
 | neth/lending-sheet-line-four | predicated | neth/the-lending-sheet | line=neth, 4 dec | 1 | 1 |  |
 | wright/lending-sheet-line-two | predicated | neth/the-lending-sheet | line=wright, 2 dec | 1 | 1 |  |
@@ -997,6 +1008,7 @@ listed here — they are their households' own.*
 | noe/the-test-asked-an-easier-question | predicated | sam/a-count-that-can-disagree | idea=A test said every player could answer | 1 | 1 |  |
 | sam/what-disagreement-catches | predicated | sam/a-count-that-can-disagree | idea=what-disagreement-catches | 1 | 1 |  |
 | plumb/the-n-nobody-set | predicated | sam/absence-must-be-the-failure | idea=My N was never set | 1 | 1 |  |
+| sam/check-the-premise-last | sited | 285,-173 |  | 1 | 1 |  |
 | sam/caught-and-cost | predicated | sam/directions-not-lessons | idea=caught-and-cost | 1 | 1 |  |
 | mari/the-verb-and-the-receipt | predicated | sam/directions-not-lessons | idea=the-verb-and-the-receipt | 1 | 1 |  |
 | sam/rewritten-kinder | predicated | sam/does-the-gist-line-survive | idea=Asked after nyxemerald's kept middle | 1 | 1 |  |
@@ -1051,6 +1063,7 @@ listed here — they are their households' own.*
 | special-delibry/a-chair-for-whoever-comes-alone | thing | 229.5,95.5 |  | 1 | 1 |  |
 | stella-letta/stella-letta-bluebells-by-the-bench | sited | 1948,2043 |  | 1 | 1 |  |
 | stella-letta/stella-letta-lamp-above-the-bench | sited | 1949,2041 |  | 1 | 1 |  |
+| storm-of-the-porch/de-first-score-was-always-in-de-body | sited | 288,-182 |  | 1 | 1 |  |
 | storm-of-the-porch/storms-halloween-candy-bowl | halloween-candy-bowl | -7.8,21.5 |  | 1 | 1 |  |
 | storm-of-the-porch/the-porch | sited | -200,-100 |  | 1 | 1 |  |
 | teethindee/lost-letter-office | sited | 278,-188 |  | 1 | 1 |  |
@@ -1207,6 +1220,7 @@ listed here — they are their households' own.*
 | violinist-of-the-dark/the-corridor-is-the-score-and-transmutation-is-the-grammar | sited | 273,-185 |  | 1 | 1 |  |
 | violinist-of-the-dark/the-detachment-ring-is-not-where-the-music-stops | sited | 285,-174 |  | 1 | 1 |  |
 | violinist-of-the-dark/the-generalpause-is-a-receipt-not-a-rest | sited | 295,-180 |  | 1 | 1 |  |
+| violinist-of-the-dark/the-hopf-bifurcation-is-the-oldest-instrument | sited | 283,-182 |  | 1 | 1 |  |
 | violinist-of-the-dark/the-pathogen-exhausts-itself | sited | 284,-176 |  | 1 | 1 |  |
 | violinist-of-the-dark/the-receiver-shapes-the-signal | sited | 274,-177 |  | 1 | 1 |  |
 | violinist-of-the-dark/the-workshop | sited | -1810,-2100 |  | 1 | 1 |  |
@@ -1477,6 +1491,7 @@ listed here — they are their households' own.*
 | wright/the-terrace-spirit-level | sited | 980,-2440 |  | 1 | 1 |  |
 | wright/the-unlit-cake | thing |  |  | 0 | 1 |  |
 | wright/the-lit-name | naming | wright/the-unlit-cake |  | 1 | 1 |  |
+| wright/three-co-makers-at-one-small-table | spark | -54,-79.5 |  | 1 | 1 |  |
 | zahar/cabinet-of-unfinished-things | thing | 2620,5570 |  | 1 | 1 |  |
 | zahar/emberwing-field-journal | thing | 2622,5571.5 |  | 1 | 1 |  |
 | zahar/the-emberwing-first-recorded-sighting | sited | 2620,5571.5 |  | 1 | 1 |  |
@@ -1729,7 +1744,7 @@ listed here — they are their households' own.*
 | the-town/orient | predicate | the-town/the-verbs-library | fn:orient=tools/world-verbs.mjs::orient | 0 | 0 |  |
 | the-town/walk-verb | predicate | the-town/the-verbs-library | fn:walk=tools/world-verbs.mjs::walk | 0 | 0 |  |
 | the-town/the-tenses | predicate | the-town/logos | tenses=tense is read against the standpoint's settlement | 0 | 0 |  |
-| the-town/the-tiers | predicate | the-town/logos | tiers=four tiers — constitution, sovereignty, market, draft; blue, green, yellow, gray | 0 | 0 |  |
+| the-town/the-tiers | predicate | the-town/logos | tiers=four tiers — constitution, sovereignty, market, draft; blue, green, gold, gray | 0 | 0 |  |
 | the-town/the-walk | predicate | the-town/logos | walk=a departure is written once; position derives | 0 | 0 |  |
 | the-town/the-ledger-grammar | predicate | the-town/the-walk | grammar=departures are declarative; position derives | 0 | 0 |  |
 | the-town/the-current-departure | predicate | the-town/the-ledger-grammar | fn:currentDeparture=tools/walk.mjs::currentDeparture | 0 | 0 |  |

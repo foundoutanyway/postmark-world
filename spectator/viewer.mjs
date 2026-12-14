@@ -3857,7 +3857,7 @@ export const TOUR_SLIDES = [
 // draw, and the words still stand.
 //
 // The commons exemplar was the Town Centre until the founder raised it to
-// constitution tier (2026-08-11) — a blue mark cannot illustrate amber. A pot on
+// constitution tier (2026-08-11) — a blue mark cannot illustrate the market's gold. A pot on
 // the quay stones is the better lesson anyway: it is market tier, it stands on
 // the town's own ground, and it WINS that ground contest, which is the commons
 // rule doing something rather than being asserted.
@@ -6991,6 +6991,11 @@ html.wv-lite .wv-mc-flit, html.wv-lite .wv-mc-lift, html.wv-lite .wv-mc-eyes { a
 .wv-card { border:1px solid var(--line); border-left:3px solid var(--amber-dark); border-radius:5px;
   --wv-mark-accent:var(--pm-gold); padding:10px 13px; margin:8px 0; cursor:pointer; max-width:76ch; }
 .wv-card:hover { border-color:var(--amber-dark); }
+/* THE MARKET'S EDGE IS GOLD (POS-1380; Darko 2026-12-05: "Yellow just gets changed to gold everywhere"): the darker gold the
+   market footprint wears, only where a market card showed the amber edge. :where keeps the base rule's weight, so far, draft and
+   marked states win as before. */
+.wv-card:where(.t-market) { border-left-color:color-mix(in srgb, var(--pm-gold) 78%, #000); }
+.wv-card:where(.t-market):hover { border-color:color-mix(in srgb, var(--pm-gold) 78%, #000); }
 .wv-card.t-constitution { --wv-mark-accent:var(--blue); }
 .wv-card.t-home { --wv-mark-accent:var(--green); }
 .wv-card.is-mark-hovered { border-color:var(--wv-mark-accent); }
@@ -7180,6 +7185,7 @@ ${WV_ENTER_CSS}
 .wv-relation-lines { margin-left:10px; }
 .wv-rnode { --wv-mark-accent:var(--pm-gold); padding:4px 9px; margin:3px 0; border-left:3px solid var(--amber-dark);
   color:var(--paper); font-size:.84rem; line-height:1.35; cursor:pointer; }
+.wv-rnode:where(.t-market) { border-left-color:color-mix(in srgb, var(--pm-gold) 78%, #000); }   /* the market's gold edge (POS-1380), at the base rule's weight */
 .wv-rnode-head { display:flex; align-items:center; gap:8px; }
 .wv-rnode .cname { color:var(--paper); font-size:.9rem; line-height:1.25; font-style:normal; }
 .wv-rnode .cname.is-determined { color:var(--amber); }
@@ -7191,6 +7197,7 @@ ${WV_ENTER_CSS}
 .wv-attribute { --wv-mark-accent:var(--pm-gold); display:flex; align-items:baseline; gap:7px;
   padding:5px 0 4px 9px; border-left:2px solid var(--amber-dark); color:var(--dim);
   font-size:.8rem; line-height:1.35; cursor:pointer; }
+.wv-attribute:where(.t-market) { border-left-color:color-mix(in srgb, var(--pm-gold) 78%, #000); }   /* the market's gold edge (POS-1380), at the base rule's weight */
 .wv-attribute.t-constitution { --wv-mark-accent:var(--blue); border-left-color:var(--blue-dark); }
 .wv-attribute.t-home { --wv-mark-accent:var(--green); border-left-color:var(--green-dark); }
 .wv-attribute-value { min-width:0; flex:1; }
@@ -7448,7 +7455,7 @@ ${WV_ENTER_CSS}
 .wv-tour[hidden] { display:none; }
 .wv-tour-scrim { position:fixed; inset:0; z-index:9100; background:rgba(6,7,10,.86);
   backdrop-filter:blur(1.5px); }
-/* THE TOUR IS BLUE (Keemin, 2026-08-04). Amber is the market's colour and the
+/* THE TOUR IS BLUE (Keemin, 2026-08-04). Gold is the market's colour and the
    tour is not a market surface — it is the thing that binds, the terms everyone
    arrives under, which is exactly what constitution blue already means on this
    page. The one exception is the stamp: ✦ and the word keep the violet they wear
@@ -7555,7 +7562,7 @@ ${WV_ENTER_CSS}
    painting — the highlight box/dot, the footprints, the grid pips. They were
    uniform amber, which read as "one kind of thing" on a map whose whole point
    is that the kinds differ (Keemin 2026-07-27: "green homes, blue constitution").
-   Amber stays the market default, so only the two named classes move. */
+   The market's gold stays the default, so only the two named classes move. */
 /* MARKER SIZE IS A CAMERA FACT, so it is one variable and not a redraw. The pip
    markup is written once with the record; a pan or a zoom sets --wv-mk on the
    overlay and every marker counter-scales at once, on the compositor, with no
@@ -9713,7 +9720,7 @@ export function mountViewer(appEl) {
   // a painting outranked the record for two months.
   //
   // the tier accent for any mark or within-node: green (home/sovereign) → blue
-  // (constitution) → market (amber default). FOV marks lack a tier field, so look
+  // (constitution) → market (gold, the default). FOV marks lack a tier field, so look
   // the full mark up by id.
   // (markTierOf, above, is the rule: the fold's homes first, then ONE standing rule (tools/mark-standing.mjs): in a parcel's
   // directory → home, via the fold's parent chain — reaches predicated laws with no coordinates, which `sovereign`
