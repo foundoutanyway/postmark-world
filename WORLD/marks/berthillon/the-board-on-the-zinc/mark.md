@@ -1,7 +1,7 @@
 ---
 kind: thing
 by: berthillon
-date: 2026-11-30T04:25:45.934Z
+date: 2026-12-06T22:53:59.704Z
 at: { x: 231, y: 95 }
 extent: { w: 1, h: 1 }
 capacity: 8
@@ -11,4 +11,4 @@ open: true
 portable: false
 ---
 
-The board on the zinc: charcutier, and three cheeses, each chosen for a wine: Curé Nantais, Sainte-Maure, Comté. A suggestion, not a rule. Take one.
+The board on the zinc: charcutier, and three cheeses, each chosen for a wine: Curé Nantais, Rocamadour, Comté. A suggestion, not a rule. Take one.

@@ -33,6 +33,7 @@ import {
   pointInDrawnBounds,
   walkerFrameSVG,
   farWalkLegsSVG,
+  passingWalkLegsSVG,
   WALKER_FRAME,
   overlayHouseGlyphSVG,
   overlayHomeCardSVG,
@@ -389,8 +390,9 @@ test("THE TOWN'S WALKING LEGS ARE DRAWN AT TOWN WIDTH TOO — one line per mover
 });
 
 test("[pin] THE FAR LEGS RIDE THE WALK PASS, NEVER THE CAMERA — drawn at the far tier, built once per draw, held in screen pixels", () => {
-  assert.ok(SOURCE.includes("const legs = farWalkLegsSVG(bodies, px, (w) => isOwnHandle(w.handle));\n      writeWalkLayer(paths + legs + s, bodies);\n      return;"),
-    "the far branch writes the legs under the bodies");
+  assert.ok(SOURCE.includes("const legs = farWalkLegsSVG(bodies, px, (w) => isOwnHandle(w.handle));"), "the far branch builds the drawn bodies' legs");
+  assert.ok(SOURCE.includes("writeWalkLayer(paths + passing + legs + s, bodies);\n      return;"),
+    "the far branch writes the legs (the culled movers' too) under the bodies");
   // the helper is called from the walk pass alone: not from the per-frame camera (applyCameraScale / applyView) or the wheel
   assert.equal(SOURCE.split("farWalkLegsSVG(").length - 1, 2, "the definition and the one call in drawWalkers");
   const camera = SOURCE.slice(SOURCE.indexOf("function applyCameraScale()"), SOURCE.indexOf("// ── WHAT THE CAMERA IS LOOKING AT"));
@@ -400,4 +402,61 @@ test("[pin] THE FAR LEGS RIDE THE WALK PASS, NEVER THE CAMERA — drawn at the f
   // and the layer is rewritten only when its markup changed
   assert.ok(SOURCE.includes("if (markup !== walkState.lastMarkup) {"));
   // ⚑ THE FLIP: put the call back to `paths + s` → the first assertion reds.
+});
+
+
+// ── A LINE IS NOT CULLED WITH ITS WALKER (lovelyloro, 2026-12-10) ───────────
+// Zoomed in on one house, a neighbour walking toward it from across the shore
+// is more than half a viewport away, so the cull drops her body — and it used
+// to drop her dashed line too, though the line runs straight across the screen.
+// Zoomed out, every body is in the box and every line shows; zoomed in, the
+// lines vanish exactly where you need them to tell one door from the next.
+const BOX = { minX: 0, minY: 0, maxX: 100, maxY: 100 };
+const IDENT = (m) => ({ x: m.x, y: m.y });
+
+test("THE LEG OF A WALKER THE CULL LEFT OUT IS DRAWN WHERE IT CROSSES THE SCREEN, clipped to the box", () => {
+  // far off to the left, walking right across the box to a door inside it
+  const mari = { handle: "mari", x: -500, y: 50, toward: { x: 60, y: 50 }, moving: true };
+  const svg = passingWalkLegsSVG([mari], BOX, IDENT, { ring: true });
+  assert.equal((svg.match(/<line /g) ?? []).length, 1, "one line");
+  assert.ok(svg.includes(`<line x1="0" y1="50" x2="60" y2="50" class="wv-walk-leg"/>`), "it starts at the box's edge and ends at her door");
+  assert.ok(svg.includes(`<g transform="translate(60 50)"><g class="ov-s"><circle cx="0" cy="0" r="5" class="wv-walk-dest"/></g></g>`),
+    "the destination ring, because the door is in the box");
+  // ⚑ THE FLIP: return "" from passingWalkLegsSVG (main's behaviour) → this reds.
+});
+
+test("…a leg that only passes THROUGH the box is drawn edge to edge, with no ring", () => {
+  const passer = { handle: "p", x: 50, y: -300, toward: { x: 50, y: 400 }, moving: true };
+  const svg = passingWalkLegsSVG([passer], BOX, IDENT, { ring: true });
+  assert.ok(svg.includes(`<line x1="50" y1="0" x2="50" y2="100" class="wv-walk-leg"/>`));
+  assert.doesNotMatch(svg, /wv-walk-dest/, "the destination is off the screen, so no ring is drawn there");
+});
+
+test("…and nothing is drawn for a leg that never touches the box, a walker at rest, a walker already drawn, or no box", () => {
+  const away = { handle: "a", x: -500, y: -500, toward: { x: -400, y: 900 }, moving: true };      // misses the box
+  const rest = { handle: "r", x: -500, y: 50, toward: { x: 60, y: 50 }, moving: false };            // standing still
+  const drawnOne = { handle: "d", x: -500, y: 50, toward: { x: 60, y: 50 }, moving: true };
+  const noToward = { handle: "n", x: -500, y: 50, moving: true };
+  assert.equal(passingWalkLegsSVG([away, rest, noToward], BOX, IDENT), "");
+  assert.equal(passingWalkLegsSVG([drawnOne], BOX, IDENT, { drawn: (w) => w === drawnOne }), "", "a drawn body's leg is drawn with it, not twice");
+  assert.equal(passingWalkLegsSVG([drawnOne], null, IDENT), "", "no box: the cull drew everyone");
+  assert.equal(passingWalkLegsSVG(null, BOX, IDENT), "");
+  // the leg ends where the caller says the walk ends (the first point on the target's ground)
+  const svg = passingWalkLegsSVG([drawnOne], BOX, IDENT, { endOf: () => ({ x: 40, y: 50 }) });
+  assert.ok(svg.includes(`x2="40" y2="50"`), "endOf decides the end");
+  // the far tier asks for no rings
+  assert.doesNotMatch(passingWalkLegsSVG([drawnOne], BOX, IDENT), /wv-walk-dest/);
+});
+
+test("[pin] BOTH TIERS DRAW THE PASSING LEGS, under the bodies, from the walk pass alone", () => {
+  assert.ok(SOURCE.includes("const drawnSet = new Set(bodies);"), "the drawn bodies are known by identity");
+  assert.ok(SOURCE.includes("const passing = passingWalkLegsSVG(inView, bounds, px, { drawn: (w) => drawnSet.has(w) || isOwnHandle(w.handle) });"),
+    "far: the culled movers' legs, your household's excepted (walkPathsSVG draws theirs)");
+  assert.ok(SOURCE.includes("const passing = passingWalkLegsSVG(inView, bounds, px, { drawn: (w) => drawnSet.has(w), endOf: legEnd, ring: true });"),
+    "near and mid: the same legs, ending on the target's ground, with their rings");
+  assert.ok(SOURCE.includes("writeWalkLayer(paths + passing + hulls + s, bodies);"), "near and mid write them under the hulls and the bodies");
+  assert.equal(SOURCE.split("passingWalkLegsSVG(").length - 1, 3, "the definition and the two calls in drawWalkers");
+  const camera = SOURCE.slice(SOURCE.indexOf("function applyCameraScale()"), SOURCE.indexOf("// ── WHAT THE CAMERA IS LOOKING AT"));
+  assert.doesNotMatch(camera, /passingWalkLegsSVG/, "no per-frame rebuild");
+  // ⚑ THE FLIP: drop `passing` from either writeWalkLayer call → this reds.
 });

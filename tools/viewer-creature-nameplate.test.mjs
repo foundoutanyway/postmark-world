@@ -230,8 +230,12 @@ test("wiring: the closure is gone, and the one call site passes the looked-up ro
 // RE-PINNED FOR THE MERGE OF main f4e12a54 over this branch: main's 115243 plus the tour's net +2550 (113718 - 111168) = 117793 expected (line-clean in STYLE); tools/viewer-shell-css.test.mjs carries the account.
 // RE-PINNED IN CORE-147 (the icon dropdown): +1276 bytes of the icon switches' CSS over main's 117793 (932bbdbe…) = 119069, added lines only; tools/viewer-shell-css.test.mjs carries the account and measures the
 // digest below by the same masked route (CREATURE_CSS and both of its neighbours untouched).
-const PINNED_MASKED_STYLE_SHA256 = "fad76d8d99c9c33ceb8af4197ef4b308064346d6b565473d2d26bc62e3d584ad";
-const PINNED_MASKED_STYLE_BYTES = 119069;
+// RE-PINNED FOR #5056 (the Telling cards' name buttons): `.wv-pick` and its focus ring, +265 bytes of added lines (119069 -> 119334); tools/viewer-shell-css.test.mjs
+// carries the account. CREATURE_CSS and both of its neighbours are untouched.
+// RE-PINNED FOR POS-1380 (the market tier is gold): the market's gold edge on cards, relation lines and attributes, and two comments reworded,
+// net +816 bytes (119334 -> 120150); tools/viewer-shell-css.test.mjs carries the exact account. CREATURE_CSS and both of its neighbours are untouched.
+const PINNED_MASKED_STYLE_SHA256 = "791e6713f9c51839236f89086c68e84cae57ec315f484fa968e4077a9d087e79";
+const PINNED_MASKED_STYLE_BYTES = 120150;
 
 const HOME_TOKEN = "\u0000HOME_COLUMN_CSS\u0000";
 const ICON_TOKEN = "\u0000MARK_ICON_CSS\u0000";

@@ -6,7 +6,7 @@
 
 import test from "node:test";
 import assert from "node:assert/strict";
-import { execFileSync } from "node:child_process";
+import { execFileSync, spawnSync } from "node:child_process";
 import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, unlinkSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { tmpdir } from "node:os";
@@ -157,6 +157,24 @@ test("ESCROW: a fold that ran stampless while stake rows name standing marks is 
   const red = harmGate({ repo: f.repo, sweep: {}, stakes: f.stakesPath, base: "HEAD~1" });
   assert.equal(red.ok, false);
   assert.match(names(red, "escrow").rows.join("\n"), /1 stake row\(s\) name standing marks and the fold carries 0 stamps — it folded stampless/);
+});
+
+test("WLD-271 · an unused rooms list is an ADVISORY: the real lint says so, and the harm gate still passes", (t) => {
+  const f = fixture(t);
+  // a plain sited mark (a lamp, standing like any other) carrying a rooms list its class does not read
+  const lamp = readFileSync(join(f.repo, f.paths.lamp), "utf8").replace("\n---\n\n", '\nrooms: ["alice/some-room"]\n---\n\n');
+  assert.match(lamp, /rooms: \["alice\/some-room"\]/, "the fixture mark carries the list");
+  writeFileSync(join(f.repo, f.paths.lamp), lamp);
+  f.fold();
+  f.commit("settlement: sweep 0 published, 0 unpublished, 0 left drafted, 0 withdrawn, 0 quarantined, 0 dropped, 0 re-framed");
+  const lint = spawnSync(process.execPath, [join(f.repo, "tools", "mark-lint.mjs")], { cwd: f.repo, encoding: "utf8" });
+  const said = `${lint.stdout}${lint.stderr}`;
+  assert.match(said, /\[WARN\] .*the-lamp: \[rooms-list-unused\] alice\/the-lamp: the rooms list \(1 entry\) is unused here/, said);
+  assert.equal((said.match(/\[rooms-list-unused\]/g) ?? []).length, 1, "one finding for the one mark");
+  assert.equal(lint.status, 0, "WARN only: lint passes");
+  const out = harmGate({ repo: f.repo, sweep: { unpublished: [] }, stakes: f.stakesPath });
+  assert.equal(names(out, "lint").ok, true, "the harm gate's lint check is not failed by the advisory");
+  assert.equal(out.ok, true, JSON.stringify(out.checks.filter((c) => !c.ok)));
 });
 
 test("COULD NOT GATE is never a pass: no fold, no verdict", (t) => {

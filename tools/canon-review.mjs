@@ -23,6 +23,10 @@ export const GATE_FILES = new Set([".github/workflows/canon-review.yml", ".githu
 
 export const isCanon = (path) => CANON.test(path) || GATE_FILES.has(path);
 
+/** The paths a PR changes, from GitHub's pull-request file objects: each file's path, and for a rename its old path
+ *  too (`previous_filename`), so a move into OR out of canon counts as touching canon (STAR-144). Pure. */
+export const changedPaths = (fileObjs) => fileObjs.flatMap((f) => [f.filename, f.previous_filename].filter(Boolean));
+
 /** The verdict, pure: files are the PR's changed paths; reviews are GitHub's review objects (user.login, state,
  *  commit_id, submitted_at). Only an approver's latest review counts, and only when it approves the head. */
 export function canonVerdict(files, reviews, headSha, approvers = APPROVERS) {
@@ -50,7 +54,7 @@ const gh = (path) => JSON.parse(execFileSync("gh", ["api", "--paginate", "--slur
 if (import.meta.url === pathToFileURL(process.argv[1] ?? "").href) {
   const { REPO, PR, HEAD_SHA } = process.env;
   if (!REPO || !/^\d+$/.test(PR ?? "") || !/^[0-9a-f]{40}$/.test(HEAD_SHA ?? "")) { console.error("canon-review: REPO, PR and HEAD_SHA are required"); process.exit(2); }
-  const files = gh(`repos/${REPO}/pulls/${PR}/files?per_page=100`).map((f) => f.filename);
+  const files = changedPaths(gh(`repos/${REPO}/pulls/${PR}/files?per_page=100`));
   const reviews = gh(`repos/${REPO}/pulls/${PR}/reviews?per_page=100`);
   const v = canonVerdict(files, reviews, HEAD_SHA);
   console.log(`canon-review: ${v.ok ? "ok" : "held"}: ${v.why}`);

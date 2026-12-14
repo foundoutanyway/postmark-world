@@ -449,3 +449,59 @@ test("POS-672 · a creature class whose afforded actions the creature law cannot
   writeFileSync(file, text.replace(/"from":"sight"/, '"from":"anywhere"'));
   assert.match(runLint(dir), /\[ERROR\][^\n]*taken from "anywhere", not sight or ring/);
 });
+
+// ── WLD-251 · a ring vertex is a finite number, refused by name ──────────────
+// "Identical answers" (World #440) assumes every ring vertex is finite; the bbox
+// claim-check skips a NaN and the containment paths disagree on it (see the
+// control in containment-box.test.mjs). A NaN written in a mark file never gets
+// this far (it is not strict JSON, so the record keeps a string and the ≥3
+// vertices line refuses it), but 1e999 reads as Infinity, a null vertex reads as
+// a hole, and a record from a snapshot or the fold is not a file at all.
+const LANDFORM_REL = join("the-town-centre", "the-keeping-works", "postmark-node", "mark", "landform");
+const RINGS = {
+  "pairs, Infinity": "[[0,0],[10,0],[1e999,10],[0,10]]",
+  "objects, Infinity": '[{"x":0,"y":0},{"x":10,"y":0},{"x":10,"y":-1e999},{"x":0,"y":10}]',
+  "pairs, null": "[[0,0],[10,0],[null,10],[0,10]]",
+};
+const GOOD_RING = "[[0,0],[10,0],[10,10],[0,10]]";
+const SPARK_SRC = readFileSync(join(HERE, "..", "WORLD", "marks", "wright", "halloween-gist-gets-a-face-at-the-awards", "mark.md"), "utf8");
+// → the lint's output for one fixture mark `the-ring` carrying `points`. A spark's
+// class chain needs the whole works, so a spark is filed into a whole-tree copy.
+function ringLint(kind, points) {
+  const head = (extra) => `---\nby: testerhh\ndate: 2026-08-02\nat: { x: 5, y: 5 }\nextent: { w: 10, h: 10 }\n${extra}points: ${points}\n---\n\nA ring.\n`;
+  if (kind === "spark") {
+    const repo = fidelityRepo();
+    const m = join(repo, "WORLD", "marks", "wright", "the-ring"); mkdirSync(m);
+    writeFileSync(join(m, "mark.md"), SPARK_SRC.replace(/^extent:.*$/m, "extent: { w: 10, h: 10 }").replace(/^at:.*$/m, "at: { x: 5, y: 5 }").replace(/^---\n/, `---\npoints: ${points}\n`));
+    return runRepoLint(repo);
+  }
+  const { dir, root } = fixtureTree();
+  const m = join(root, "the-ring"); mkdirSync(m);
+  if (kind === "sited") writeFileSync(join(m, "mark.md"), head("kind: sited\n"));
+  if (kind === "landform") {
+    cpSync(join(REAL, LANDFORM_REL), join(root, LANDFORM_REL), { recursive: true });
+    writeFileSync(join(m, "mark.md"), head("kind: landform\nground_m: 4\n"));
+  }
+  return runLint(dir);
+}
+const POINTS_FINDING = /\[ERROR\][^\n]*the-ring: points: vertex \d of the ring is not a finite number \(got \[[^\]]*\]\)/;
+for (const kind of ["sited", "landform", "spark"]) {
+  for (const [name, ring] of Object.entries(RINGS)) {
+    test(`WLD-251 · a ${kind} mark's ring with a non-finite vertex (${name}) is an ERROR naming the mark and the vertex`, () => {
+      assert.match(ringLint(kind, ring), POINTS_FINDING);
+    });
+  }
+  test(`WLD-251 · a ${kind} mark's finite ring raises no ring finding`, () => {
+    const out = ringLint(kind, GOOD_RING);
+    assert.doesNotMatch(out, /not a finite number|ring's bounding box|ring of ≥3/);
+  });
+}
+test("WLD-251 · a NaN written in a mark file is still refused (not strict JSON, then not a ring)", () => {
+  const out = ringLint("sited", "[[0,0],[10,0],[NaN,10],[0,10]]");
+  assert.match(out, /\[ERROR\][^\n]*the-ring: points: [^\n]*is not strict JSON/);
+  assert.match(out, /\[ERROR\][^\n]*the-ring: points: must be a ring of ≥3 vertices/);
+});
+test("WLD-251 · the ≥3-vertices and bounding-box checks stand beside the finite check", () => {
+  assert.match(ringLint("sited", "[[0,0],[10,0]]"), /the-ring: points: must be a ring of ≥3 vertices/);
+  assert.match(ringLint("sited", "[[0,0],[20,0],[20,20],[0,20]]"), /the-ring: the points: ring's bounding box must equal/);
+});

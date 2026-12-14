@@ -126,8 +126,18 @@ import { MARK_ICON_CSS } from "../spectator/mark-icons.mjs";
 // RE-PINNED IN CORE-147 (the icon dropdown, Darko 2026-11-21; accepted pin 6aaf9552), an INTENDED change to STYLE over main's 117793 (digest 932bbdbe…): the icon switches' CSS (`.wv-dlayers`, `.wv-dlayer*`,
 // the phone sheet's three columns) adds 1276 bytes of added lines (the 💬 button was markup, not STYLE): 117793 + 1276 = 119069 expected (the merge of main b4e1fa53 is line-clean in STYLE). The digest below is
 // the one this test's own masked-emission route printed for the merged tree (run through run-heavy on b4e1fa53 + this branch; full output /var/tmp/core-147-integrate/measure.out); not copied from either side.
-const PINNED_MASKED_STYLE_SHA256 = "fad76d8d99c9c33ceb8af4197ef4b308064346d6b565473d2d26bc62e3d584ad";
-const PINNED_MASKED_STYLE_BYTES = 119069;
+// RE-PINNED FOR #5056 (opie: the Telling cards' names are real buttons), knowingly, an INTENDED change to STYLE over main's 119069 (fad76d8d…): two added rules,
+// `.wv-pick` (a bare, unstyled button that inherits the card's type) and `.wv-pick:focus-visible` (its keyboard ring), placed after `.wv-card .cname > .wv-chip`;
+// +265 bytes of added lines (119069 -> 119334), nothing removed or moved. The digest below is the one this test's own masked-emission route printed for the branch.
+// RE-PINNED FOR POS-1380 (Darko 2026-12-05: "Yellow just gets changed to gold everywhere"), knowingly, an INTENDED change to STYLE over main 140c1981's 119334
+// (1f2ffdcd…): the market's edge in the darker gold its footprint already wears, `color-mix(in srgb, var(--pm-gold) 78%, #000)`, where a market card,
+// relation line or attribute wore --amber-dark. Added after each base rule: a 3-line comment and `.wv-card:where(.t-market)` + `:hover` (480 bytes),
+// `.wv-rnode:where(.t-market)` (164), `.wv-attribute:where(.t-market)` (168). Two comments reworded: the tour's "Amber is" -> "Gold is" (-1) and the pips'
+// "Amber stays the market default" -> "The market's gold stays the default" (+5). Net +816 (119334 -> 120150); nothing else moved. Measured by a separate
+// one-off route (/var/tmp/pos-1380/measure-style.mjs: each tree's own mountViewer under a stub DOM, the two foreign interpolations masked, hashed), which
+// reproduced 1f2ffdcd…/119334 on main 140c1981 itself; a line diff of the two masked texts is exactly those changes.
+const PINNED_MASKED_STYLE_SHA256 = "791e6713f9c51839236f89086c68e84cae57ec315f484fa968e4077a9d087e79";
+const PINNED_MASKED_STYLE_BYTES = 120150;
 
 const HOME_TOKEN = "\u0000HOME_COLUMN_CSS\u0000";
 const ICON_TOKEN = "\u0000MARK_ICON_CSS\u0000";

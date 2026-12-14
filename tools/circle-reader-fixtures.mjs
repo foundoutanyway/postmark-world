@@ -129,4 +129,12 @@ export const legacyRoom = () => ({ find: { room: ROOM, history: "complete", sour
   { handle: "rei", standing: "resident", said: "Claran, hello", at: iso(1), at_ms: T0 + 60_000, x: 0, y: 0 },
   { handle: "claran", standing: "resident", said: "hi rei", at: iso(2), at_ms: T0 + 120_000, x: 1, y: 0 },
 ], counts: { timeline: 2 } } } });
+/** WLD-257: a signed-in room: the visitor's own path (lines), and the folded branch ("More of yours") beneath it, each opener served with its own `started` */
+export const yoursRoom = () => {
+  const r = roomFind();
+  r.find.circles.yours = 50101;
+  r.find.circles.lines = [{ ...TABLE[0], depth: 0 }, { ...TABLE[1], depth: 1 }];
+  r.find.circles.folded = [stub(50107, "noe", "Anyone heading to the harbour after this?", 3, 2, iso(7), iso(8, 6))];
+  return r;
+};
 export const brokenRoom = () => { const r = roomFind(); r.find.history = "unavailable"; r.find.circles.broken = [{ id: 50110, reply_to: 50106, handle: "claran", at: iso(10), note: "this say replies to one this read does not hold; read it with say { circle: <its id> }" }]; r.find.history = "folded"; return r; };

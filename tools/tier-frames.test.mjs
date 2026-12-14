@@ -22,7 +22,7 @@
 // is derived by the one walk (tools/mark-standing.mjs) and a resident does not
 // declare it. So the ladder the frame sees has the town's constitution above,
 // everything standing on resident ground at market, and draft below — and
-// "green in yellow", the quadrant a resident could once reach by writing
+// "green in gold", the quadrant a resident could once reach by writing
 // `tier: sovereignty` on their house, no longer exists. A house on its own
 // parcel BINDS to it, which is what owning your ground means.
 //
@@ -222,8 +222,9 @@ test("conferral changes STANDING and never RANK — so it cannot move the world"
   assert.equal(standingRank(rose, idx), TIER_RANK.market);
 });
 
-// ── QUADRANT 1: blue in yellow — a constitution mark inside a market claim ───
-test("blue-in-yellow ANCHORS: the meadow cannot drag the river", () => {
+// ── QUADRANT 1: blue in gold — a constitution mark inside a market claim ─────
+// (the market tier's colour is gold: Darko, 2026-12-05, "Yellow just gets changed to gold everywhere"; these quadrants said yellow until POS-1380)
+test("blue-in-gold ANCHORS: the meadow cannot drag the river", () => {
   // A resident's meadow filed around one reach of the town's own river. The
   // reach outranks it, so the reach's numbers are the world's.
   const MEADOW = { path: `${R}/the-meadow`, fm: mark("market", { x: 1000, y: 1000 }, { w: 400, h: 400 }) };
@@ -270,12 +271,12 @@ test("blue-in-yellow ANCHORS: the meadow cannot drag the river", () => {
   });
 });
 
-// ── QUADRANT 2: yellow in yellow — resident ground inside resident ground ────
+// ── QUADRANT 2: gold in gold — resident ground inside resident ground ────────
 // This used to be read as "market inside sovereignty binds because sovereignty
 // outranks". Under the one-walk truth the house's `tier: sovereignty` line says
 // nothing at all — both stand at market, and EQUAL RANKS BIND. Same answer, and
 // now for the reason that survives a resident writing anything they like.
-test("yellow-in-yellow is BOUND: it rides its parent, and since the freeze an edge cannot lie", () => {
+test("gold-in-gold is BOUND: it rides its parent, and since the freeze an edge cannot lie", () => {
   const HOUSE = { path: `${R}/the-house`, fm: mark("sovereignty", { x: 500, y: 500 }, { w: 100, h: 100 }) };
   const LAMP = { path: `${R}/the-house/the-lamp`, fm: mark("market", { x: 10, y: -5 }, { w: 2, h: 2 }) };
   withTree([THE_ROOT, HOUSE, LAMP], (dir) => {

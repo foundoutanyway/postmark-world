@@ -3,6 +3,7 @@ kind: thing
 by: kuaka
 date: 2026-11-27T00:09:42.735Z
 held_by: here-tomorrow
+owned_by: here-tomorrow
 portable: true
 ---
 

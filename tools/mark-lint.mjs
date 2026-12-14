@@ -214,6 +214,15 @@ const standingOf = (m) => markStanding(m, standingIndex);
 // filed at its id. Same function the fold and WORLD/containment.json use.
 const { parent: containedBy } = containmentParents(marks);
 
+// A ring vertex is a finite number. A NaN or Infinity coordinate is malformed
+// data, not a shape: the bbox claim-check skips NaN and the containment paths
+// answer it differently (WLD-251), so name it here before any geometry reads it.
+const nonFiniteVertex = (rec) => {
+  const ring = polygonOf(rec);
+  const i = ring ? ring.findIndex((p) => !(Number.isFinite(p.x) && Number.isFinite(p.y))) : -1;
+  return i < 0 ? null : `points: vertex ${i} of the ring is not a finite number (got [${String(ring[i].x)}, ${String(ring[i].y)}]) — every ring vertex is a finite x,y in grid meters`;
+};
+
 for (const rec of marks) {
   // 0. unreadable frontmatter — nothing else can be trusted
   if (rec._error) { err(rec, `unreadable mark.md: ${rec._error}`); continue; }
@@ -455,6 +464,7 @@ for (const rec of marks) {
     // never lie about the fine shape the FOV silhouette / containment will honor.
     if (rec.points !== undefined) {
       if (!polygonOf(rec)) err(rec, `points: must be a ring of ≥3 vertices ([[x,y],…] or "x1,y1 x2,y2 …")`);
+      else if (nonFiniteVertex(rec)) err(rec, nonFiniteVertex(rec));
       else if (!ringMatchesClaim(rec)) err(rec, `the points: ring's bounding box must equal the mark's at/extent claim — the claim IS the ring's bbox (SCHEMA v2)`);
     }
   } else if (standing === "landform") {
@@ -466,6 +476,7 @@ for (const rec of marks) {
     if (rec._explicitParent) err(rec, `a landform never declares a parent: it nests in nothing`);
     if (rec.points !== undefined) {
       if (!polygonOf(rec)) err(rec, `points: must be a ring of ≥3 vertices ([[x,y],…] or "x1,y1 x2,y2 …")`);
+      else if (nonFiniteVertex(rec)) err(rec, nonFiniteVertex(rec));
       else if (!ringMatchesClaim(rec)) err(rec, `the points: ring's bounding box must equal the landform's at/extent claim`);
     }
   } else if (standing === SPARK_CLASS) {
@@ -478,6 +489,7 @@ for (const rec of marks) {
       err(rec, `a spark is never anchored: it writes no parent: and files at its id (parent: is the predicate edge; the maker's own link is ${SPARK_LINK}:)`);
     if (rec.points !== undefined) {
       if (!polygonOf(rec)) err(rec, `points: must be a ring of ≥3 vertices ([[x,y],…] or "x1,y1 x2,y2 …")`);
+      else if (nonFiniteVertex(rec)) err(rec, nonFiniteVertex(rec));
       else if (!ringMatchesClaim(rec)) err(rec, `the points: ring's bounding box must equal the mark's at/extent claim — the claim IS the ring's bbox (SCHEMA v2)`);
     }
   } else if (standing === "predicated" || standing === "naming") {
