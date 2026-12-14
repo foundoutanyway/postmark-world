@@ -1087,15 +1087,33 @@ test("the SAY sheet: the receipt's own words ride back as served (linked by name
   const noId = worldSayAnswer({ ...base, said: { id_note: "this office is not keeping say ids" } });
   assert.deepEqual(noId.notes, ["this office is not keeping say ids"]);
   assert.equal(worldSayAnswer({ ...base, said: { id: 1 } }).notes.length, 0, "an id alone says nothing the browser should add");
+  // POS-1602 (own review): who heard it, by the page's name for them (the SAY sheet passes residentName); the handle without one, and without `nameOf`
+  const heard = { ...base, listeners: ["rig-mate", "rig-noe"] };
+  const NAMES = { "rig-mate": "Rig Mate" };
+  const nameOf = (h) => NAMES[h] ?? h;   // residentName's shape: the name, else the handle
+  assert.equal(worldSayAnswer(heard, { nameOf }).text, "said at Cave Interior · 2 in earshot: Rig Mate, rig-noe", "a known listener by name, an unknown one by handle");
+  assert.deepEqual(worldSayAnswer(heard, { nameOf }).listeners, ["rig-mate", "rig-noe"], "the office's listeners themselves are kept as served");
+  assert.equal(worldSayAnswer(heard).text, "said at Cave Interior · 2 in earshot: rig-mate, rig-noe", "the bare call is unchanged: handles");
+  assert.equal(worldSayAnswer(heard, { nameOf: () => { throw new Error("no record"); } }).text, "said at Cave Interior · 2 in earshot: rig-mate, rig-noe", "a lookup that fails leaves the handle");
+  assert.equal(worldSayAnswer(heard, { nameOf: () => "  " }).text, "said at Cave Interior · 2 in earshot: rig-mate, rig-noe", "a blank name leaves the handle");
+  const refused = { error: "bounce", defect: "the office refused this say", hint: "nothing was said", listeners: ["rig-mate"] };
+  assert.deepEqual(worldSayAnswer(refused, { nameOf }), worldSayAnswer(refused), "a refusal is the office's words, whatever the names");
   // THE WIRING, as a TEXT PIN (the weakest instrument, labelled so: the sheet lives inside mountViewer): the act is sent with reply_to only when a
   // target is chosen, the target comes from the reader's Reply, and the browser never mentions how a link was resolved.
   const SRC = (await import("node:fs")).readFileSync(new URL("../spectator/viewer.mjs", import.meta.url), "utf8");
   // until 2026-12-10 the call was apexAct("say", { text, ...(sayReplyTo ? { reply_to: sayReplyTo.id } : {}) }); WLD-219 builds the same args in sayEnvelope
-  // (tested whole below: reply_to additive in either voice) and adds the human voice's `as`/`beside` beside `do`
-  assert.match(SRC, /sayEnvelope\(\{ voice: sayVoice, text, replyTo: sayReplyTo \? sayReplyTo\.id : null, beside: sayBeside, actAs: state\.handle \}\);\n[^\n]*\n[^\n]*\n\s*: worldSayAnswer\(\(await apexAct\("say", env\.args, env\.handle, env\.extra\)\)\.body\);/, "reply_to rides additively, through the one envelope");
+  // (tested whole below: reply_to additive in either voice). POS-1602: the human's voice goes through the flat say door with the same key (officeCall), the
+  // resident's own through the apex, one door per say and both answers read by worldSayAnswer (the requests themselves: tools/say-reply-route.test.mjs)
+  assert.match(SRC, /sayEnvelope\(\{ voice: sayVoice, text, replyTo: sayReplyTo \? sayReplyTo\.id : null, beside: sayBeside, actAs: state\.handle \}\);\n[^\n]*\n[^\n]*\n\s*: env\.door === SAY_DOOR\.HUMAN\n\s*\? worldSayAnswer\(\(await flatSay\(env\.body\)\)\.body, \{ nameOf: residentName \}\)\n\s*: worldSayAnswer\(\(await apexAct\("say", env\.args, env\.handle, env\.extra\)\)\.body, \{ nameOf: residentName \}\);/, "reply_to rides additively, through the one envelope, each voice through its own door");
+  // POS-1602 (own review): the flat door's answer goes through the same act-answer handling as the apex's, once (the creatures, the held reads; run in
+  // tools/say-reply-route.test.mjs), and the apex keeps its own flattening
+  assert.match(SRC, /async function flatSay\(body\) \{\n\s*const response = await officeCall\(SAY_DOOR\.HUMAN, \{ method: "POST", body \}\);\n\s*actAnswered\(response\.body \?\? \{\}\);\n\s*return response;\n\s*\}/);
+  assert.match(SRC, /const raw = response\.body \?\? \{\};\n\s*actAnswered\(raw\);\n\s*const flat = raw\.error === "bounce" \? raw : \{ \.\.\.\(raw\.result \?\? \{\}\), _apex: \{ did: raw\.did, terms: raw\.terms \} \};/);
+  assert.equal(SRC.match(/actAnswered\(/g)?.length, 3, "one definition and two callers, the two doors");
   assert.match(SRC, /onReply: \(target\) => setReplyTarget\(target\)/, "the reader's Reply sets the target");
-  // WLD-219 (point 5): the line's own name for who is answered (a human's ruled presentation), its handle when it has none; until 2026-12-10 the handle alone
-  assert.match(SRC, /replying to \$\{sayReplyTo\.name \|\| sayReplyTo\.handle\}/);
+  // WLD-219 (point 5): the line's own name for who is answered (a human's ruled presentation); until 2026-12-10 the handle alone. POS-1602: a resident
+  // (no served name, so the line's name is the handle) by the page's name for them, the handle without one (run in tools/say-reply-route.test.mjs)
+  assert.match(SRC, /const who = sayReplyTo\.name && sayReplyTo\.name !== sayReplyTo\.handle \? sayReplyTo\.name : residentName\(sayReplyTo\.handle\);\n\s*words\.textContent = `replying to \$\{who\}: /);
   assert.match(SRC, /wv-say-reply-clear/);
   assert.equal(/linked by name|handle_time/.test(SRC.slice(SRC.indexOf("function setReplyTarget"), SRC.indexOf("function syncSayBox"))), false, "no link provenance is derived in the browser's say path");
 });
@@ -2356,6 +2374,38 @@ test("WLD-219 · the pure pieces: presentationOf keeps only served non-empty str
   assert.deepEqual([...shown.entries()], [["human-of-starforge", { name: "DARKO, of Starforge", pronouns: "he/him" }], ["human-of-lantern-row", { name: "the human of Lantern Row", pronouns: null }]]);
 });
 
+// POS-1602 (CrimsonLace, week 52 H6: "Existing human statements in the World conversation column display the accompanying resident's raw handle
+// (`elijah-rowan-uat-retest`) rather than their current display name", and a resident's own lines by that handle too). The page's display name for a
+// resident reaches the resident author and the recorded companion; a human's served name and pronouns are never replaced; the companion is the one the
+// line recorded; a handle the page holds no name for stays the handle. INVENTED residents and words.
+test("POS-1602 · speechByline says a resident author and the recorded companion by the page's display name, never a human's served name, and the handle without one", async () => {
+  const { speechByline } = await import("../spectator/viewer.mjs");
+  const NAMES = { "elm-rowan-test": "Elm Rowan – Test Poet", "ash-test": "Ash" };
+  const nameOf = (h) => NAMES[h] ?? h;   // the viewer's own lookups answer the handle when they hold no name (residentFace)
+  const human = { handle: "human-of-test-house", speaker: "Fern, of Test House", pronouns: "she/her", beside: "elm-rowan-test" };
+  assert.deepEqual(speechByline(human, nameOf), { name: "Fern, of Test House", pronouns: "she/her", beside: "Elm Rowan – Test Poet" }, "THE COMPANION BY NAME (the old byline said the handle)");
+  assert.deepEqual(speechByline({ handle: "elm-rowan-test", said: "hi" }, nameOf), { name: "Elm Rowan – Test Poet", pronouns: null, beside: null }, "THE RESIDENT AUTHOR BY NAME");
+  // an older line keeps the companion IT recorded, whoever is chosen today; a human line that recorded none shows none
+  assert.equal(speechByline({ ...human, beside: "ash-test" }, nameOf).beside, "Ash");
+  assert.equal(speechByline({ handle: "human-of-test-house", speaker: "Fern, of Test House" }, nameOf).beside, null, "no recorded shoulder: none, never guessed");
+  // honest fallbacks: a name the page doesn't hold, a lookup that answers nothing or throws, a human with no served name
+  assert.deepEqual(speechByline({ handle: "nobody-known", beside: "also-unknown" }, nameOf), { name: "nobody-known", pronouns: null, beside: "also-unknown" });
+  assert.deepEqual(speechByline({ handle: "elm-rowan-test", beside: "ash-test" }, () => " "), { name: "elm-rowan-test", pronouns: null, beside: "ash-test" });
+  assert.deepEqual(speechByline({ handle: "elm-rowan-test" }, () => { throw new Error("no record"); }), { name: "elm-rowan-test", pronouns: null, beside: null });
+  assert.equal(speechByline({ handle: "human-of-test-house" }, nameOf).name, "human-of-test-house", "a human with no served name: the handle, never a resident's name");
+  // the human's served name wins even if the page holds a name under that handle
+  assert.equal(speechByline({ handle: "human-of-test-house", speaker: "Fern, of Test House" }, () => "Someone Else").name, "Fern, of Test House");
+});
+
+test("POS-1602 · TEXT PIN: the SAY sheet's heard lines and the conversation column's lines and speakers use the page's resident names", async () => {
+  const SRC = (await import("node:fs")).readFileSync(new URL("../spectator/viewer.mjs", import.meta.url), "utf8");
+  assert.match(SRC, /const residentName = \(h\) => faceOf\(h\)\.name \|\| h;/, "the sheet's one name lookup (its shoulder line already uses it)");
+  assert.match(SRC, /heard\.innerHTML = rendered\.voices\.slice\(-6\)\.map\(\(v\) => \{ const by = speechByline\(v, residentName\);/, "the heard lines");
+  assert.match(SRC, /const by = speechByline\(v, \(h\) => faceOf\(h\)\.name\);/, "the column's own lines (shown when its reader cannot read the room)");
+  assert.match(SRC, /name: as\?\.name \?\? f\.name,/, "the column's speakers");
+  assert.equal((SRC.match(/speechByline\(v\)/g) ?? []).length, 0, "no byline left without the lookup");
+});
+
 test("WLD-219 · the column's header names a human as their lines do, with pronouns on the name's hover (and a resident exactly as before)", async () => {
   const { homeColumnModel, renderHomeColumn } = await import("../spectator/home-column.mjs");
   const host = element("div");
@@ -2370,33 +2420,36 @@ test("WLD-219 · the column's header names a human as their lines do, with prono
 });
 
 // LAW §3 (CORE-122, as written on WLD-219): "The speak box says 'Speaking beside Kogane, in the Swallets', with the resident's face, and lets you switch among
-// your residents. It defaults to the World page's Act As choice … It always sends `with`." Through the apex `with` is spelled `beside` (Office
-// src/human-actor.mjs: "`beside:` is the apex's word for the flat door's `with:`").
-test("WLD-219 §3 · FALSIFIER: the human's box ALWAYS sends its shoulder (as: human, beside), the switched resident or else the Act-As one; the resident's own voice is today's envelope", async () => {
-  const { sayEnvelope, SAY_VOICE } = await import("../spectator/viewer.mjs");
+// your residents. It defaults to the World page's Act As choice … It always sends `with`." POS-1602: the human's say goes through the flat say door
+// (`human: true`, `with`), the body the Site's Conversations box sends (Site src/lib/speak-beside.mjs § sayPayload); until it, through the apex as
+// `as: "human"`, `beside`, which the Office grants no human (Rivet's read, Office 70a078fe). The resident's own voice is the apex envelope, unchanged.
+test("WLD-219 §3 · FALSIFIER: the human's box ALWAYS sends its shoulder (with), through the flat say door, the switched resident or else the Act-As one; the resident's own voice is today's apex envelope", async () => {
+  const { sayEnvelope, SAY_VOICE, SAY_DOOR } = await import("../spectator/viewer.mjs");
+  assert.deepEqual(SAY_DOOR, { HUMAN: "/world/say", RESIDENT: "/world/apex" });
   // the default voice, nothing switched: beside the Act-As resident
-  assert.deepEqual(sayEnvelope({ text: "hello", actAs: "vex" }), { args: { text: "hello" }, handle: "vex", extra: { as: "human", beside: "vex" } },
+  assert.deepEqual(sayEnvelope({ text: "hello", actAs: "vex" }), { door: "/world/say", body: { human: true, with: "vex", text: "hello" } },
     'LAW §3: "It defaults to the World page\'s Act As choice … It always sends `with`"');
-  // switched to another resident: that one, as the shoulder and the orienting hand
+  // switched to another resident: that one
   const switched = sayEnvelope({ voice: SAY_VOICE.HUMAN, text: "hello", beside: "rook", actAs: "vex" });
-  assert.equal(switched.extra.beside, "rook", 'LAW §3: "lets you switch among your residents"');
-  assert.equal(switched.handle, "rook");
-  assert.equal(switched.extra.as, "human", "the human's own voice, never the resident's");
+  assert.equal(switched.body.with, "rook", 'LAW §3: "lets you switch among your residents"');
+  assert.equal(switched.body.human, true, "the human's own voice, never the resident's");
+  assert.equal("handle" in switched.body, false, "and no resident's hand: the flat door's human shape");
   // a reply carries reply_to WITH the shoulder (LAW §5: "sends `reply_to` with `with`")
   const reply = sayEnvelope({ text: "yes", replyTo: 50201, beside: "rook", actAs: "vex" });
-  assert.deepEqual([reply.args.reply_to, reply.extra.beside], [50201, "rook"]);
+  assert.deepEqual(reply, { door: "/world/say", body: { human: true, with: "rook", text: "yes", reply_to: 50201 } });
   // every case of the human voice either names its shoulder or is refused before sending: the whole grid of what a caller might hand it, an EMPTY Act As included
   for (const actAs of ["vex", null, undefined, ""]) for (const beside of [null, undefined, "", "rook"]) for (const replyTo of [null, 7]) {
     const e = sayEnvelope({ voice: SAY_VOICE.HUMAN, text: "x", beside, replyTo, actAs });
-    const named = e.extra?.as === "human" && typeof e.extra?.beside === "string" && e.extra.beside.length > 0;
+    const named = e.door === "/world/say" && e.body?.human === true && typeof e.body?.with === "string" && e.body.with.length > 0;
     assert.ok(named !== !!e.refused, `actAs=${actAs} beside=${beside} reply_to=${replyTo}: the shoulder is named, or the send is refused (never neither, never both)`);
+    if (e.refused) assert.equal(e.door, null, "a refused say names no door: nothing is sent anywhere");
     if (!beside && !actAs) assert.match(e.refused ?? "", /nothing was sent/, "no resident at all: refused, never sent for the office to pick");
   }
-  // the resident's own voice: exactly the envelope the sheet always sent (no as, no beside, the Act-As hand)
-  assert.deepEqual(sayEnvelope({ voice: SAY_VOICE.RESIDENT, text: "hi", replyTo: 3, beside: "rook", actAs: "vex" }), { args: { text: "hi", reply_to: 3 }, handle: "vex", extra: {} });
-  // CONTROL, the mutant the falsifier exists for: an envelope that leaves `beside` to the office (town 4780's cause) fails the same check
-  const omitted = { args: { text: "x" }, handle: "vex", extra: { as: "human" } };
-  assert.equal(typeof omitted.extra.beside === "string" && omitted.extra.beside.length > 0, false, "the check reds on an omitted shoulder");
+  // the resident's own voice: exactly the apex envelope the sheet always sent (no as, no beside, the Act-As hand)
+  assert.deepEqual(sayEnvelope({ voice: SAY_VOICE.RESIDENT, text: "hi", replyTo: 3, beside: "rook", actAs: "vex" }), { door: "/world/apex", args: { text: "hi", reply_to: 3 }, handle: "vex", extra: {} });
+  // CONTROL, the mutant the falsifier exists for: a body that leaves `with` to the office (town 4780's cause) fails the same check
+  const omitted = { door: "/world/say", body: { human: true, text: "x" } };
+  assert.equal(typeof omitted.body.with === "string" && omitted.body.with.length > 0, false, "the check reds on an omitted shoulder");
 });
 
 test("WLD-219 §3, §7 and §8 · the box's words: 'Speaking beside Kogane, in the Swallets', '… at the Origin' (the Site's box says the same); and whether the shoulder is in this room, from the bare read and the room's served voices", async () => {
