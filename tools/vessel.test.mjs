@@ -176,10 +176,11 @@ test("the ruled schedule: quay 06:00Z/18:00Z, landing 00:00Z/12:00Z, the wharf 0
     [[TOWN, ["06:00", "18:00"]], [LANDING, ["00:00", "12:00"]], [WHARF, ["04:15", "16:15"]], [SNUG, ["05:00", "17:00"]], [DELTA, ["04:40", "16:40"]]],
     "the four old stops keep their published departures; the Delta adds exactly two");
 
-  // Across midnight, chained day windows hand over every cast-off exactly once:
-  // the landing's 00:00Z sailing is neither lost between two days nor counted
-  // in both.
-  const days = [0, 1, 2].map((k) => sailingsBetween(service, DAY0 - 1e-9 + k * DAY_CROSSINGS, DAY0 - 1e-9 + (k + 1) * DAY_CROSSINGS));
+  // Across midnight, day windows chained AT midnight hand over every cast-off
+  // exactly once: the landing's 00:00Z sailing sits on the boundary itself, and
+  // is neither lost between two days nor counted in both.
+  assert.ok(Number.isInteger(DAY0), "DAY0 is a whole crossing, so 00:00Z lands exactly on each window's edge");
+  const days = [0, 1, 2].map((k) => sailingsBetween(service, DAY0 + k * DAY_CROSSINGS, DAY0 + (k + 1) * DAY_CROSSINGS));
   for (const d of days) assert.equal(d.length, day.length, "every day sails the same ring, whichever midnight it starts at");
   const all = days.flat().map((s) => s.departFc);
   assert.equal(new Set(all).size, all.length, "no cast-off is replayed by two windows");
