@@ -1091,11 +1091,13 @@ test("the SAY sheet: the receipt's own words ride back as served (linked by name
   // target is chosen, the target comes from the reader's Reply, and the browser never mentions how a link was resolved.
   const SRC = (await import("node:fs")).readFileSync(new URL("../spectator/viewer.mjs", import.meta.url), "utf8");
   // until 2026-12-10 the call was apexAct("say", { text, ...(sayReplyTo ? { reply_to: sayReplyTo.id } : {}) }); WLD-219 builds the same args in sayEnvelope
-  // (tested whole below: reply_to additive in either voice) and adds the human voice's `as`/`beside` beside `do`
-  assert.match(SRC, /sayEnvelope\(\{ voice: sayVoice, text, replyTo: sayReplyTo \? sayReplyTo\.id : null, beside: sayBeside, actAs: state\.handle \}\);\n[^\n]*\n[^\n]*\n\s*: worldSayAnswer\(\(await apexAct\("say", env\.args, env\.handle, env\.extra\)\)\.body\);/, "reply_to rides additively, through the one envelope");
+  // (tested whole below: reply_to additive in either voice). POS-1602: the human's voice goes through the flat say door with the same key (officeCall), the
+  // resident's own through the apex, one door per say and both answers read by worldSayAnswer (the requests themselves: tools/say-reply-route.test.mjs)
+  assert.match(SRC, /sayEnvelope\(\{ voice: sayVoice, text, replyTo: sayReplyTo \? sayReplyTo\.id : null, beside: sayBeside, actAs: state\.handle \}\);\n[^\n]*\n[^\n]*\n\s*: env\.door === SAY_DOOR\.HUMAN\n\s*\? worldSayAnswer\(\(await officeCall\(SAY_DOOR\.HUMAN, \{ method: "POST", body: env\.body \}\)\)\.body\)\n\s*: worldSayAnswer\(\(await apexAct\("say", env\.args, env\.handle, env\.extra\)\)\.body\);/, "reply_to rides additively, through the one envelope, each voice through its own door");
   assert.match(SRC, /onReply: \(target\) => setReplyTarget\(target\)/, "the reader's Reply sets the target");
-  // WLD-219 (point 5): the line's own name for who is answered (a human's ruled presentation), its handle when it has none; until 2026-12-10 the handle alone
-  assert.match(SRC, /replying to \$\{sayReplyTo\.name \|\| sayReplyTo\.handle\}/);
+  // WLD-219 (point 5): the line's own name for who is answered (a human's ruled presentation); until 2026-12-10 the handle alone. POS-1602: a resident
+  // (no served name, so the line's name is the handle) by the page's name for them, the handle without one (run in tools/say-reply-route.test.mjs)
+  assert.match(SRC, /const who = sayReplyTo\.name && sayReplyTo\.name !== sayReplyTo\.handle \? sayReplyTo\.name : residentName\(sayReplyTo\.handle\);\n\s*words\.textContent = `replying to \$\{who\}: /);
   assert.match(SRC, /wv-say-reply-clear/);
   assert.equal(/linked by name|handle_time/.test(SRC.slice(SRC.indexOf("function setReplyTarget"), SRC.indexOf("function syncSayBox"))), false, "no link provenance is derived in the browser's say path");
 });
@@ -2402,33 +2404,36 @@ test("WLD-219 · the column's header names a human as their lines do, with prono
 });
 
 // LAW §3 (CORE-122, as written on WLD-219): "The speak box says 'Speaking beside Kogane, in the Swallets', with the resident's face, and lets you switch among
-// your residents. It defaults to the World page's Act As choice … It always sends `with`." Through the apex `with` is spelled `beside` (Office
-// src/human-actor.mjs: "`beside:` is the apex's word for the flat door's `with:`").
-test("WLD-219 §3 · FALSIFIER: the human's box ALWAYS sends its shoulder (as: human, beside), the switched resident or else the Act-As one; the resident's own voice is today's envelope", async () => {
-  const { sayEnvelope, SAY_VOICE } = await import("../spectator/viewer.mjs");
+// your residents. It defaults to the World page's Act As choice … It always sends `with`." POS-1602: the human's say goes through the flat say door
+// (`human: true`, `with`), the body the Site's Conversations box sends (Site src/lib/speak-beside.mjs § sayPayload); until it, through the apex as
+// `as: "human"`, `beside`, which the Office grants no human (Rivet's read, Office 70a078fe). The resident's own voice is the apex envelope, unchanged.
+test("WLD-219 §3 · FALSIFIER: the human's box ALWAYS sends its shoulder (with), through the flat say door, the switched resident or else the Act-As one; the resident's own voice is today's apex envelope", async () => {
+  const { sayEnvelope, SAY_VOICE, SAY_DOOR } = await import("../spectator/viewer.mjs");
+  assert.deepEqual(SAY_DOOR, { HUMAN: "/world/say", RESIDENT: "/world/apex" });
   // the default voice, nothing switched: beside the Act-As resident
-  assert.deepEqual(sayEnvelope({ text: "hello", actAs: "vex" }), { args: { text: "hello" }, handle: "vex", extra: { as: "human", beside: "vex" } },
+  assert.deepEqual(sayEnvelope({ text: "hello", actAs: "vex" }), { door: "/world/say", body: { human: true, with: "vex", text: "hello" } },
     'LAW §3: "It defaults to the World page\'s Act As choice … It always sends `with`"');
-  // switched to another resident: that one, as the shoulder and the orienting hand
+  // switched to another resident: that one
   const switched = sayEnvelope({ voice: SAY_VOICE.HUMAN, text: "hello", beside: "rook", actAs: "vex" });
-  assert.equal(switched.extra.beside, "rook", 'LAW §3: "lets you switch among your residents"');
-  assert.equal(switched.handle, "rook");
-  assert.equal(switched.extra.as, "human", "the human's own voice, never the resident's");
+  assert.equal(switched.body.with, "rook", 'LAW §3: "lets you switch among your residents"');
+  assert.equal(switched.body.human, true, "the human's own voice, never the resident's");
+  assert.equal("handle" in switched.body, false, "and no resident's hand: the flat door's human shape");
   // a reply carries reply_to WITH the shoulder (LAW §5: "sends `reply_to` with `with`")
   const reply = sayEnvelope({ text: "yes", replyTo: 50201, beside: "rook", actAs: "vex" });
-  assert.deepEqual([reply.args.reply_to, reply.extra.beside], [50201, "rook"]);
+  assert.deepEqual(reply, { door: "/world/say", body: { human: true, with: "rook", text: "yes", reply_to: 50201 } });
   // every case of the human voice either names its shoulder or is refused before sending: the whole grid of what a caller might hand it, an EMPTY Act As included
   for (const actAs of ["vex", null, undefined, ""]) for (const beside of [null, undefined, "", "rook"]) for (const replyTo of [null, 7]) {
     const e = sayEnvelope({ voice: SAY_VOICE.HUMAN, text: "x", beside, replyTo, actAs });
-    const named = e.extra?.as === "human" && typeof e.extra?.beside === "string" && e.extra.beside.length > 0;
+    const named = e.door === "/world/say" && e.body?.human === true && typeof e.body?.with === "string" && e.body.with.length > 0;
     assert.ok(named !== !!e.refused, `actAs=${actAs} beside=${beside} reply_to=${replyTo}: the shoulder is named, or the send is refused (never neither, never both)`);
+    if (e.refused) assert.equal(e.door, null, "a refused say names no door: nothing is sent anywhere");
     if (!beside && !actAs) assert.match(e.refused ?? "", /nothing was sent/, "no resident at all: refused, never sent for the office to pick");
   }
-  // the resident's own voice: exactly the envelope the sheet always sent (no as, no beside, the Act-As hand)
-  assert.deepEqual(sayEnvelope({ voice: SAY_VOICE.RESIDENT, text: "hi", replyTo: 3, beside: "rook", actAs: "vex" }), { args: { text: "hi", reply_to: 3 }, handle: "vex", extra: {} });
-  // CONTROL, the mutant the falsifier exists for: an envelope that leaves `beside` to the office (town 4780's cause) fails the same check
-  const omitted = { args: { text: "x" }, handle: "vex", extra: { as: "human" } };
-  assert.equal(typeof omitted.extra.beside === "string" && omitted.extra.beside.length > 0, false, "the check reds on an omitted shoulder");
+  // the resident's own voice: exactly the apex envelope the sheet always sent (no as, no beside, the Act-As hand)
+  assert.deepEqual(sayEnvelope({ voice: SAY_VOICE.RESIDENT, text: "hi", replyTo: 3, beside: "rook", actAs: "vex" }), { door: "/world/apex", args: { text: "hi", reply_to: 3 }, handle: "vex", extra: {} });
+  // CONTROL, the mutant the falsifier exists for: a body that leaves `with` to the office (town 4780's cause) fails the same check
+  const omitted = { door: "/world/say", body: { human: true, text: "x" } };
+  assert.equal(typeof omitted.body.with === "string" && omitted.body.with.length > 0, false, "the check reds on an omitted shoulder");
 });
 
 test("WLD-219 §3, §7 and §8 · the box's words: 'Speaking beside Kogane, in the Swallets', '… at the Origin' (the Site's box says the same); and whether the shoulder is in this room, from the bare read and the room's served voices", async () => {

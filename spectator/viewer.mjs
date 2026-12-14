@@ -859,20 +859,25 @@ export function speakersShownAs(voices = []) {
 // person typing in a browser is the household's human).
 export const SAY_VOICE = Object.freeze({ HUMAN: "human", RESIDENT: "resident" });
 
+/** The two doors a say goes through (POS-1602): the human's voice the flat say door, the resident's own voice the apex, as ever. */
+export const SAY_DOOR = Object.freeze({ HUMAN: "/world/say", RESIDENT: "/world/apex" });
 /**
- * The apex envelope a say is sent in: { args, handle, extra } for apexAct(action, args, handle, extra). PURE, so the one rule is testable here.
- * THE HUMAN'S VOICE ALWAYS NAMES ITS SHOULDER: `as: "human"` and `beside` on every send, the chosen resident or else the Act-As one, never omitted (an
- * omitted `beside` is the office choosing for you, which is town 4780). `beside` is the apex's word for the say handler's `with` (office
- * src/human-actor.mjs: "`beside:` is the apex's word for the flat door's `with:`"); the orienting `handle` is the same resident. The resident's own voice is
- * today's envelope, unchanged. `reply_to` rides additively in either, exactly the id the office served.
+ * What a say is sent as, and through which door. PURE, so the one rule is testable here.
+ * THE HUMAN'S VOICE: `{ door: SAY_DOOR.HUMAN, body: { human: true, with, text, reply_to? } }`, the flat say door's own shape, the body the Site's
+ * Conversations box sends (src/lib/speak-beside.mjs § sayPayload). POS-1602 (H6, "FAIL – Human speaking"): until it, the human went through the apex
+ * (`as: "human"`, `beside`), and the Office grants no human say there (Rivet's read, Office 70a078fe / World 140c1981); the flat door is the supported
+ * human route, not a retry: nothing is ever sent through the other door after a refusal.
+ * IT ALWAYS NAMES ITS SHOULDER: `with`, the chosen resident or else the Act-As one, never omitted (an omitted `with` is the office choosing for you, which is
+ * town 4780). The resident's own voice is today's apex envelope, unchanged: `{ door: SAY_DOOR.RESIDENT, args, handle, extra }` for apexAct. `reply_to`
+ * rides additively in either, exactly the id the office served.
  */
 export function sayEnvelope({ voice = SAY_VOICE.HUMAN, text = "", replyTo = null, beside = null, actAs = null } = {}) {
   const args = { ...(text ? { text } : {}), ...(replyTo !== null && replyTo !== undefined ? { reply_to: replyTo } : {}) };
-  if (voice !== SAY_VOICE.HUMAN) return { args, handle: actAs || null, extra: {} };
+  if (voice !== SAY_VOICE.HUMAN) return { door: SAY_DOOR.RESIDENT, args, handle: actAs || null, extra: {} };
   const shoulder = String(beside || actAs || "").trim() || null;
   // no resident to stand beside (none chosen and no Act As): REFUSED here, never sent without one (the office would pick, which is town 4780)
-  if (!shoulder) return { args, handle: null, extra: null, refused: "choose one of your residents to speak beside first — nothing was sent" };
-  return { args, handle: shoulder, extra: { as: "human", beside: shoulder } };
+  if (!shoulder) return { door: null, body: null, refused: "choose one of your residents to speak beside first — nothing was sent" };
+  return { door: SAY_DOOR.HUMAN, body: { human: true, with: shoulder, ...args } };
 }
 
 /**
@@ -19418,8 +19423,10 @@ export function mountViewer(appEl) {
     const words = document.createElement("span");
     words.className = "wv-say-reply-text";
     const said = String(sayReplyTo.said ?? "");
-    // WLD-219 (point 5, "naming who you reply to"): as the line names them, a human by their ruled presentation (`name`), a resident by handle
-    words.textContent = `replying to ${sayReplyTo.name || sayReplyTo.handle}: ${[...said].length > 80 ? `${[...said].slice(0, 80).join("")}…` : said}`;   // their words: text, never markup
+    // WLD-219 (point 5, "naming who you reply to"): as the line names them, a human by their ruled presentation (`name`, served unlike the handle);
+    // POS-1602: a resident by their name, as the reader's line above says them (residentName: the residents' record, the handle without one)
+    const who = sayReplyTo.name && sayReplyTo.name !== sayReplyTo.handle ? sayReplyTo.name : residentName(sayReplyTo.handle);
+    words.textContent = `replying to ${who}: ${[...said].length > 80 ? `${[...said].slice(0, 80).join("")}…` : said}`;   // their words: text, never markup
     const clearBtn = document.createElement("button");
     clearBtn.type = "button";
     clearBtn.className = "wv-say-reply-clear";
@@ -19615,11 +19622,16 @@ export function mountViewer(appEl) {
     let rendered;
     try {
       // reply_to is ADDITIVE: absent unless a Reply was chosen, and exactly the id the office served on that line. WLD-219: the envelope is sayEnvelope's,
-      // so "yourself" always goes out as: "human" with its beside, and the resident's own voice goes out exactly as it always did
+      // so "yourself" always names its resident (`with`), and the resident's own voice goes out exactly as it always did. POS-1602: "yourself" through
+      // the flat say door with the same signed-in key (officeCall), the resident's own voice through the apex; ONE door per say, and a refusal is shown
+      // as the office said it, never retried through the other. Both doors answer the say verb's own fields (the apex inside `result`, which apexAct
+      // flattens), so the one reader below reads either.
       const env = sayEnvelope({ voice: sayVoice, text, replyTo: sayReplyTo ? sayReplyTo.id : null, beside: sayBeside, actAs: state.handle });
       rendered = env.refused
         ? { kind: "refusal", text: env.refused, voices: [], listeners: [] }
-        : worldSayAnswer((await apexAct("say", env.args, env.handle, env.extra)).body);
+        : env.door === SAY_DOOR.HUMAN
+          ? worldSayAnswer((await officeCall(SAY_DOOR.HUMAN, { method: "POST", body: env.body })).body)
+          : worldSayAnswer((await apexAct("say", env.args, env.handle, env.extra)).body);
     } catch (error) {
       rendered = { kind: "refusal", text: `the say door could not be reached — ${error.message}`, voices: [], listeners: [] };
     }
