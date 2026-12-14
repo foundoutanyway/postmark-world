@@ -41,6 +41,22 @@ test("the market tier is called gold: the town's tiers mark, its two derived cop
   assert.doesNotMatch(read("README.md"), /yellow contests/, "README: no yellow");
 });
 
+test("the market's edges are gold: a market card, relation line and attribute wear the footprint's darker gold where they wore amber-dark", () => {
+  const GOLD_DARK = "color-mix(in srgb, var(--pm-gold) 78%, #000)";   // the market footprint's own darker gold (.wv-fp.t-market), not a new colour
+  const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  for (const [sel, prop] of [[".wv-card:where(.t-market)", "border-left-color"], [".wv-card:where(.t-market):hover", "border-color"],
+    [".wv-rnode:where(.t-market)", "border-left-color"], [".wv-attribute:where(.t-market)", "border-left-color"]])
+    assert.match(SOURCE, new RegExp(`\\n${esc(sel)} \\{ ${prop}:${esc(GOLD_DARK)}; \\}`), `${sel} takes the gold edge at the base rule's weight`);
+  // each sits right after its base rule (so every later state rule — far, draft, the marked states — still wins), and the base keeps
+  // its amber edge for whatever is not a market mark: the page's own accent is not the market's
+  assert.match(SOURCE, /\.wv-card \{ border:1px solid var\(--line\); border-left:3px solid var\(--amber-dark\);[^}]*\}\n\.wv-card:hover \{ border-color:var\(--amber-dark\); \}\n\/\*[^]*?\*\/\n\.wv-card:where\(\.t-market\) \{/, "card: base, hover, then the market's");
+  assert.match(SOURCE, /\.wv-rnode \{[^}]*border-left:3px solid var\(--amber-dark\);[^}]*\}\n\.wv-rnode:where\(\.t-market\) \{/, "relation line: base, then the market's");
+  assert.match(SOURCE, /\.wv-attribute \{[^}]*border-left:2px solid var\(--amber-dark\);[^}]*\}\n\.wv-attribute:where\(\.t-market\) \{/, "attribute: base, then the market's");
+  // the other tiers keep their own edges
+  assert.match(SOURCE, /\.wv-card\.t-constitution \{ border-left-color:var\(--blue-dark\); \}/);
+  assert.match(SOURCE, /\.wv-rnode\.t-home \{ --wv-mark-accent:var\(--green\); border-left-color:var\(--green-dark\); \}/);
+});
+
 test("the viewer declares the site's tokens by their names, at the site's base values", () => {
   assert.match(SOURCE, /--pm-gold:#e8c48b; --pm-gold-bright:#f6dcae;/);
 });
