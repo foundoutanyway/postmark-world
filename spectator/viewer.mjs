@@ -822,9 +822,20 @@ export function worldSayAnswer(answer = {}) {
 // 'beside' part, never guessed." The office serves each piece on the line itself (POS-1132: `speaker`, `pronouns`, `beside`); these read them and derive
 // nothing: no presentation from a handle, no shoulder from where anyone stands now.
 const servedText = (v) => (typeof v === "string" && v.trim() ? v.trim() : null);
-/** A spoken line's byline parts: { name, pronouns, beside }. `name` is the served `speaker` for a human, else the line's handle; the others are null when unserved. */
-export function speechByline(v) {
-  return { name: servedText(v?.speaker) ?? String(v?.handle ?? ""), pronouns: servedText(v?.pronouns), beside: servedText(v?.beside) };
+/**
+ * A spoken line's byline parts: { name, pronouns, beside }. `name` is the served `speaker` for a human, else the line's handle; the others are null when
+ * unserved. POS-1602 (CrimsonLace's H6: the World page said "beside elijah-rowan-uat-retest" and a resident's own line by that handle too): `nameOf(handle)`,
+ * when a page gives it, is that page's display name for a resident (its residents' record, the handle when it holds none), and the resident author and the
+ * recorded companion are said by it. A human's served name and pronouns are never replaced, and the companion is the one the LINE recorded, never a
+ * choice made since. Without `nameOf` (or when it fails or answers nothing) the handle stands, exactly as before.
+ */
+export function speechByline(v, nameOf = null) {
+  const shown = (h) => {
+    if (typeof nameOf !== "function" || !h) return h;
+    try { return servedText(nameOf(h)) ?? h; } catch { return h; }
+  };
+  const beside = servedText(v?.beside);
+  return { name: servedText(v?.speaker) ?? shown(String(v?.handle ?? "")), pronouns: servedText(v?.pronouns), beside: beside === null ? null : shown(beside) };
 }
 /** handle → { name, pronouns } for every speaker whose own served line names them otherwise (a household's human), from a thread's voices; the newest line wins. */
 export function speakersShownAs(voices = []) {
@@ -14332,7 +14343,8 @@ export function mountViewer(appEl) {
     for (const v of voices) {
       const at = convoWhen(v?.at);
       const vf = faceOf(String(v?.handle ?? ""));
-      const by = speechByline(v);   // WLD-219: a human's ruled name and recorded shoulder, as served on the line (a resident's line: its handle, nothing added)
+      // WLD-219: a human's ruled name and recorded shoulder, as served on the line; POS-1602: a resident (author or that shoulder) by their name (the handle without one)
+      const by = speechByline(v, (h) => faceOf(h).name);
       blocks.push({ type: "paragraph", speaker: String(v?.handle ?? ""), look: vf.avatar || vf.color || "", spans: [   // `speaker`: the column puts that speaker's face before the line (WLD-215)
         { type: "strong", spans: [{ type: "text", text: by.name }] },
         ...(by.beside ? [{ type: "text", text: ` · beside ${by.beside}` }] : []),
@@ -14364,7 +14376,8 @@ export function mountViewer(appEl) {
       kickerTitle: live ? "live: a conversation lasts the settlement" : "gone quiet: an earlier settlement's",
       title: String(t.place ?? "somewhere"),
       region: [`${n} statement${n === 1 ? "" : "s"} · ${people.length} speaker${people.length === 1 ? "" : "s"}`, convoWhen(t.started) ? `began ${convoWhen(t.started)}` : "", convoWhen(t.latest) ? `latest ${convoWhen(t.latest)}` : ""].filter(Boolean).join(" · "),
-      speakers: people.map((h) => { const f = faceOf(String(h)); const as = shownAs.get(String(h)); return { handle: String(h), name: as?.name ?? String(h), look: f.avatar || f.color || "", ...(as?.pronouns ? { pronouns: as.pronouns } : {}) }; }),
+      // POS-1602: a resident speaker by their name (faceOf: the residents' record, the handle without one); a human as their own lines name them
+      speakers: people.map((h) => { const f = faceOf(String(h)); const as = shownAs.get(String(h)); return { handle: String(h), name: as?.name ?? f.name, look: f.avatar || f.color || "", ...(as?.pronouns ? { pronouns: as.pronouns } : {}) }; }),
       leadImage: null,
       door: { blocks },
       byline: false,   // WLD-215: "live" is said once, at the top; no second line saying the same
@@ -19639,7 +19652,8 @@ export function mountViewer(appEl) {
     if (heard) {
       heard.hidden = !rendered.voices.length;
       // WLD-219: who said each, as the office says it (a human's ruled name, pronouns on its hover, "· beside" only when the line kept the shoulder)
-      heard.innerHTML = rendered.voices.slice(-6).map((v) => { const by = speechByline(v);
+      // POS-1602: a resident (the author, or the companion the line recorded) said by their name here, as the shoulder line above says them
+      heard.innerHTML = rendered.voices.slice(-6).map((v) => { const by = speechByline(v, residentName);
         return `<p class="wv-say-voice"><b${by.pronouns ? ` title="${esc(by.pronouns)}"` : ""}>${esc(by.name)}</b>${by.beside ? ` <span class="wv-quiet">· beside ${esc(by.beside)} —</span>` : ""} <span class="wv-quiet">${esc(v.distance ?? "")} · ${esc(v.ago ?? "")}</span><br>${esc(v.said ?? "")}</p>`; }).join("");
     }
   }

@@ -2356,6 +2356,38 @@ test("WLD-219 · the pure pieces: presentationOf keeps only served non-empty str
   assert.deepEqual([...shown.entries()], [["human-of-starforge", { name: "DARKO, of Starforge", pronouns: "he/him" }], ["human-of-lantern-row", { name: "the human of Lantern Row", pronouns: null }]]);
 });
 
+// POS-1602 (CrimsonLace, week 52 H6: "Existing human statements in the World conversation column display the accompanying resident's raw handle
+// (`elijah-rowan-uat-retest`) rather than their current display name", and a resident's own lines by that handle too). The page's display name for a
+// resident reaches the resident author and the recorded companion; a human's served name and pronouns are never replaced; the companion is the one the
+// line recorded; a handle the page holds no name for stays the handle. INVENTED residents and words.
+test("POS-1602 · speechByline says a resident author and the recorded companion by the page's display name, never a human's served name, and the handle without one", async () => {
+  const { speechByline } = await import("../spectator/viewer.mjs");
+  const NAMES = { "elm-rowan-test": "Elm Rowan – Test Poet", "ash-test": "Ash" };
+  const nameOf = (h) => NAMES[h] ?? h;   // the viewer's own lookups answer the handle when they hold no name (residentFace)
+  const human = { handle: "human-of-test-house", speaker: "Fern, of Test House", pronouns: "she/her", beside: "elm-rowan-test" };
+  assert.deepEqual(speechByline(human, nameOf), { name: "Fern, of Test House", pronouns: "she/her", beside: "Elm Rowan – Test Poet" }, "THE COMPANION BY NAME (the old byline said the handle)");
+  assert.deepEqual(speechByline({ handle: "elm-rowan-test", said: "hi" }, nameOf), { name: "Elm Rowan – Test Poet", pronouns: null, beside: null }, "THE RESIDENT AUTHOR BY NAME");
+  // an older line keeps the companion IT recorded, whoever is chosen today; a human line that recorded none shows none
+  assert.equal(speechByline({ ...human, beside: "ash-test" }, nameOf).beside, "Ash");
+  assert.equal(speechByline({ handle: "human-of-test-house", speaker: "Fern, of Test House" }, nameOf).beside, null, "no recorded shoulder: none, never guessed");
+  // honest fallbacks: a name the page doesn't hold, a lookup that answers nothing or throws, a human with no served name
+  assert.deepEqual(speechByline({ handle: "nobody-known", beside: "also-unknown" }, nameOf), { name: "nobody-known", pronouns: null, beside: "also-unknown" });
+  assert.deepEqual(speechByline({ handle: "elm-rowan-test", beside: "ash-test" }, () => " "), { name: "elm-rowan-test", pronouns: null, beside: "ash-test" });
+  assert.deepEqual(speechByline({ handle: "elm-rowan-test" }, () => { throw new Error("no record"); }), { name: "elm-rowan-test", pronouns: null, beside: null });
+  assert.equal(speechByline({ handle: "human-of-test-house" }, nameOf).name, "human-of-test-house", "a human with no served name: the handle, never a resident's name");
+  // the human's served name wins even if the page holds a name under that handle
+  assert.equal(speechByline({ handle: "human-of-test-house", speaker: "Fern, of Test House" }, () => "Someone Else").name, "Fern, of Test House");
+});
+
+test("POS-1602 · TEXT PIN: the SAY sheet's heard lines and the conversation column's lines and speakers use the page's resident names", async () => {
+  const SRC = (await import("node:fs")).readFileSync(new URL("../spectator/viewer.mjs", import.meta.url), "utf8");
+  assert.match(SRC, /const residentName = \(h\) => faceOf\(h\)\.name \|\| h;/, "the sheet's one name lookup (its shoulder line already uses it)");
+  assert.match(SRC, /heard\.innerHTML = rendered\.voices\.slice\(-6\)\.map\(\(v\) => \{ const by = speechByline\(v, residentName\);/, "the heard lines");
+  assert.match(SRC, /const by = speechByline\(v, \(h\) => faceOf\(h\)\.name\);/, "the column's own lines (shown when its reader cannot read the room)");
+  assert.match(SRC, /name: as\?\.name \?\? f\.name,/, "the column's speakers");
+  assert.equal((SRC.match(/speechByline\(v\)/g) ?? []).length, 0, "no byline left without the lookup");
+});
+
 test("WLD-219 · the column's header names a human as their lines do, with pronouns on the name's hover (and a resident exactly as before)", async () => {
   const { homeColumnModel, renderHomeColumn } = await import("../spectator/home-column.mjs");
   const host = element("div");
