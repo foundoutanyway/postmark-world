@@ -232,8 +232,10 @@ test("wiring: the closure is gone, and the one call site passes the looked-up ro
 // digest below by the same masked route (CREATURE_CSS and both of its neighbours untouched).
 // RE-PINNED FOR #5056 (the Telling cards' name buttons): `.wv-pick` and its focus ring, +265 bytes of added lines (119069 -> 119334); tools/viewer-shell-css.test.mjs
 // carries the account. CREATURE_CSS and both of its neighbours are untouched.
-const PINNED_MASKED_STYLE_SHA256 = "1f2ffdcd48e6cf68bf0d32936d5f6a0bd316d64796b3e79a01a3ffd96319529b";
-const PINNED_MASKED_STYLE_BYTES = 119334;
+// RE-PINNED FOR POS-1380 (the market tier is gold): the market's gold edge on cards, relation lines and attributes, and two comments reworded,
+// net +816 bytes (119334 -> 120150); tools/viewer-shell-css.test.mjs carries the exact account. CREATURE_CSS and both of its neighbours are untouched.
+const PINNED_MASKED_STYLE_SHA256 = "791e6713f9c51839236f89086c68e84cae57ec315f484fa968e4077a9d087e79";
+const PINNED_MASKED_STYLE_BYTES = 120150;
 
 const HOME_TOKEN = "\u0000HOME_COLUMN_CSS\u0000";
 const ICON_TOKEN = "\u0000MARK_ICON_CSS\u0000";
