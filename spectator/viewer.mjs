@@ -782,7 +782,7 @@ export function worldStakeAnswer(answer = {}, mode = "stake") {
  * a night (2026-08-09, the reason `spoke` is always present both ways). So
  * `spoke` decides the verdict here and the room is only ever garnish on it.
  */
-export function worldSayAnswer(answer = {}) {
+export function worldSayAnswer(answer = {}, { nameOf = null } = {}) {
   if (answer.error === "bounce" || answer.defect) {
     return {
       kind: "refusal",
@@ -800,8 +800,14 @@ export function worldSayAnswer(answer = {}) {
       voices, listeners, where,
     };
   }
+  // POS-1602: who heard it, by the page's name for them when the caller gives `nameOf` (the SAY sheet's: the residents' record), as the heard lines
+  // name each speaker; the handle when there is none, or without `nameOf`. `listeners` itself stays the office's handles.
+  const listenerName = (h) => {
+    if (typeof nameOf !== "function") return String(h);
+    try { const n = nameOf(h); return typeof n === "string" && n.trim() ? n.trim() : String(h); } catch { return String(h); }
+  };
   const heard = listeners.length
-    ? `${listeners.length} in earshot: ${listeners.join(", ")}`
+    ? `${listeners.length} in earshot: ${listeners.map(listenerName).join(", ")}`
     : "nobody else is in earshot right now — it stands on the record either way";
   // THE RECEIPT'S OWN WORDS (CORE-82): `said { id, reply_to?, linked?, note?, id_note? }`. The office decides whether a reply was linked by
   // name and says so in `note`; the browser shows that sentence as served and never works the link out itself.
@@ -15255,6 +15261,21 @@ export function mountViewer(appEl) {
     const body = { do: action, ...(Object.keys(args).length ? { args } : {}), ...(handle ? { handle } : {}), ...extra };
     const response = await officeCall("/world/apex", { method: "POST", body });
     const raw = response.body ?? {};
+    actAnswered(raw);
+    const flat = raw.error === "bounce" ? raw : { ...(raw.result ?? {}), _apex: { did: raw.did, terms: raw.terms } };
+    return { ...response, body: flat };
+  }
+  // POS-1602: a human's say goes through the flat say door (SAY_DOOR.HUMAN), whose answer is the say verb's own body, unwrapped. The Office perceives it
+  // as it perceives any act (worldSayHuman is `perceived`, act-watch.mjs), so it can carry `creatures` too: the act's answer is handled exactly as the
+  // apex's is, once, and the body is returned as served.
+  async function flatSay(body) {
+    const response = await officeCall(SAY_DOOR.HUMAN, { method: "POST", body });
+    actAnswered(response.body ?? {});
+    return response;
+  }
+  /** What an act's answer moves on the page, whichever door it came through (the apex's `result` or a flat verb's own body): the creatures that answered
+   *  it, and the held reads it may have changed. A refusal moved nothing. */
+  function actAnswered(raw) {
     // the creatures that answered this act (play fix 35): their lines, as a note,
     // and the creatures read again, since their state just moved
     const answered = creatureReactionLines(raw);
@@ -15273,10 +15294,8 @@ export function mountViewer(appEl) {
       liveCreaturesAt = 0;
       for (const r of raw.result?.creatures ?? raw.creatures ?? []) creatureReads.delete(r?.id);
     }
-    const flat = raw.error === "bounce" ? raw : { ...(raw.result ?? {}), _apex: { did: raw.did, terms: raw.terms } };
     // an act may have moved what someone holds: the close looks and your hands are asked again
     if (raw.error !== "bounce") { forgetCloseLooks(); loadHands({ fresh: true }); }
-    return { ...response, body: flat };
   }
 
   async function loadActorHome() {
@@ -19623,15 +19642,16 @@ export function mountViewer(appEl) {
     try {
       // reply_to is ADDITIVE: absent unless a Reply was chosen, and exactly the id the office served on that line. WLD-219: the envelope is sayEnvelope's,
       // so "yourself" always names its resident (`with`), and the resident's own voice goes out exactly as it always did. POS-1602: "yourself" through
-      // the flat say door with the same signed-in key (officeCall), the resident's own voice through the apex; ONE door per say, and a refusal is shown
-      // as the office said it, never retried through the other. Both doors answer the say verb's own fields (the apex inside `result`, which apexAct
-      // flattens), so the one reader below reads either.
+      // the flat say door with the same signed-in key (flatSay, through officeCall), the resident's own voice through the apex; ONE door per say, and a
+      // refusal is shown as the office said it, never retried through the other. Both doors answer the say verb's own fields (the apex inside `result`,
+      // which apexAct flattens), so the one reader below reads either, and both hand the act's answer to actAnswered once (the creatures that answered
+      // it, the held reads). Who heard it is said by name, as the heard lines are (residentName).
       const env = sayEnvelope({ voice: sayVoice, text, replyTo: sayReplyTo ? sayReplyTo.id : null, beside: sayBeside, actAs: state.handle });
       rendered = env.refused
         ? { kind: "refusal", text: env.refused, voices: [], listeners: [] }
         : env.door === SAY_DOOR.HUMAN
-          ? worldSayAnswer((await officeCall(SAY_DOOR.HUMAN, { method: "POST", body: env.body })).body)
-          : worldSayAnswer((await apexAct("say", env.args, env.handle, env.extra)).body);
+          ? worldSayAnswer((await flatSay(env.body)).body, { nameOf: residentName })
+          : worldSayAnswer((await apexAct("say", env.args, env.handle, env.extra)).body, { nameOf: residentName });
     } catch (error) {
       rendered = { kind: "refusal", text: `the say door could not be reached — ${error.message}`, voices: [], listeners: [] };
     }

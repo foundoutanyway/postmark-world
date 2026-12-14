@@ -1087,13 +1087,29 @@ test("the SAY sheet: the receipt's own words ride back as served (linked by name
   const noId = worldSayAnswer({ ...base, said: { id_note: "this office is not keeping say ids" } });
   assert.deepEqual(noId.notes, ["this office is not keeping say ids"]);
   assert.equal(worldSayAnswer({ ...base, said: { id: 1 } }).notes.length, 0, "an id alone says nothing the browser should add");
+  // POS-1602 (own review): who heard it, by the page's name for them (the SAY sheet passes residentName); the handle without one, and without `nameOf`
+  const heard = { ...base, listeners: ["rig-mate", "rig-noe"] };
+  const NAMES = { "rig-mate": "Rig Mate" };
+  const nameOf = (h) => NAMES[h] ?? h;   // residentName's shape: the name, else the handle
+  assert.equal(worldSayAnswer(heard, { nameOf }).text, "said at Cave Interior · 2 in earshot: Rig Mate, rig-noe", "a known listener by name, an unknown one by handle");
+  assert.deepEqual(worldSayAnswer(heard, { nameOf }).listeners, ["rig-mate", "rig-noe"], "the office's listeners themselves are kept as served");
+  assert.equal(worldSayAnswer(heard).text, "said at Cave Interior · 2 in earshot: rig-mate, rig-noe", "the bare call is unchanged: handles");
+  assert.equal(worldSayAnswer(heard, { nameOf: () => { throw new Error("no record"); } }).text, "said at Cave Interior · 2 in earshot: rig-mate, rig-noe", "a lookup that fails leaves the handle");
+  assert.equal(worldSayAnswer(heard, { nameOf: () => "  " }).text, "said at Cave Interior · 2 in earshot: rig-mate, rig-noe", "a blank name leaves the handle");
+  const refused = { error: "bounce", defect: "the office refused this say", hint: "nothing was said", listeners: ["rig-mate"] };
+  assert.deepEqual(worldSayAnswer(refused, { nameOf }), worldSayAnswer(refused), "a refusal is the office's words, whatever the names");
   // THE WIRING, as a TEXT PIN (the weakest instrument, labelled so: the sheet lives inside mountViewer): the act is sent with reply_to only when a
   // target is chosen, the target comes from the reader's Reply, and the browser never mentions how a link was resolved.
   const SRC = (await import("node:fs")).readFileSync(new URL("../spectator/viewer.mjs", import.meta.url), "utf8");
   // until 2026-12-10 the call was apexAct("say", { text, ...(sayReplyTo ? { reply_to: sayReplyTo.id } : {}) }); WLD-219 builds the same args in sayEnvelope
   // (tested whole below: reply_to additive in either voice). POS-1602: the human's voice goes through the flat say door with the same key (officeCall), the
   // resident's own through the apex, one door per say and both answers read by worldSayAnswer (the requests themselves: tools/say-reply-route.test.mjs)
-  assert.match(SRC, /sayEnvelope\(\{ voice: sayVoice, text, replyTo: sayReplyTo \? sayReplyTo\.id : null, beside: sayBeside, actAs: state\.handle \}\);\n[^\n]*\n[^\n]*\n\s*: env\.door === SAY_DOOR\.HUMAN\n\s*\? worldSayAnswer\(\(await officeCall\(SAY_DOOR\.HUMAN, \{ method: "POST", body: env\.body \}\)\)\.body\)\n\s*: worldSayAnswer\(\(await apexAct\("say", env\.args, env\.handle, env\.extra\)\)\.body\);/, "reply_to rides additively, through the one envelope, each voice through its own door");
+  assert.match(SRC, /sayEnvelope\(\{ voice: sayVoice, text, replyTo: sayReplyTo \? sayReplyTo\.id : null, beside: sayBeside, actAs: state\.handle \}\);\n[^\n]*\n[^\n]*\n\s*: env\.door === SAY_DOOR\.HUMAN\n\s*\? worldSayAnswer\(\(await flatSay\(env\.body\)\)\.body, \{ nameOf: residentName \}\)\n\s*: worldSayAnswer\(\(await apexAct\("say", env\.args, env\.handle, env\.extra\)\)\.body, \{ nameOf: residentName \}\);/, "reply_to rides additively, through the one envelope, each voice through its own door");
+  // POS-1602 (own review): the flat door's answer goes through the same act-answer handling as the apex's, once (the creatures, the held reads; run in
+  // tools/say-reply-route.test.mjs), and the apex keeps its own flattening
+  assert.match(SRC, /async function flatSay\(body\) \{\n\s*const response = await officeCall\(SAY_DOOR\.HUMAN, \{ method: "POST", body \}\);\n\s*actAnswered\(response\.body \?\? \{\}\);\n\s*return response;\n\s*\}/);
+  assert.match(SRC, /const raw = response\.body \?\? \{\};\n\s*actAnswered\(raw\);\n\s*const flat = raw\.error === "bounce" \? raw : \{ \.\.\.\(raw\.result \?\? \{\}\), _apex: \{ did: raw\.did, terms: raw\.terms \} \};/);
+  assert.equal(SRC.match(/actAnswered\(/g)?.length, 3, "one definition and two callers, the two doors");
   assert.match(SRC, /onReply: \(target\) => setReplyTarget\(target\)/, "the reader's Reply sets the target");
   // WLD-219 (point 5): the line's own name for who is answered (a human's ruled presentation); until 2026-12-10 the handle alone. POS-1602: a resident
   // (no served name, so the line's name is the handle) by the page's name for them, the handle without one (run in tools/say-reply-route.test.mjs)

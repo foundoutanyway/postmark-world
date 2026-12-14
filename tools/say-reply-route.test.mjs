@@ -15,6 +15,8 @@
 //      body; POS-1602's corrected route, the apex granting no human say), and the heard lines name a resident author and the companion a human's line
 //      recorded by their names, a human by the name the office served, a resident the page has no name for by handle
 //   5. the resident's own voice goes through the apex, unchanged; a human say the office refuses is drawn as refused and is never retried elsewhere
+//   6. either door's answer is handled once, as the apex's always was: the creatures it served shown, the held reads asked again once; a refusal moves
+//      nothing. The SAY receipt names who heard it as the heard lines do (4, 5)
 //
 // The browser is CI's (suite.yml installs playwright); a box without it skips by name. POS1602_SHOTS=<folder> saves the pictures.
 
@@ -105,7 +107,13 @@ const circle50107 = () => ({
 // what the say verb answers (the flat door's whole body; the apex's `result`, which apexAct flattens): a resident's own line, a human's line beside a
 // resident, a resident the page has no name for. `last` is the line just said, by whoever said it.
 const SAY_ID = 70001;
+// A say whose words name the moth is answered by it, as the Office's perceived wrapper answers any act a creature's ring holds (act-watch.mjs §
+// perceived; `say` is a ring verb): its `creatures` on the say verb's own body, so the flat door's answer carries them bare and the apex's inside `result`.
+// The moth has no token on this page, so the existing off-page note is what shows it.
+const MOTH_LINE = "The Borrowed-Hand Moth turns its paper glove toward the voice.";
+const creaturesFor = (text) => (/moth/i.test(String(text ?? "")) ? { creatures: [{ id: "rig-moth", kind: "moth", line: MOTH_LINE }] } : {});
 const sayResult = ({ text = "", replyTo, last }) => ({
+  ...creaturesFor(text),
   spoke: true, where: { place: "Cave Interior", x: STAND.x, y: STAND.y }, listeners: [MATE],
   said: { id: SAY_ID, ...(replyTo !== undefined ? { reply_to: replyTo } : {}) },
   voices: [
@@ -132,7 +140,7 @@ const answerSay = (door, body, authorized) => {
   return [200, sayResult({ text: body.text, replyTo: body.reply_to, last: HUMAN_LINE(body.with) })];
 };
 
-const OFFICE = { says: [] };
+const OFFICE = { says: [], takes: 0 };   // takes: the held-read refresh an answered act asks for (loadHands, fresh), counted
 async function bootStubOffice() {
   const port = await freePort();
   const srv = createHttp((req, res) => {
@@ -157,7 +165,7 @@ async function bootStubOffice() {
     }
     if (url.pathname === "/ops/whoami") return send({ principal: false, household: "rig-house", handles: [ACTOR, MATE] });
     if (url.pathname === "/world/my-marks") return send({ drafts: [], docket: [], published: [], backed: [], counts: { drafts: 0, docket: 0, published: 0, backed: 0 }, complete: true });
-    if (url.pathname === "/world/apex") return send(READ);
+    if (url.pathname === "/world/apex") { if (url.searchParams.get("read") === "take") OFFICE.takes += 1; return send(READ); }
     if (url.pathname === "/world/present") return send({ at: 187.5, residents: [] });
     if (url.pathname === "/world/walkers") return send({ at: 187.5, walkers: [], standing: [{ handle: ACTOR, x: STAND.x, y: STAND.y, standing: true }] });
     if (url.pathname === "/world/conversations") {
@@ -442,6 +450,7 @@ test("4. yourself, from under a line: ONE say through the flat say door (human, 
   assert.deepEqual(OFFICE.says, [{ door: "/world/say", body: { human: true, with: MATE, text: "Is the sorbet still out?", reply_to: 50101 }, authorized: true }],
     "one say, through the flat say door, signed in, beside the chosen resident, replying to exactly the served id; nothing through the apex");
   assert.match((await answerOf(page))?.cls ?? "", /success/, "the office's answer drawn as a say that landed: " + JSON.stringify(await answerOf(page)));
+  assert.equal((await answerOf(page))?.text, "said at Cave Interior · 1 in earshot: Rig Mate", "who heard it, by name (the office's listener is rig-mate)");
   const heard = await heardLines(page);
   assert.deepEqual(heard.map((h) => h.name), ["Rig Mate", "noe", "the human of Rig House"], "a resident author by name, an unnamed resident by handle, a human as the office served: " + JSON.stringify(heard));
   assert.match(heard[2].beside, /^· beside Rig Mate —/, "the companion the human's line recorded, by name");
@@ -464,6 +473,7 @@ test("5. the resident's own voice still goes through the apex, unchanged; a huma
   await sayIt(page, "Evening, all.");
   assert.deepEqual(OFFICE.says, [{ door: "/world/apex", body: { do: "say", args: { text: "Evening, all." }, handle: ACTOR }, authorized: true }], "the resident's say: the apex envelope it always was");
   assert.match((await answerOf(page))?.cls ?? "", /success/);
+  assert.equal((await answerOf(page))?.text, "said at Cave Interior · 1 in earshot: Rig Mate", "the resident's receipt names who heard it too");
   assert.equal((await heardLines(page)).at(-1)?.name, "Rig Actor", "the resident's own line, by their name");
 
   OFFICE.says.length = 0;
@@ -474,6 +484,46 @@ test("5. the resident's own voice still goes through the apex, unchanged; a huma
   assert.match(refused?.cls ?? "", /refusal/, "drawn as a refusal: " + JSON.stringify(refused));
   assert.match(refused?.text ?? "", /the office refused this say — nothing was said/, "in the office's own words");
   assert.equal((await sheetState(page)).draft, "REFUSE", "the words stay in the box to try again");
+  assert.deepEqual(page.__errors, [], "no page errors");
+  await page.close();
+});
+
+/** the held-read refreshes the page asked for since `from`, once they have stopped arriving (a refresh is asked after the answer is drawn) */
+async function takesSince(from) {
+  let last = -1;
+  for (let i = 0; i < 20 && OFFICE.takes !== last; i++) { last = OFFICE.takes; await new Promise((r) => setTimeout(r, 250)); }
+  return OFFICE.takes - from;
+}
+const creatureNoteOf = (page) => page.evaluate(() => { const n = document.querySelector(".wv-creature-note"); return n ? { text: n.textContent, shown: n.classList.contains("show") } : null; });
+
+test("6. an act's answer is handled once through either door: the creatures a human's flat say served are shown as a resident's apex say's are, the held reads asked again once, and a refusal moves nothing", async (t) => {
+  if (!chromium) return t.skip(skipReason);
+  const page = await openViewer();
+  await press(page, '.wv-actions [data-action-verb="say"]');
+  await page.waitForSelector(".wv-say-sheet .wv-say-text", { timeout: 10_000 });
+  OFFICE.says.length = 0;
+  let from = OFFICE.takes + await takesSince(OFFICE.takes);   // whatever the boot asked has landed
+
+  await sayIt(page, "Did the moth come back?");                 // "yourself", through the flat say door
+  assert.deepEqual(OFFICE.says.map((r) => r.door), ["/world/say"]);
+  assert.deepEqual(await creatureNoteOf(page), { text: MOTH_LINE, shown: true }, "the creature the flat answer served is shown by the existing note");
+  assert.equal(await takesSince(from), 1, "the held reads are asked again once for the human's say (twice would be the answer handled twice; none, not handled)");
+
+  await page.evaluate(() => { document.querySelector(".wv-creature-note").textContent = ""; });   // the instrument's reset: the next say must write it again
+  from = OFFICE.takes;
+  await press(page, ".wv-say-sheet .wv-say-who-opt:nth-child(2)");   // "as Rig Actor"
+  await sayIt(page, "The moth again.");
+  assert.deepEqual(OFFICE.says.map((r) => r.door), ["/world/say", "/world/apex"]);
+  assert.deepEqual(await creatureNoteOf(page), { text: MOTH_LINE, shown: true }, "the resident's apex answer, as it always was");
+  assert.equal(await takesSince(from), 1, "and the held reads once for it");
+
+  await page.evaluate(() => { document.querySelector(".wv-creature-note").textContent = ""; });
+  from = OFFICE.takes;
+  await press(page, ".wv-say-sheet .wv-say-who-opt:nth-child(1)");   // "yourself"
+  await sayIt(page, "REFUSE");
+  assert.deepEqual(OFFICE.says.map((r) => r.door), ["/world/say", "/world/apex", "/world/say"], "one request for the refused say, no retry");
+  assert.equal((await creatureNoteOf(page))?.text, "", "a refusal shows no creature");
+  assert.equal(await takesSince(from), 0, "and asks nothing again: a refusal moved nothing");
   assert.deepEqual(page.__errors, [], "no page errors");
   await page.close();
 });
