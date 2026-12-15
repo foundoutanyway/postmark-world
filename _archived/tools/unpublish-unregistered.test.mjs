@@ -1,3 +1,6 @@
+// ARCHIVED 2026-12-15 (WLD-234; POS-365 "Printout only", Darko 2026-11-13). This test drove the retired sweep (_archived/tools/settlement-sweep.mjs, beside it); the settlement's
+// road is now the notary's printout (POS-1025: Office world2/tools/settlement-decides.mjs decides, world2/tools/settlement-printout.mjs prints).
+// Kept whole below; not run from here.
 // unpublish-unregistered.test.mjs — WLD-252: the sweep considers a mark the registry never held.
 //
 // RULED (Darko, 2026-11-25 08:53 EST; Wright's queue 14:33Z: "the sweep considers an unregistered mark only when it currently walks market/commons,

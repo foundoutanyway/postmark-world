@@ -11,7 +11,7 @@ import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, unlin
 import { dirname, join } from "node:path";
 import { tmpdir } from "node:os";
 import { fileURLToPath } from "node:url";
-import { harmGate, harmGateOnSnapshots, defaultBase, judge, MASS_TAKE, MASS_TAKE_OK_ENV } from "./harm-gate.mjs";
+import { harmGate, harmGateOnSnapshots, defaultBase, judge, classifyTakes, MASS_TAKE, MASS_TAKE_OK_ENV } from "./harm-gate.mjs";
 import { snapshotFromTree } from "./marks-fold.mjs";
 import { withTool } from "./engine-files.mjs";
 import { exportSnapshot } from "./snapshot-export.mjs";
@@ -124,14 +124,15 @@ test("MOVED, the verb's claim: a frame that left and a child the sweep says it r
   assert.match(names(red, "moved").rows.join("\n"), /^hal\/the-parcel: 900,2450 -> 900,2460 \(re-expressed by the verb, and it moved — the verb's claim is broken\)$/m);
 });
 
-test("THE SWEEP'S WORD IS HELD TO THE TREE: a mark it says it published that does not stand, a mark it says it removed that still stands", (t) => {
+test("THE ACTS ARE HELD TO THE TREE: a mark they say was written that does not stand, a mark they say was removed that still stands", (t) => {
   const f = fixture(t);
-  // nothing changed in the tree; the report lies in both directions
+  // nothing changed in the tree; the acts lie in both directions
   const red = harmGate({ repo: f.repo, base: "HEAD", sweep: { published: [{ id: "alice/a-mark-that-never-landed" }], unpublished: [{ id: "alice/the-lamp" }] } });
   assert.equal(red.ok, false);
   const rows = names(red, "lost").rows.join("\n");
-  assert.match(rows, /alice\/a-mark-that-never-landed: the sweep says it published this mark, and it does not stand/);
-  assert.match(rows, /alice\/the-lamp: the sweep says it removed this mark, and it still stands/);
+  // WLD-234: the acts are the printout's now, so the sentences name the acts; until 2026-12-15 they read "the sweep says it published / removed"
+  assert.match(rows, /alice\/a-mark-that-never-landed: the acts say this mark was written, and it does not stand/);
+  assert.match(rows, /alice\/the-lamp: the acts say this mark was removed, and it still stands/);
 });
 
 test("PARCELS: two standing parcels sharing ground names both; apart, clean", (t) => {
@@ -271,6 +272,8 @@ test("SNAPSHOT PAIR · LOST: the same verdict and the same row as the tree's gat
   assert.deepEqual(verdictOf(snap).filter(([n]) => n !== "escrow"), verdictOf(tree).filter(([n]) => n !== "escrow"));
   const green = harmGateOnSnapshots({ repo: f.repo, ...pair, acts: { unpublished: [{ id: "alice/the-lamp" }] }, stakes: f.stakesPath });
   assert.equal(green.ok, true, JSON.stringify(green.checks.filter((c) => !c.ok)));
+  // WLD-234: a store pair names no commit, so the take's row class is unread, and the note says so rather than assume one
+  assert.equal(names(green, "takes").note, "1 taken, 0 from home rows; 1 without a row class, which the home ceiling cannot judge");
 });
 
 test("SNAPSHOT PAIR · MOVED: an unnamed move is harm on the pair as on the tree; the author's published edit is not", (t) => {
@@ -367,4 +370,120 @@ test("TAKES through the tree's gate: the door is the environment variable, read 
   t.after(() => { delete process.env[MASS_TAKE_OK_ENV]; });
   const green = harmGate({ repo: f.repo, sweep, stakes: f.stakesPath, lint: false });
   assert.equal(green.ok, true, JSON.stringify(green.checks.filter((c) => !c.ok)));
+});
+
+// ── THE PRINTOUT'S ACTS (WLD-234) ───────────────────────────────────────────
+//
+// The settlement's acts come from the notary's printout (POS-1025). The Office turns a printout into the gate's acts with this one line, in
+// deploy/settlement-auto.sh (the crossing) and deploy/settlement-shadow.sh (the shadow) at Office af069354, quoted here as the consumer
+// contract: bare `{ id }` rows, `withdrawn` always empty. It calls `node tools/harm-gate.mjs --repo <clone> --sweep acts.json --base
+// <WORLD_BASE> --stakes <file> --json`, reports exit 1 as harm and anything else as "could not gate", and the printout stands either way.
+const officeActs = (r) => {
+  const ids = (xs) => (xs || []).map((x) => x && (x.id || x.slug)).filter(Boolean).map((id) => ({ id }));
+  return { published: ids(r.written), unpublished: ids(r.removed), withdrawn: [], reframed: ids(r.reframed) };
+};
+const GATE = join(HERE, "harm-gate.mjs");
+const runGate = (repo, acts, base, stakes, env = {}) => {
+  const actsPath = join(repo, ".git", "acts.json");
+  writeFileSync(actsPath, JSON.stringify(acts));
+  const r = spawnSync(process.execPath, [GATE, "--repo", repo, "--sweep", actsPath, "--base", base, "--stakes", stakes, "--json"],
+    { cwd: repo, encoding: "utf8", env: { ...process.env, ...env } });
+  return { status: r.status, out: r.stdout ? (() => { try { return JSON.parse(r.stdout); } catch { return null; } })() : null, err: r.stderr };
+};
+// six home rows registered to one household, standing on the main the settlement starts from; `take(n)` prints the first n of them removed
+function homeRows(f) {
+  const reg = JSON.parse(readFileSync(join(f.repo, "WORLD/settlement-publications.json"), "utf8"));
+  const homes = Array.from({ length: 6 }, (_, i) => {
+    const path = f.put(`WORLD/marks/let-there-be-light/the-district/home-${i}/mark.md`, record({ by: "hal", at: { x: -500 + 40 * i, y: -500 }, extent: { w: 2, h: 2 }, body: `hal's home ${i}` }));
+    reg.published[`hal/home-${i}`] = { household: "house-hal", path, class: "home" };
+    return { id: `hal/home-${i}`, path };
+  });
+  writeFileSync(join(f.repo, "WORLD/settlement-publications.json"), JSON.stringify(reg, null, 2) + "\n");
+  f.fold();
+  const base = f.commit("published main, with hal's six homes");
+  const take = (n) => {
+    for (const h of homes.slice(0, n)) rmSync(dirname(join(f.repo, h.path)), { recursive: true, force: true });
+    f.fold();
+    f.commit(`settlement: S9 printout — 0 written, ${n} removed, 0 re-framed`);
+    return { written: [], removed: homes.slice(0, n).map((h) => ({ id: h.id, slug: h.id })), reframed: [] };
+  };
+  return { base, take };
+}
+
+test("WLD-234 · THE PRINTOUT'S ACTS through the gate's own door: the Office's id-only rows, six checks, and a lawful printout is NO HARM (exit 0)", (t) => {
+  const f = fixture(t);
+  const { base, take } = homeRows(f);
+  const acts = officeActs(take(5));
+  assert.deepEqual(acts.unpublished[0], { id: "hal/home-0" }, "the adapter's rows carry the id and nothing else");
+  const r = runGate(f.repo, acts, base, f.stakesPath);
+  assert.equal(r.status, 0, r.err);
+  assert.deepEqual(r.out.checks.map((c) => c.name), ["lint", "moved", "lost", "escrow", "parcels", "takes"], "all six checks ran");
+  assert.equal(names(r.out, "takes").note, "5 taken, 5 from home rows", "the home rows are read off the registry at the base: five, at the ceiling");
+});
+
+test("WLD-234 · THE HOME CEILING FIRES ON THE PRINTOUT'S ROWS: a sixth home take is HARM (exit 1), each row named with its household from the base's registry", (t) => {
+  const f = fixture(t);
+  const { base, take } = homeRows(f);
+  const r = runGate(f.repo, officeActs(take(6)), base, f.stakesPath);
+  assert.equal(r.status, 1, r.err);
+  const takes = names(r.out, "takes");
+  assert.equal(takes.ok, false);
+  assert.match(takes.rows[0], /^a mass take: 6 mark\(s\), 6 from home rows, over the ceiling/);
+  assert.deepEqual(takes.rows.slice(1), Array.from({ length: 6 }, (_, i) => `hal/home-${i}: taken from a home row (house-hal)`));
+  assert.deepEqual(r.out.checks.filter((c) => !c.ok).map((c) => c.name), ["takes"], "the removals are declared, so only the ceiling speaks");
+});
+
+test("WLD-234 · A TAKE'S CLASS IS NEVER ASSUMED: no registry at the base, or one that cannot be read, is COULD NOT GATE (exit 2); the printout is not judged on a guess", (t) => {
+  const f = fixture(t);
+  const { base, take } = homeRows(f);
+  const acts = officeActs(take(1));
+  // the base's registry gone: committed over in a scratch branch the gate is pointed at
+  f.git("checkout", "-q", "-b", "no-registry", base);
+  rmSync(join(f.repo, "WORLD/settlement-publications.json"));
+  const bare = f.commit("a base with no registry");
+  const gone = runGate(f.repo, acts, bare, f.stakesPath);
+  assert.equal(gone.status, 2, gone.err);
+  assert.match(gone.err, /could not gate: the removed marks carry no row class, and WORLD\/settlement-publications\.json at the base could not be read/);
+  f.put("WORLD/settlement-publications.json", "{ not json");
+  const broken = f.commit("a base whose registry does not parse");
+  const unread = runGate(f.repo, acts, broken, f.stakesPath);
+  assert.equal(unread.status, 2, unread.err);
+  assert.match(unread.err, /could not gate/);
+});
+
+test("WLD-234 · classifyTakes: a row's class from the registry, `unregistered` for a mark with no row, a sweep-shaped row as it says, and no read when nothing is taken", () => {
+  const registry = { published: { "hal/home-0": { household: "house-hal", path: "p", class: "home" }, "alice/the-lamp": { household: "house-a", path: "q", class: "commons" } } };
+  let reads = 0;
+  const read = () => { reads++; return registry; };
+  const out = classifyTakes({ published: [{ id: "x/new" }], unpublished: [{ id: "hal/home-0" }, { id: "alice/the-lamp" }, { id: "nobody/no-row" }, { id: "s/swept", class: "home", household: "house-s" }] }, read);
+  assert.deepEqual(out.unpublished, [
+    { id: "hal/home-0", class: "home", household: "house-hal" },
+    { id: "alice/the-lamp", class: "commons", household: "house-a" },
+    { id: "nobody/no-row", class: "unregistered" },
+    { id: "s/swept", class: "home", household: "house-s" },
+  ]);
+  assert.deepEqual(out.published, [{ id: "x/new" }], "only the takes are classified");
+  assert.equal(reads, 1);
+  const quiet = { published: [{ id: "x/new" }], unpublished: [] };
+  assert.equal(classifyTakes(quiet, read), quiet, "nothing taken: the acts unchanged");
+  assert.equal(classifyTakes({ unpublished: [{ id: "s/swept", class: "commons" }] }, read).unpublished[0].class, "commons");
+  assert.equal(reads, 1, "and the registry is read only when a take lacks its class");
+  assert.throws(() => classifyTakes({ unpublished: [{ id: "a/b" }] }, () => { throw new Error("no such path"); }), /^Error: could not gate: /);
+  assert.throws(() => classifyTakes({ unpublished: [{ id: "a/b" }] }, () => ({ version: 1 })), /could not gate: .* holds no published rows/);
+});
+
+test("WLD-234 · THE SNAPSHOT PAIR reads the same class off the registry at the before-export's commit (its callers unchanged)", (t) => {
+  const f = fixture(t);
+  const { base, take } = homeRows(f);
+  const acts = officeActs(take(6));
+  const dir = mkdtempSync(join(tmpdir(), "postmark-harm-pair-"));
+  t.after(() => rmSync(dir, { recursive: true, force: true }));
+  const before = join(dir, "before.json"), after = join(dir, "after.json");
+  writeFileSync(before, JSON.stringify(exportSnapshot(f.repo, base)));
+  writeFileSync(after, JSON.stringify(exportSnapshot(f.repo)));
+  const red = harmGateOnSnapshots({ repo: f.repo, before, after, acts, stakes: f.stakesPath, lint: false });
+  assert.equal(names(red, "takes").ok, false);
+  assert.equal(names(red, "takes").note, "6 taken, 6 from home rows");
+  const empty = harmGateOnSnapshots({ repo: f.repo, before: after, after, acts: { published: [], unpublished: [], withdrawn: [], reframed: [] }, stakes: f.stakesPath, lint: false });
+  assert.equal(empty.ok, true, "a pair with nothing taken reads no registry and passes: " + JSON.stringify(empty.checks.filter((c) => !c.ok)));
 });

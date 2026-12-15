@@ -19,7 +19,7 @@ import { dirname, join, basename } from "node:path";
 import { fileURLToPath } from "node:url";
 
 import { PIN_PATTERN, suiteFiles, countPinned, refusal, sameFile } from "./run-candle-suites.mjs";
-import { npmTestGate } from "./settlement-isolate.mjs";
+// WLD-234: the isolation pass these two tests once held is retired with the sweep; this file whole, those two included, is kept at _archived/tools/run-candle-suites.test.mjs
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 
@@ -78,27 +78,6 @@ test("THE PATTERN THAT IS MEASURED IS THE PATTERN THAT IS PASSED TO NODE", () =>
   assert.ok(new RegExp(PIN_PATTERN).test("[pin] a source pin"));
   assert.ok(!new RegExp(PIN_PATTERN).test("a behaviour test"));
   assert.ok(!new RegExp(PIN_PATTERN).test("the word [pin] in the middle"), "it anchors at the start");
-});
-
-test("THE ISOLATE'S GATE RUNS test:candle, not the whole suite (the spy)", () => {
-  const calls = [];
-  const spy = (cmd, args) => (calls.push([cmd, ...args]), { status: 0, stdout: "", stderr: "" });
-  const out = npmTestGate("/some/clone", spy);
-
-  assert.equal(out.green, true);
-  assert.equal(calls.length, 1, "one command, not two");
-  const line = calls[0].join(" ");
-  assert.match(line, /^npm run test:candle\b/, "the crossing gates on the candle set");
-  assert.doesNotMatch(line, /^npm test\b/, "and not on every suite — the S70 refusal is what that cost");
-});
-
-test("FALSIFIER — the spy would catch the old command, so the probe above can fail", () => {
-  const calls = [];
-  const spy = (cmd, args) => (calls.push([cmd, ...args]), { status: 0, stdout: "", stderr: "" });
-  // the pre-ruling gate, written out here on purpose
-  spy("npm", ["test", "--silent"]);
-  assert.doesNotMatch(calls[0].join(" "), /^npm run test:candle\b/,
-    "if npmTestGate still ran `npm test`, the assertion above would not hold");
 });
 
 test("THE RUN GUARD SEES THROUGH A LINK — or the gate would exit 0 having tested nothing", (t) => {

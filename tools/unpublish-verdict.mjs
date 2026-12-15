@@ -1,7 +1,9 @@
 // unpublish-verdict.mjs — THE SWEEP'S UNPUBLISH RULE, ONE DEFINITION (postmark#3757).
 //
 // Two readers ask "will the next settlement take this mark out of the world?":
-// the sweep, which does it (settlement-sweep.mjs § unpublish), and the office's
+// the settlement, which does it (office world2/tools/settlement-decides.mjs §
+// THE COMMONS UNPUBLISH, which imports this file; until WLD-234 the World's
+// sweep, now retired to _archived/tools/settlement-sweep.mjs), and the office's
 // stakes warning, which tells a household beforehand (office
 // src/doorstep-stakes.mjs, the doorstep's `stakes` and needs-you). They used
 // to hold two copies of the rule, and the copies parted. The sweep asks three

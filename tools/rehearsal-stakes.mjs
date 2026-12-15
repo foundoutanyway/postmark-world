@@ -3,8 +3,10 @@
 //
 //   node tools/rehearsal-stakes.mjs [--repo <world>] [--out <stakes.json>] [--json]
 //
-// WHAT THIS IS FOR, AND WHAT IT IS NOT. `tools/settlement-sweep.mjs` requires
-// `--stakes`, and on the box that file is a TOWN READ: the crossing derives it
+// WHAT THIS IS FOR, AND WHAT IT IS NOT. The crossing rehearsal's harm gate folds
+// the merged tree with `--stakes` (check 4, escrow), and on the box the
+// settlement's stakes are a TOWN READ (until WLD-234 the World's sweep took them
+// too; it is retired, and the settlement prints): the crossing derives them
 // either from the store (`world2/tools/fold-input-cli.mjs`, whose answer the
 // office reshapes into stake rows) or, on the git path, from
 // `tools/world-stake.mjs --escrow --json` run inside a pinned clone of the town.
@@ -128,7 +130,7 @@ export function stakesFromState(state, where = "WORLD/world-state.json") {
   if (!portfolios || typeof portfolios !== "object") {
     refuse(`${where} carries no \`portfolios\` object, so this tree does not record who stakes what. `
       + `The fold writes it on every settlement; a state without it is either pre-portfolio or truncated, `
-      + `and deriving stakes from it would hand the sweep an empty escrow — see this file's header for what `
+      + `and deriving stakes from it would hand the gate an empty escrow — see this file's header for what `
       + `an empty stakes file does to 232 commons publications. Refusing.`);
   }
   const marks = Array.isArray(state.marks) ? state.marks : refuse(`${where} carries no \`marks\` array`);
@@ -206,9 +208,9 @@ export function stakesFromState(state, where = "WORLD/world-state.json") {
   const totalN = rows.reduce((a, r) => a + r.n, 0);
   if (!rows.length || totalN === 0) {
     refuse(`${where} records no escrow at all (${rows.length} row(s), ${totalN} stamp(s)). A stakes file of zero rows is `
-      + `NOT "a quiet town" to the sweep: every settlement-published commons mark reads as unstaked and becomes an `
-      + `unpublish candidate, and the harm gate calls that no harm because the sweep declared it. Refusing rather `
-      + `than rehearsing a crossing that empties the commons.`);
+      + `NOT "a quiet town": every settlement-published commons mark reads as unstaked, which the settlement's rule takes `
+      + `as an unpublish candidate, and a fold over it says nothing true about escrow. Refusing rather than rehearsing a `
+      + `crossing that empties the commons.`);
   }
 
   return { rows, checked: marks.length, marksWithEscrow: derived.size, totalN, balanced };
