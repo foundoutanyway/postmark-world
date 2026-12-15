@@ -12,7 +12,8 @@
 //   3. the archived sweep and isolation pass are whole, carry their dated header, and cannot run from _archived/;
 //   4. no live caller reaches a publisher: no workflow, package script or live tool runs or imports the sweep's publishing exports.
 // The printout road itself (the office's id-only acts through the harm gate, report only) is held in tools/harm-gate.test.mjs, and
-// the crossing rehearsal's shape (no sweep, the printout's acts, the snapshot pair) in tools/rehearsal-posture.test.mjs.
+// the crossing rehearsal's shape (no sweep, the settlement's takes projected, the snapshot pair) in tools/rehearsal-posture.test.mjs, and
+// the projection itself, through the workflow's own steps, in tools/takes-projection.test.mjs.
 //
 // THE FLIPS: put `export { settlementSweep } from "../_archived/tools/settlement-sweep.mjs"` in the door (2 reds); drop the door's
 // refusal (1 reds); add a `node tools/settlement-sweep.mjs` step to any workflow or package script (4 reds).

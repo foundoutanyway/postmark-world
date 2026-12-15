@@ -52,6 +52,7 @@ function fixture(overrides = {}) {
   writeFileSync(join(dir, "tools", "harm-gate.mjs"), overrides.gate ?? `// five checks, none of them reads a column\nexport const x = 1;\n`);
   writeFileSync(join(dir, "tools", "marks-fold.mjs"), overrides.fold ?? `export const SNAPSHOT_ENV = "WORLD_SNAPSHOT";\nexport const SNAPSHOT_ROOT_ENV = "WORLD_SNAPSHOT_ROOT";\n`);
   writeFileSync(join(dir, "tools", "snapshot-export.mjs"), overrides.exporter ?? `// writes a tree's marks as a snapshot export; reads nothing of its own\nexport const y = 1;\n`);
+  writeFileSync(join(dir, "tools", "takes-projection.mjs"), overrides.projection ?? `// projects the settlement's takes; reads nothing of its own\nexport const z = 1;\n`);
   return dir;
 }
 
@@ -104,11 +105,12 @@ test("FALSIFIER 6: a new env read in a tool the job runs breaks it", () => {
   broke(posture({ gate: `const u = process.env.DATABASE_URL;\n` }), "consumers");
   broke(posture({ gate: `const u = process.env["WORLD2_DSN"];\n` }), "consumers");
   broke(posture({ exporter: `const u = process.env.DATABASE_URL;\n` }), "consumers");
+  broke(posture({ projection: `const u = process.env.DATABASE_URL;\n` }), "consumers");
   // the keeper's receipt the gate reads is named, deliberately, and stays quiet
   assert.equal(posture({ gate: `const ok = process.env.HARM_GATE_MASS_TAKE_OK;\n` }).ok, true);
   // WLD-234: the settlement sweep is retired and the job runs no publisher, so its git-identity keys (BOT_NAME, BOT_EMAIL) left this list
   assert.deepEqual(ALLOWED_TOOL_ENV, ["HARM_GATE_MASS_TAKE_OK", "WORLD_SNAPSHOT", "WORLD_SNAPSHOT_ROOT"]);
-  assert.deepEqual(ENV_CONSUMERS, ["tools/harm-gate.mjs", "tools/marks-fold.mjs", "tools/snapshot-export.mjs"], "the tools the job runs, and no sweep");
+  assert.deepEqual(ENV_CONSUMERS, ["tools/harm-gate.mjs", "tools/marks-fold.mjs", "tools/snapshot-export.mjs", "tools/takes-projection.mjs"], "the tools the job runs, the takes projection among them, and no sweep");
   // the seam both tools load the marks through is read too (Wright's review of world#165),
   // and a switch it names by constant counts as a read
   broke(posture({ fold: `export const STORE_ENV = "WORLD2_PG_URL";\nconst u = env[STORE_ENV];\n` }), "consumers");
@@ -241,18 +243,24 @@ test("[pin] the workflow the posture guards is the one the repository actually h
   assert.match(yaml, /tools\/rehearsal-posture\.mjs/, "the job asserts its own posture before it runs the tree's code");
   // WLD-234 (POS-365/a "Printout only"): the settlement's road is the notary's printout, and the World's sweep is retired. Until
   // 2026-12-15 this pin held that the job ran the sweep after clearing every draft ref; now it holds that the job runs NO sweep (and no
-  // other publisher), hands the gate the printout's acts for a crossing with nothing pending, and gates the merged tree as a snapshot pair
-  // whose before-side is the merge's first parent, never the event's sha.
+  // other publisher), projects the settlement's takes over the merged tree at main's escrow (Wright, 2026-12-15: "the pre-merge coverage
+  // stays"), and gates the projected tree against those acts as a snapshot pair whose before-side is the merge's first parent, never the
+  // event's sha. An empty declared acts file in place of the projection is exactly the bypass this pin and takes-projection.test.mjs red.
   const run = yaml.split(/\r?\n/).filter((l) => !/^\s*#/.test(l)).join("\n");
   assert.doesNotMatch(run, /settlement-sweep|settlement-isolate/, "the job runs no sweep");
   assert.doesNotMatch(run, /git\s+(commit|rebase|checkout -B|update-ref)/, "and nothing in it writes a ref or a commit");
   assert.match(run, /main_now=\$\(git rev-parse HEAD\^1\)/, "main is the merge's first parent");
-  const acts = run.indexOf('{"published":[],"unpublished":[],"withdrawn":[],"reframed":[]}');
+  assert.match(run, /node tools\/rehearsal-stakes\.mjs --ref "\$\(cat "\$RUNNER_TEMP\/main-now"\)"/, "the escrow is main's committed snapshot, never the pull request's own copy");
+  assert.doesNotMatch(run, /"published":\[\]/, "no hand-written empty acts stand in for the projection");
+  const projection = run.indexOf("node tools/takes-projection.mjs");
   const exports = run.indexOf("node tools/snapshot-export.mjs");
   const gate = run.indexOf("node tools/harm-gate.mjs");
-  assert.ok(acts > 0 && acts < gate, "the printout's acts, in the office's shape, are written before the gate runs");
-  assert.ok(exports > 0 && exports < gate, "the pair is exported before the gate judges it");
-  assert.match(run, /--sweep "\$RUNNER_TEMP\/acts\.json"/, "the gate reads those acts");
+  assert.ok(projection > 0 && projection < gate, "the settlement's takes are projected before the gate runs");
+  assert.match(run, /takes-projection\.mjs[^\n]*--acts-out "\$RUNNER_TEMP\/acts\.json"[^\n]*--after-out "\$RUNNER_TEMP\/after\.json"/, "the projection writes the acts and the projected tree");
+  assert.ok(exports > 0 && exports < gate, "the before-side is exported before the gate judges the pair");
+  assert.doesNotMatch(run, /snapshot-export\.mjs[^\n]*--out "\$RUNNER_TEMP\/after\.json"/, "the after-side is the projected tree, never a second export of the unprojected one");
+  assert.match(run, /--snapshot-after "\$RUNNER_TEMP\/after\.json"/, "the gate judges the projected tree");
+  assert.match(run, /--sweep "\$RUNNER_TEMP\/acts\.json"/, "against the projected acts");
   assert.match(run, /--snapshot-before[\s\S]*--snapshot-after/, "the gate judges the snapshot pair");
   assert.doesNotMatch(run, /--base\b/, "the gate's base is the before-export's commit, never the event's sha");
 });

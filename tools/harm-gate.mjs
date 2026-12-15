@@ -12,7 +12,8 @@
 // publishes is decided inside the settlement and printed (the notary's printout,
 // POS-1025); the Office runs this gate over the printed tree, and a red is an
 // alarm while the printout stands. On a pull request (crossing-rehearsal.yml) the
-// same checks are that pull request's red check, before anything merges.
+// same checks are that pull request's red check, before anything merges, over the
+// takes the settlement's rule would make from its tree (tools/takes-projection.mjs).
 //
 // Six checks, all data-shaped. Each compares the tree the settlement printed (the
 // working tree, HEAD once the printout is committed) with the tree it started

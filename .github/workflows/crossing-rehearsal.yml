@@ -47,16 +47,31 @@
 # `WORLD/world-state.json` — the fold the last crossing committed into this tree
 # — and REFUSES rather than hand the gate an unreconciled file.
 #
-# AND NOTHING PENDING. The settlement's candidates are the households' own claims
-# in the store, which a `pull_request` token cannot reach, so the printout this
-# rehearses writes, removes and re-frames nothing: its acts are empty, in the
-# printout's own shape (the office's adapter: bare `{ id }` rows). The gate then
-# judges a snapshot pair (POS-363): main as the merge sees it (`HEAD^1`), and the
-# merged tree, which the gate folds itself with these stakes and lints through
-# the loader's seam. So what a pull request is asked is what it does to the
-# marks: lint, moved, lost, escrow, parcels, and takes, against the main it lands
-# on. The settlement's own takes are judged where they are made, in the office's
-# crossing and shadow, through this same gate.
+# THE SETTLEMENT'S TAKES, PROJECTED (WLD-234; Wright, 2026-12-15: "the pre-merge
+# coverage stays"). A settlement takes marks even when nothing is pending: its
+# unpublish rule takes a ✦0 mark whose walk reaches market ground, and a pull
+# request can change ground or consent so that the next settlement takes marks
+# whose files it never touched. A take cannot be undone, so the mass-take
+# ceiling must meet it here, before merge. `tools/takes-projection.mjs` runs the
+# World's own unpublish rule (`tools/unpublish-verdict.mjs`, the one the
+# settlement loads) over this pull request's marks, at main's committed escrow,
+# and writes the projected takes as acts in the gate's shape, with the projected
+# tree (the takes gone, re-framed so nothing standing moves). It decides
+# nothing and publishes nothing.
+#
+# WHAT IT CANNOT SAY. The households' pending claims are in the store, which a
+# `pull_request` token cannot reach, so nothing is laid as written or withdrawn;
+# and the escrow is main's as its last crossing committed it, not the town's
+# live stamps. So this is "what the settlement's rule would take from this tree
+# at main's last committed escrow", never an observation that a real crossing
+# will be quiet. The real printout is rehearsed by the office's shadow, through
+# this same gate.
+#
+# The gate then judges a snapshot pair (POS-363): main as the merge sees it
+# (`HEAD^1`), and the projected tree, which the gate folds itself with main's
+# stakes and lints through the loader's seam, against the projected acts. So a
+# pull request is asked what it does to the marks and what the settlement would
+# then take: lint, moved, lost, escrow, parcels, and takes.
 
 name: crossing rehearsal
 on:
@@ -111,31 +126,30 @@ jobs:
           echo "$main_now" > "$RUNNER_TEMP/main-now"
           echo "rehearsing over $(git rev-parse HEAD); main as this merge sees it: $main_now (the event's base: ${{ github.event.pull_request.base.sha }})"
 
-      # NOT A TOWN READ. See tools/rehearsal-stakes.mjs's header. Exit 2 here is
-      # "could not derive", and it fails the job on purpose.
-      - name: the stake picture this tree records about itself
-        run: node tools/rehearsal-stakes.mjs --out "$RUNNER_TEMP/stakes.json"
+      # NOT A TOWN READ. See tools/rehearsal-stakes.mjs's header. MAIN's escrow:
+      # read from the fold committed at the merge's first parent, never from this
+      # pull request's own copy of the state. Exit 2 here is "could not derive",
+      # and it fails the job on purpose.
+      - name: the stake picture main's last crossing committed
+        run: node tools/rehearsal-stakes.mjs --ref "$(cat "$RUNNER_TEMP/main-now")" --out "$RUNNER_TEMP/stakes.json"
 
-      # THE PRINTOUT'S ACTS for a crossing with nothing pending: nothing written,
-      # nothing removed, nothing re-framed, in the shape the office hands the gate.
-      - name: the printout's acts — a crossing with nothing pending
-        run: |
-          echo '{"published":[],"unpublished":[],"withdrawn":[],"reframed":[]}' > "$RUNNER_TEMP/acts.json"
-          cat "$RUNNER_TEMP/acts.json"
+      # THE SETTLEMENT'S TAKES, PROJECTED over this merge's tree (HEAD) at main's
+      # escrow: the acts the gate judges, and the projected tree it judges them
+      # on. Exit 2 is "could not project", which is never a pass.
+      - name: the settlement's takes, projected — the unpublish rule over this tree at main's escrow
+        run: node tools/takes-projection.mjs --repo . --stakes "$RUNNER_TEMP/stakes.json" --acts-out "$RUNNER_TEMP/acts.json" --after-out "$RUNNER_TEMP/after.json"
 
       # THE PAIR (POS-363's seam). Before is main as the merge sees it, read from
-      # a scratch extraction at that commit; after is the merged tree. Both are
-      # the tree loader's own records.
-      - name: the snapshot pair — main as this merge sees it, and the merged tree
-        run: |
-          node tools/snapshot-export.mjs --repo . --ref "$(cat "$RUNNER_TEMP/main-now")" --out "$RUNNER_TEMP/before.json"
-          node tools/snapshot-export.mjs --repo . --out "$RUNNER_TEMP/after.json"
+      # a scratch extraction at that commit; after is the projected tree the step
+      # above wrote. Both are the tree loader's own records.
+      - name: the snapshot pair — main as this merge sees it, and the projected tree
+        run: node tools/snapshot-export.mjs --repo . --ref "$(cat "$RUNNER_TEMP/main-now")" --out "$RUNNER_TEMP/before.json"
 
       # THE GATE, in its own sentences, over the pair. Its before-side is the
       # main this pull request lands on, so a red here is the pull request's own
-      # hand — which is the point. The gate folds the after side itself with these
-      # stakes and lints it through the loader's seam; it prints the before-side's
-      # commit as its base.
+      # hand, or a take the settlement would make because of it — which is the
+      # point. The gate folds the after side itself with these stakes and lints it
+      # through the loader's seam; it prints the before-side's commit as its base.
       #
       # Exit 0 is no harm. Exit 1 is harm, named. Exit 2 is "could not gate" —
       # and is never a pass.

@@ -49,7 +49,8 @@
 //                     tools nothing, which is the only claim about env that is
 //                     cheap to keep true.
 //   6. consumers    — the env keys the job's tools (`harm-gate.mjs`, the
-//                     exporter, and `marks-fold.mjs`, the seam both load the
+//                     exporter, the takes projection (WLD-234), and
+//                     `marks-fold.mjs`, the seam they load the
 //                     marks through: its snapshot switch WORLD_SNAPSHOT,
 //                     WORLD_SNAPSHOT_ROOT) actually read are a subset of a NAMED
 //                     list. This is the half check 5 cannot do alone: "the job
@@ -113,8 +114,10 @@ export const ALLOWED_TOOL_ENV = ["HARM_GATE_MASS_TAKE_OK", "WORLD_SNAPSHOT", "WO
  * through (Wright's review of world#165: the snapshot keys reached the gate
  * through marks-fold.mjs, which no check read). The settlement sweep left this
  * list with WLD-234: the job no longer runs it, and its retired door reads no env.
+ * The takes projection joined it in the same change: the job runs it over the
+ * tree under test, so what it reads from the environment is this check's business.
  */
-export const ENV_CONSUMERS = ["tools/harm-gate.mjs", "tools/marks-fold.mjs", "tools/snapshot-export.mjs"];
+export const ENV_CONSUMERS = ["tools/harm-gate.mjs", "tools/marks-fold.mjs", "tools/snapshot-export.mjs", "tools/takes-projection.mjs"];
 
 /** Keys whose presence in the job would mean it can reach a store or a pen. */
 export const DENIED_RUNTIME_ENV = [
