@@ -117,3 +117,26 @@ jobs:
             echo "::error::a viewer suite skipped for want of playwright, so it guarded nothing. This job installs it; the install did not take." >&2
             exit 1
           fi
+
+      # A TOWN BUG IS NAMED WITH Refs, NEVER A CLOSING WORD (POS-1412; Darko, 2026-12-12: "Yes, as a
+      # hotfix"). A closing word closes the town issue when this lands on main, before the fix is live;
+      # the release machinery says when it goes live instead. The logic is tools/town-closing-words.mjs,
+      # the office's and the site's byte for byte. Pull requests only, and whatever the suite said, so a
+      # PR hears both verdicts. It judges the title, the body and the commits main does not hold yet.
+      # This workflow does not run on an edit (an `edited` trigger would cancel and rerun the whole
+      # suite), so town-closing-words.yml runs this one step alone when a PR's title or body is edited.
+      # The title and body travel in env values, never inline in the script, so nothing in them is run.
+      - name: no closing word aimed at a town issue
+        if: github.event_name == 'pull_request' && (success() || failure())
+        env:
+          BASE: ${{ github.event.pull_request.base.ref }}
+          HEAD_REF: ${{ github.event.pull_request.head.ref }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          PR_TITLE: ${{ github.event.pull_request.title }}
+          PR_BODY: ${{ github.event.pull_request.body }}
+        run: |
+          set -euo pipefail
+          git rev-parse -q --verify refs/remotes/origin/main >/dev/null \
+            || git fetch -q origin '+refs/heads/main:refs/remotes/origin/main'
+          node tools/town-closing-words.mjs --base-sha "$BASE_SHA" --head-sha "$HEAD_SHA" --base "$BASE" --head "$HEAD_REF" --main-ref origin/main
