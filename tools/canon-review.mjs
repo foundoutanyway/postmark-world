@@ -49,7 +49,7 @@ export function canonVerdict(files, reviews, headSha, approvers = APPROVERS) {
   };
 }
 
-const gh = (path) => JSON.parse(execFileSync("gh", ["api", "--paginate", "--slurp", path], { encoding: "utf8" })).flat();
+const gh = (path) => JSON.parse(execFileSync("gh", ["api", "--paginate", "--slurp", path], { encoding: "utf8", maxBuffer: 1 << 28 } // a big PR's paginated files-with-patches overran the default 1 MB (ENOBUFS, World #517))).flat();
 
 if (import.meta.url === pathToFileURL(process.argv[1] ?? "").href) {
   const { REPO, PR, HEAD_SHA } = process.env;
