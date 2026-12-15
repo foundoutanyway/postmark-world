@@ -1,6 +1,6 @@
 # The tiers — response outcomes, worn as colors
 
-*Blue binds, green is someone's own ground, yellow contests, gray drafts —
+*Blue binds, green is someone's own ground, gold contests, gray drafts —
 and all four are readings of one response function.*
 
 Rendered in the world as `the-town/the-tiers` — the drafted `the-tier-lattice`
@@ -17,7 +17,7 @@ walk derives the answer). A node's tier is **the response it stands under**:
 |---|---|---|
 | blue | constitutional | the town's own — composed under the town's authorship, or (never yet) welcomed into law |
 | green | sovereign | conferred down a household — the holder's own ground and what it welcomes |
-| yellow | market | neutral-admitted — standing in canon, uncoupled, contested by weight |
+| gold | market | neutral-admitted — standing in canon, uncoupled, contested by weight |
 | gray | draft | sovereign space not yet admitted — a branch state, not a standing |
 
 **A property's `tier` field says whose word decides its value (ruled
