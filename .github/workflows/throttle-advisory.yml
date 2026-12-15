@@ -33,9 +33,9 @@
 name: throttle advisory
 on:
   pull_request:
-    branches: [main]
+    branches: [main, 'train/**']
   push:
-    branches: [main]
+    branches: [main, 'train/**']
   workflow_dispatch:
 
 concurrency:

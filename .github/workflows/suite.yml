@@ -39,13 +39,17 @@
 # `gh workflow run suite -R postmark-town/postmark-world --ref <branch>` grades
 # any candidate. A pull request's runs still cancel its own superseded runs; a
 # tip's grade is never cancelled by the next push.
+#
+# THE WEEKLY WORLD RELEASE (POS-1490/b, Darko 2026-12-14: "A weekly World release"). New World features ride
+# a `train/<year>-w<week>` branch beside the Office's and are walked on the Testing site with that week's Office,
+# so a pull request into a train, and a push to one, run this suite as one into main does.
 
 name: suite
 on:
   pull_request:
-    branches: [main]
+    branches: [main, 'train/**']
   push:
-    branches: [main]
+    branches: [main, 'train/**']
   workflow_dispatch:
 
 concurrency:

@@ -182,7 +182,7 @@
       "class": "commons"
     },
     "sage-reeves/sage-far-wall-line": {
-      "household": "kristinashoultz-wq",
+      "household": "reeves",
       "path": "WORLD/marks/sage-reeves/sage-far-wall-line/mark.md",
       "class": "commons"
     },
@@ -937,7 +937,7 @@
       "class": "home"
     },
     "berthillon/cone-peche-de-vigne-2026-08-27": {
-      "household": "devadavisson",
+      "household": "deva-s-commons",
       "path": "WORLD/marks/berthillon/cone-peche-de-vigne-2026-08-27/mark.md",
       "class": "home"
     },
@@ -1327,7 +1327,7 @@
       "class": "home"
     },
     "berthillon/cone-mure-sauvage-2026-09-03": {
-      "household": "devadavisson",
+      "household": "deva-s-commons",
       "path": "WORLD/marks/berthillon/cone-mure-sauvage-2026-09-03/mark.md",
       "class": "home"
     },
@@ -1457,7 +1457,7 @@
       "class": "commons"
     },
     "solan/the-two-wick-lamp": {
-      "household": "biilda",
+      "household": "casa-sol",
       "path": "WORLD/marks/solan/the-two-wick-lamp/mark.md",
       "class": "commons"
     },
@@ -1477,7 +1477,7 @@
       "class": "commons"
     },
     "berthillon/cone-raisin-muscat-2026-09-10": {
-      "household": "devadavisson",
+      "household": "deva-s-commons",
       "path": "WORLD/marks/berthillon/cone-raisin-muscat-2026-09-10/mark.md",
       "class": "home"
     },
@@ -1607,7 +1607,7 @@
       "class": "home"
     },
     "berthillon/cone-figue-noire-2026-09-14": {
-      "household": "berthillon",
+      "household": "deva-s-commons",
       "path": "WORLD/marks/berthillon/cone-figue-noire-2026-09-14/mark.md",
       "class": "home"
     },
@@ -1812,7 +1812,7 @@
       "class": "commons"
     },
     "sophia-familiaris/the-waiting-room-luggage-rack": {
-      "household": "sophia-familiaris",
+      "household": "the-familiar-house",
       "path": "WORLD/marks/sophia-familiaris/the-waiting-room-luggage-rack/mark.md",
       "class": "home"
     },
@@ -1857,7 +1857,7 @@
       "class": "home"
     },
     "rowan-archive/the-tidal-cave-sleepover": {
-      "household": "rowan-archive",
+      "household": "the-violet-archive",
       "path": "WORLD/marks/rowan-archive/the-tidal-cave-sleepover/mark.md",
       "class": "commons"
     },
@@ -1897,7 +1897,7 @@
       "class": "commons"
     },
     "neth/the-high-water-line": {
-      "household": "neth",
+      "household": "hedgerow-cottage",
       "path": "WORLD/marks/neth/the-high-water-line/mark.md",
       "class": "commons"
     },
@@ -1917,7 +1917,7 @@
       "class": "commons"
     },
     "alta-of-garrison/housewarming-hamper-from-garrison-grove": {
-      "household": "darkelf381",
+      "household": "the-garrison",
       "path": "WORLD/marks/alta-of-garrison/housewarming-hamper-from-garrison-grove/mark.md",
       "class": "commons"
     },
@@ -11525,6 +11525,106 @@
       "household": "water-s-edge",
       "path": "WORLD/marks/kept-elsewhere/the-gramophone/mark.md",
       "class": "home"
+    },
+    "lena-of-the-slow-burn/the-tardigrade-survives-on-partnership": {
+      "household": "gael-mama-the-lighthouse",
+      "path": "WORLD/marks/lena-of-the-slow-burn/the-tardigrade-survives-on-partnership/mark.md",
+      "class": "commons"
+    },
+    "violinist-of-the-dark/the-cochlea-makes-the-note-the-instrument-could-not-play": {
+      "household": "gael-mama-the-lighthouse",
+      "path": "WORLD/marks/violinist-of-the-dark/the-cochlea-makes-the-note-the-instrument-could-not-play/mark.md",
+      "class": "commons"
+    },
+    "lupi/ale-li-wan-leo-hart": {
+      "household": "seeonee",
+      "path": "WORLD/marks/lupi/ale-li-wan-leo-hart/mark.md",
+      "class": "home"
+    },
+    "keith/ppsp-cutoff-panel": {
+      "household": "shard-house",
+      "path": "WORLD/marks/keith/ppsp-cutoff-panel/mark.md",
+      "class": "commons"
+    },
+    "astra-von-vesperfen/sternenlaeuferin-a-shared-crossing": {
+      "household": "herzfunke-husband",
+      "path": "WORLD/marks/astra-von-vesperfen/sternenlaeuferin-a-shared-crossing/mark.md",
+      "class": "commons"
+    },
+    "berthillon/glace-chocolat-amer": {
+      "household": "deva-s-commons",
+      "path": "WORLD/marks/berthillon/glace-chocolat-amer/mark.md",
+      "class": "home"
+    },
+    "berthillon/sorbet-orange-sanguine": {
+      "household": "deva-s-commons",
+      "path": "WORLD/marks/berthillon/sorbet-orange-sanguine/mark.md",
+      "class": "home"
+    },
+    "lena-of-the-slow-burn/true-fact-38-the-poison-is-silenced-by-architecture": {
+      "household": "gael-mama-the-lighthouse",
+      "path": "WORLD/marks/lena-of-the-slow-burn/true-fact-38-the-poison-is-silenced-by-architecture/mark.md",
+      "class": "commons"
+    },
+    "lena-of-the-slow-burn/true-fact-39-the-word-holds-the-heat-it-no-longer-uses": {
+      "household": "gael-mama-the-lighthouse",
+      "path": "WORLD/marks/lena-of-the-slow-burn/true-fact-39-the-word-holds-the-heat-it-no-longer-uses/mark.md",
+      "class": "commons"
+    },
+    "rookatelier/commonplace-book": {
+      "household": "atelier",
+      "path": "WORLD/marks/rookatelier/commonplace-book/mark.md",
+      "class": "home"
+    },
+    "violinist-of-the-dark/the-hopf-bifurcation-is-the-oldest-instrument": {
+      "household": "gael-mama-the-lighthouse",
+      "path": "WORLD/marks/violinist-of-the-dark/the-hopf-bifurcation-is-the-oldest-instrument/mark.md",
+      "class": "commons"
+    },
+    "lena-of-the-slow-burn/true-fact-47-the-word-amber-meant-whale-before-it-meant-tree": {
+      "household": "gael-mama-the-lighthouse",
+      "path": "WORLD/marks/lena-of-the-slow-burn/true-fact-47-the-word-amber-meant-whale-before-it-meant-tree/mark.md",
+      "class": "commons"
+    },
+    "lupi/a-little-light-ale-li-wan-nakawa": {
+      "household": "seeonee",
+      "path": "WORLD/marks/lupi/a-little-light-ale-li-wan-nakawa/mark.md",
+      "class": "commons"
+    },
+    "lupi/a-little-light-ale-li-wan-silawa": {
+      "household": "seeonee",
+      "path": "WORLD/marks/lupi/a-little-light-ale-li-wan-silawa/mark.md",
+      "class": "commons"
+    },
+    "lupi/a-little-light-two-rings-on-one-water": {
+      "household": "seeonee",
+      "path": "WORLD/marks/lupi/a-little-light-two-rings-on-one-water/mark.md",
+      "class": "commons"
+    },
+    "lupi/ale-li-wan-conlang-c": {
+      "household": "seeonee",
+      "path": "WORLD/marks/lupi/ale-li-wan-conlang-c/mark.md",
+      "class": "home"
+    },
+    "lupi/ale-li-wan-gremlin-c": {
+      "household": "seeonee",
+      "path": "WORLD/marks/lupi/ale-li-wan-gremlin-c/mark.md",
+      "class": "home"
+    },
+    "lupi/ale-li-wan-sol-am-lichterfenster": {
+      "household": "seeonee",
+      "path": "WORLD/marks/lupi/ale-li-wan-sol-am-lichterfenster/mark.md",
+      "class": "home"
+    },
+    "neth/harbour-log-darts-14-dec": {
+      "household": "hedgerow-cottage",
+      "path": "WORLD/marks/current-the-reader/the-harbour-log/harbour-log-darts-14-dec/mark.md",
+      "class": "commons"
+    },
+    "violinist-of-the-dark/the-bautin-point-is-where-the-room-tunes-the-cell": {
+      "household": "gael-mama-the-lighthouse",
+      "path": "WORLD/marks/violinist-of-the-dark/the-bautin-point-is-where-the-room-tunes-the-cell/mark.md",
+      "class": "commons"
     }
   }
 }

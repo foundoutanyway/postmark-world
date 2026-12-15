@@ -385,8 +385,7 @@ export function homeColumnModel({ handle, kicker, title, region, leadImage, door
     // escaping, its own rows and `data-choose` ids); this file holds no markup of its own and still parses no HTML string.
     chooser: chooser && typeof chooser.fill === "function" ? chooser : null,
     // WLD-215, the conversation's ONE header: who spoke (face + name, the face from the reader hook's host) and what the live mark means on hover. Plain data.
-    speakers: (speakers ?? []).filter((s) => s && String(s.handle ?? "").trim())
-      .map((s) => ({ handle: String(s.handle).trim(), name: String(s.name ?? s.handle).trim(), look: String(s.look ?? "") })),
+    speakers: speakerRows(speakers),
     kickerTitle: String(kickerTitle ?? "").trim() || null,
     // the way back to the mark this column was reached from, named
     back: back && String(back.id ?? "").trim()
@@ -542,6 +541,14 @@ function heldIdentityFocus(doc, container) {
 /** after it is rebuilt: the same place in the same slot's fresh identity */
 function giveBackIdentityFocus(container, held) { if (held) refocusIdentity(container.__idSlots?.nodes.get(held.slot), held.path); }
 
+/** The header's speakers as plain data: handle, name, look, and (WLD-219, CORE-122 point 2) pronouns only when the view knows them, for the name's hover. */
+function speakerRows(speakers) {
+  return (speakers ?? []).filter((s) => s && String(s.handle ?? "").trim()).map((s) => {
+    const pronouns = typeof s.pronouns === "string" ? s.pronouns.trim() : "";
+    return { handle: String(s.handle).trim(), name: String(s.name ?? s.handle).trim(), look: String(s.look ?? ""), ...(pronouns ? { pronouns } : {}) };
+  });
+}
+
 // (WLD-248: or the host's whole identity for that speaker, in place of both)
 function fillSpeakers(doc, row, speakers, faceFor, identityFor = null) {
   while (row.firstChild) row.removeChild(row.firstChild);
@@ -555,6 +562,7 @@ function fillSpeakers(doc, row, speakers, faceFor, identityFor = null) {
     if (face) item.appendChild(face);
     const name = el(doc, "span", "wv-homecol-speaker-name");
     name.textContent = sp.name;
+    if (sp.pronouns) name.setAttribute("title", sp.pronouns);   // WLD-219: pronouns on the name's hover, never in it
     item.appendChild(name);
     row.appendChild(item);
   }
@@ -801,6 +809,7 @@ export function renderHomeColumn(doc, host, model, { imagePath = null } = {}) {
       canReply: !!model.reader.canReply, onReply: model.reader.onReply ?? null, hrefForCircle: model.reader.hrefForCircle ?? null,
       faceForSpeaker: model.reader.faceForSpeaker ?? null,    // WLD-213: only a host that hands one in; the World page's conversation view hands the page's own face source (WLD-215)
       identityForSpeaker: model.reader.identityForSpeaker ?? null,   // WLD-248: only a host that hands one in (the Site's shared identity form)
+      pronounsForSpeaker: model.reader.pronounsForSpeaker ?? null,   // WLD-219: a resident's pronouns as the host already holds them (a human's ride their own line)
       hostOwnsHeader: model.reader.hostOwnsHeader === true,   // WLD-215: only a view that draws the room's header itself (the conversation column) says so
       hostHoldsPlain: model.blocks.length > 0,                // WLD-216: this column holds the selected conversation's plain transcript, so an old office's plain list stands down to it
       // WLD-216: an office from before POS-1035 answers the room read with its plain list (`reason: "plain"`): that is no failure, so the plain transcript the
@@ -1133,8 +1142,7 @@ export function createHomeColumn({ doc, host, readHome, imagePath = null, reside
   function syncSpeakers(view, force) {
     const row = host.querySelector?.(".wv-homecol-speakers") ?? null;
     if (!row || !Array.isArray(view.speakers)) return;
-    const speakers = view.speakers.filter((s) => s && String(s.handle ?? "").trim())
-      .map((s) => ({ handle: String(s.handle).trim(), name: String(s.name ?? s.handle).trim(), look: String(s.look ?? "") }));   // `look` = what the face is made from (so a picture arriving late redraws it)
+    const speakers = speakerRows(view.speakers);   // `look` = what the face is made from (so a picture arriving late redraws it)
     const sig = JSON.stringify(speakers);
     if (row.__sig === sig && !force) return;
     const held = heldIdentityFocus(doc, row);

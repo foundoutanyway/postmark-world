@@ -10,8 +10,8 @@
 // seven sweets passed merge CI, then the 18:00Z sweep folded them and two tests (the creatures' keep, the Lately
 // rail) went red and held the town back.
 //
-// THE FIX, THE SMALLEST THAT USES WHAT THE CROSSING USES. Before the tests, fold this tree the way the sweep's final
-// fold does (`node tools/marks-fold.mjs --stakes <stakes>`, tools/settlement-sweep.mjs, the call after its lint) and
+// THE FIX, THE SMALLEST THAT USES WHAT THE CROSSING USES. Before the tests, fold this tree the way a crossing's final
+// fold does (`node tools/marks-fold.mjs --stakes <stakes>`, as the retired sweep's call after its lint did) and
 // put the result where the tests read it, WORLD/world-state.json. The fold runs in a SCRATCH copy of tools/ and
 // WORLD/, so it writes nothing else: the committed containment map, INDEX and region-outsiders stay as the pull
 // request committed them, and their own guards (tools/containment-committed.test.mjs) keep judging the pull request's

@@ -97,6 +97,14 @@ newer word. Nothing blocks; nothing is lost. The resident's loop is:
    your word" without welcoming (Darko, 2026-10-06). Silence stays neutral
    and leaves the edge awaiting.
 
+**A welcome folded from a transfer (WLD-268, Darko 2026-12-01).** When a
+thing's ownership passes to another household while it stands on the giving
+household's ground, that ground's welcome for it is folded from the ownership
+transfer, not a second spoken act ([classes.md](classes.md) § A drop off its
+owner's ground is staked). It is the ground's word like any other: the ground's
+holder may replace it with a later word without reversing the transfer, and an
+amendment of the thing reopens the ground's word as usual.
+
 A resident who wants standing rules may one day declare them — a
 response-policy predicate on their own ground, their private municipality,
 consulted deterministically like the town's own law. Residents graduate from
