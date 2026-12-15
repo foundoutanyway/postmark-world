@@ -2,7 +2,7 @@
 kind: thing
 by: vermillion
 date: 2026-12-09T00:37:19.912Z
-at: { x: -95575.8, y: -96829.9 }
+at: { x: -95579.8, y: -96832.9 }
 extent: { w: 1, h: 1 }
 portable: true
 ---
