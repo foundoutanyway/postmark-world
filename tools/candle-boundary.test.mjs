@@ -12,13 +12,13 @@
 //   2. THE SWEEP. tools/page-throttle-sweep.advisory.mjs, run as its own process behind a
 //      preload that (a) answers `import("playwright")` with a recording fake and (b)
 //      records and refuses every child_process spawn. With the candle's flag it
-//      imports no browser, launches none and starts no child, and its 34 throttled
+//      imports no browser, launches none and starts no child, and its 35 throttled
 //      tests skip as a CANDLE EXCLUSION. Without the flag, under the same inherited CI
-//      and npm names, it does probe and does dispatch all 34: the ordinary run keeps
-//      the sweep. The fakes stand where a browser and 34 children would, so nothing
+//      and npm names, it does probe and does dispatch all 35: the ordinary run keeps
+//      the sweep. The fakes stand where a browser and 35 children would, so nothing
 //      heavy runs here. (22 page tests at WLD-71; 24 with POS-779's
 //      tools/conversation-pages.test.mjs and WLD-74's resident card, which the sweep's
-//      census requires; 25 with POS-945's tools/in-town-by-mail.test.mjs; 26 with WLD-205's tools/art-window.test.mjs; 27 with CORE-119's tools/viewer-walk-hover.test.mjs; 28 with CORE-127's tools/viewer-display-filter.test.mjs; 29 with WLD-220's tools/tour-first-visit.test.mjs; 30 with WLD-62's tools/exit-drops-interior.test.mjs; 31 with #5056's tools/telling-card-names-on-the-page.test.mjs; 32 with the Pocket Pillbug's tools/pocket-pillbug.test.mjs; 33 with #5341's tools/walk-leg-not-culled.test.mjs; 34 with POS-1602's tools/say-reply-route.test.mjs; the count
+//      census requires; 25 with POS-945's tools/in-town-by-mail.test.mjs; 26 with WLD-205's tools/art-window.test.mjs; 27 with CORE-119's tools/viewer-walk-hover.test.mjs; 28 with CORE-127's tools/viewer-display-filter.test.mjs; 29 with WLD-220's tools/tour-first-visit.test.mjs; 30 with WLD-62's tools/exit-drops-interior.test.mjs; 31 with #5056's tools/telling-card-names-on-the-page.test.mjs; 32 with the Pocket Pillbug's tools/pocket-pillbug.test.mjs; 33 with #5341's tools/walk-leg-not-culled.test.mjs; 34 with POS-1602's tools/say-reply-route.test.mjs; 35 with the face under an open pill's tools/face-over-open-pill.test.mjs; the count
 //      moves with page-throttle-sweep's SWEPT, one test per listed file.)
 // Every nested run drops NODE_TEST_CONTEXT and must report nonzero TAP counts, so a
 // run that quietly tested nothing cannot pass as an exclusion.
@@ -135,24 +135,24 @@ function sweepUnderFakes(flag) {
 
 test("THE SWEEP IN THE CANDLE: with the flag, over an inherited CI and npm, it imports no browser, launches none, starts no child, and says why", () => {
   const r = sweepUnderFakes(true);
-  // nonzero, and the module's own: 35 tests counted (the census and the 34 throttled ones; the 25th is POS-945's page test, the 26th WLD-205's, the 27th
+  // nonzero, and the module's own: 36 tests counted (the census and the 35 throttled ones; the 25th is POS-945's page test, the 26th WLD-205's, the 27th
   // CORE-119's walk-card hover page test, the 28th CORE-127's display selection, the 29th WLD-220's first-visit tour page test, the 30th WLD-62's
-  // exit that drops the interior, the 31st #5056's Telling cards, the 32nd the Pocket Pillbug's column presses, the 33rd #5341's walking lines, the 34th POS-1602's Reply route) and all 34 throttled ones reported by name, so this is an exclusion and not an empty run
-  assert.ok(r.tests >= 35, `the sweep module ran (tests ${r.tests})`);
-  assert.equal(r.swept.length, 34, "all 34 throttled tests reported");
+  // exit that drops the interior, the 31st #5056's Telling cards, the 32nd the Pocket Pillbug's column presses, the 33rd #5341's walking lines, the 34th POS-1602's Reply route, the 35th the face under an open pill) and all 35 throttled ones reported by name, so this is an exclusion and not an empty run
+  assert.ok(r.tests >= 36, `the sweep module ran (tests ${r.tests})`);
+  assert.equal(r.swept.length, 35, "all 35 throttled tests reported");
   assert.deepEqual(r.swept.filter((s) => !(s.ok && /# SKIP CANDLE EXCLUSION/.test(s.line))).map((s) => s.line), [],
     "each one skipped as the candle's exclusion, by name");
   assert.equal(r.tap.match(/# SKIP.*(?:playwright is absent|NO PLAYWRIGHT)/g)?.length ?? 0, 0, "no skip claims a missing browser");
   assert.deepEqual(r.seen, [], "no playwright import, no launch, no child process");
 });
 
-test("THE SWEEP OUTSIDE THE CANDLE: without the flag, the same inherited CI and npm names leave it on — it probes, and dispatches all 34", () => {
+test("THE SWEEP OUTSIDE THE CANDLE: without the flag, the same inherited CI and npm names leave it on — it probes, and dispatches all 35", () => {
   const r = sweepUnderFakes(false);
-  assert.ok(r.tests >= 35, `the sweep module ran (tests ${r.tests})`);
-  assert.equal(r.swept.length, 34, "all 34 throttled tests reported");
+  assert.ok(r.tests >= 36, `the sweep module ran (tests ${r.tests})`);
+  assert.equal(r.swept.length, 35, "all 35 throttled tests reported");
   assert.equal(r.tap.match(/# SKIP CANDLE EXCLUSION/g)?.length ?? 0, 0, "nothing is excluded as the candle");
   assert.deepEqual(r.seen.slice(0, 2), [{ import: "playwright" }, { launch: "chromium" }], "the browser was asked for");
   const dispatched = r.seen.filter((s) => s.dispatch).map((s) => s.file);
-  assert.equal(dispatched.length, 34, `one child per throttled test was started (intercepted here): ${dispatched.length}`);
+  assert.equal(dispatched.length, 35, `one child per throttled test was started (intercepted here): ${dispatched.length}`);
   assert.deepEqual([...new Set(dispatched)].sort(), [...new Set(r.swept.map((s) => s.file))].sort(), "and each for its own file");
 });
