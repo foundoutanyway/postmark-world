@@ -1,10 +1,18 @@
 #!/usr/bin/env node
 // rehearsal-stakes.mjs — THE STAKE PICTURE THE WORLD ITSELF RECORDS.
 //
-//   node tools/rehearsal-stakes.mjs [--repo <world>] [--out <stakes.json>] [--json]
+//   node tools/rehearsal-stakes.mjs [--repo <world>] [--ref <commit>] [--out <stakes.json>] [--json]
 //
-// WHAT THIS IS FOR, AND WHAT IT IS NOT. `tools/settlement-sweep.mjs` requires
-// `--stakes`, and on the box that file is a TOWN READ: the crossing derives it
+// With `--ref`, the state is read from that commit (`git show <ref>:WORLD/world-state.json`), never from the working tree: the crossing
+// rehearsal passes main as the merge sees it, so the escrow it rehearses is MAIN's committed snapshot and not whatever the pull request's
+// tree says about itself (WLD-234, the takes projection: "main's escrow snapshot in the tree").
+//
+// WHAT THIS IS FOR, AND WHAT IT IS NOT. The crossing rehearsal projects the
+// settlement's takes with these stakes (tools/takes-projection.mjs: escrow is
+// what holds a ✦0 mark in the world) and its harm gate folds the projected tree
+// with them (check 4, escrow), and on the box the
+// settlement's stakes are a TOWN READ (until WLD-234 the World's sweep took them
+// too; it is retired, and the settlement prints): the crossing derives them
 // either from the store (`world2/tools/fold-input-cli.mjs`, whose answer the
 // office reshapes into stake rows) or, on the git path, from
 // `tools/world-stake.mjs --escrow --json` run inside a pinned clone of the town.
@@ -100,6 +108,7 @@
 // harmed anyone at the crossing that produced this state", which is the
 // question a pull request can actually be asked before it merges.
 
+import { execFileSync } from "node:child_process";
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
@@ -128,7 +137,7 @@ export function stakesFromState(state, where = "WORLD/world-state.json") {
   if (!portfolios || typeof portfolios !== "object") {
     refuse(`${where} carries no \`portfolios\` object, so this tree does not record who stakes what. `
       + `The fold writes it on every settlement; a state without it is either pre-portfolio or truncated, `
-      + `and deriving stakes from it would hand the sweep an empty escrow — see this file's header for what `
+      + `and deriving stakes from it would hand the gate an empty escrow — see this file's header for what `
       + `an empty stakes file does to 232 commons publications. Refusing.`);
   }
   const marks = Array.isArray(state.marks) ? state.marks : refuse(`${where} carries no \`marks\` array`);
@@ -206,9 +215,9 @@ export function stakesFromState(state, where = "WORLD/world-state.json") {
   const totalN = rows.reduce((a, r) => a + r.n, 0);
   if (!rows.length || totalN === 0) {
     refuse(`${where} records no escrow at all (${rows.length} row(s), ${totalN} stamp(s)). A stakes file of zero rows is `
-      + `NOT "a quiet town" to the sweep: every settlement-published commons mark reads as unstaked and becomes an `
-      + `unpublish candidate, and the harm gate calls that no harm because the sweep declared it. Refusing rather `
-      + `than rehearsing a crossing that empties the commons.`);
+      + `NOT "a quiet town": every settlement-published commons mark reads as unstaked, which the settlement's rule takes `
+      + `as an unpublish candidate, and a fold over it says nothing true about escrow. Refusing rather than rehearsing a `
+      + `crossing that empties the commons.`);
   }
 
   return { rows, checked: marks.length, marksWithEscrow: derived.size, totalN, balanced };
@@ -226,26 +235,37 @@ export function deriveRehearsalStakes(repo) {
   return stakesFromState(state);
 }
 
+/** The same derivation over the state committed at `ref` (main as the merge sees it, in the rehearsal), read from git, not the working tree. */
+export function deriveRehearsalStakesAt(repo, ref) {
+  let text;
+  try { text = execFileSync("git", ["-C", repo, "show", `${ref}:WORLD/world-state.json`], { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"], maxBuffer: 1 << 30 }); }
+  catch (e) { refuse(`WORLD/world-state.json at ${ref} could not be read (${String(e.stderr ?? e.message).trim().slice(0, 200)}) — no committed fold, so no escrow can be derived from it. Refusing.`); }
+  let state;
+  try { state = JSON.parse(text); }
+  catch (e) { refuse(`WORLD/world-state.json at ${ref} is unreadable: ${e.message}`); }
+  return stakesFromState(state, `${ref}:WORLD/world-state.json`);
+}
+
 function main(argv) {
   const opt = (name, fallback = null) => { const i = argv.indexOf(name); return i >= 0 ? argv[i + 1] : fallback; };
   const repo = resolve(opt("--repo", join(HERE, "..")));
   const out = opt("--out");
   let derived;
   try {
-    derived = deriveRehearsalStakes(repo);
+    derived = opt("--ref") ? deriveRehearsalStakesAt(repo, opt("--ref")) : deriveRehearsalStakes(repo);
   } catch (error) {
     console.error(`rehearsal-stakes: could not derive — ${String(error?.message ?? error)}`);
-    console.error(`${DERIVE_REFUSAL_SENTINEL} ${JSON.stringify({ cause: String(error?.message ?? error), repo })}`);
+    console.error(`${DERIVE_REFUSAL_SENTINEL} ${JSON.stringify({ cause: String(error?.message ?? error), repo, ...(opt("--ref") ? { ref: opt("--ref") } : {}) })}`);
     process.exit(2);
   }
   const text = JSON.stringify(derived.rows, null, 1) + "\n";
   if (out) writeFileSync(resolve(out), text); else if (!argv.includes("--json")) process.stdout.write(text);
   console.error(`rehearsal-stakes: ${derived.rows.length} row(s), ${derived.totalN} stamp(s) across ${derived.marksWithEscrow} mark(s); `
-    + `reconciled against all ${derived.checked} mark(s) in the fold. NOT a town read — the stake picture this tree's own last crossing committed.`);
+    + `reconciled against all ${derived.checked} mark(s) in the fold${opt("--ref") ? ` committed at ${opt("--ref")}` : ""}. NOT a town read — the stake picture ${opt("--ref") ? "that commit's" : "this tree's own"} last crossing committed.`);
   if (argv.includes("--json")) {
     console.log(JSON.stringify({
       rows: derived.rows.length, stamps: derived.totalN, marks_with_escrow: derived.marksWithEscrow,
-      marks_reconciled: derived.checked, source: "WORLD/world-state.json", town_read: false,
+      marks_reconciled: derived.checked, source: opt("--ref") ? `${opt("--ref")}:WORLD/world-state.json` : "WORLD/world-state.json", town_read: false,
       ...(out ? { out: resolve(out) } : {}),
     }, null, 2));
   }

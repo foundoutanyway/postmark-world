@@ -19,7 +19,7 @@ import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
-import { rehearsalPosture, envReads, ALLOWED_TOOL_ENV, WORKFLOW_REL } from "./rehearsal-posture.mjs";
+import { rehearsalPosture, envReads, ALLOWED_TOOL_ENV, ENV_CONSUMERS, WORKFLOW_REL } from "./rehearsal-posture.mjs";
 import { stakesFromState, deriveRehearsalStakes, UNATTRIBUTED_HOLDER } from "./rehearsal-stakes.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -41,7 +41,7 @@ jobs:
   crossing-rehearsal:
     runs-on: ubuntu-latest
     steps:
-      - run: node tools/settlement-sweep.mjs --stakes s.json
+      - run: node tools/harm-gate.mjs --sweep acts.json --stakes s.json
 `;
 
 function fixture(overrides = {}) {
@@ -49,10 +49,10 @@ function fixture(overrides = {}) {
   mkdirSync(join(dir, ".github", "workflows"), { recursive: true });
   mkdirSync(join(dir, "tools"), { recursive: true });
   writeFileSync(join(dir, WORKFLOW_REL), overrides.workflow ?? GOOD_WORKFLOW);
-  writeFileSync(join(dir, "tools", "settlement-sweep.mjs"), overrides.sweep ?? `const a = process.env.BOT_NAME; const b = process.env.BOT_EMAIL;\n`);
   writeFileSync(join(dir, "tools", "harm-gate.mjs"), overrides.gate ?? `// five checks, none of them reads a column\nexport const x = 1;\n`);
   writeFileSync(join(dir, "tools", "marks-fold.mjs"), overrides.fold ?? `export const SNAPSHOT_ENV = "WORLD_SNAPSHOT";\nexport const SNAPSHOT_ROOT_ENV = "WORLD_SNAPSHOT_ROOT";\n`);
   writeFileSync(join(dir, "tools", "snapshot-export.mjs"), overrides.exporter ?? `// writes a tree's marks as a snapshot export; reads nothing of its own\nexport const y = 1;\n`);
+  writeFileSync(join(dir, "tools", "takes-projection.mjs"), overrides.projection ?? `// projects the settlement's takes; reads nothing of its own\nexport const z = 1;\n`);
   return dir;
 }
 
@@ -93,7 +93,7 @@ test("FALSIFIER 4: a push, a tag, a remote or a gh call breaks it — and a comm
   for (const verb of ["git push origin HEAD", "git tag v1", "git remote add x y", "git remote set-url origin x", "gh pr comment 1"]) {
     broke(posture({ workflow: GOOD_WORKFLOW.replace("      - run: node", `      - run: ${verb}\n      - run: node`) }), "verbs");
   }
-  const out = posture({ workflow: GOOD_WORKFLOW.replace("# a rehearsal", "# the sweep never runs git push, and this job must not either") });
+  const out = posture({ workflow: GOOD_WORKFLOW.replace("# a rehearsal", "# the printout is never a git push from this job, and must not become one") });
   assert.equal(out.ok, true, "a verb named in prose is not a verb the job runs");
 });
 
@@ -102,11 +102,15 @@ test("FALSIFIER 5: an env block breaks it", () => {
 });
 
 test("FALSIFIER 6: a new env read in a tool the job runs breaks it", () => {
-  broke(posture({ sweep: `const u = process.env.DATABASE_URL;\n` }), "consumers");
+  broke(posture({ gate: `const u = process.env.DATABASE_URL;\n` }), "consumers");
   broke(posture({ gate: `const u = process.env["WORLD2_DSN"];\n` }), "consumers");
-  // the two the sweep already reads are named, deliberately, and stay quiet
-  assert.equal(posture({ sweep: `process.env.BOT_NAME; process.env.BOT_EMAIL;\n` }).ok, true);
-  assert.deepEqual(ALLOWED_TOOL_ENV, ["BOT_EMAIL", "BOT_NAME", "HARM_GATE_MASS_TAKE_OK", "WORLD_SNAPSHOT", "WORLD_SNAPSHOT_ROOT"]);
+  broke(posture({ exporter: `const u = process.env.DATABASE_URL;\n` }), "consumers");
+  broke(posture({ projection: `const u = process.env.DATABASE_URL;\n` }), "consumers");
+  // the keeper's receipt the gate reads is named, deliberately, and stays quiet
+  assert.equal(posture({ gate: `const ok = process.env.HARM_GATE_MASS_TAKE_OK;\n` }).ok, true);
+  // WLD-234: the settlement sweep is retired and the job runs no publisher, so its git-identity keys (BOT_NAME, BOT_EMAIL) left this list
+  assert.deepEqual(ALLOWED_TOOL_ENV, ["HARM_GATE_MASS_TAKE_OK", "WORLD_SNAPSHOT", "WORLD_SNAPSHOT_ROOT"]);
+  assert.deepEqual(ENV_CONSUMERS, ["tools/harm-gate.mjs", "tools/marks-fold.mjs", "tools/snapshot-export.mjs", "tools/takes-projection.mjs"], "the tools the job runs, the takes projection among them, and no sweep");
   // the seam both tools load the marks through is read too (Wright's review of world#165),
   // and a switch it names by constant counts as a read
   broke(posture({ fold: `export const STORE_ENV = "WORLD2_PG_URL";\nconst u = env[STORE_ENV];\n` }), "consumers");
@@ -228,28 +232,35 @@ test("[pin] the rehearsal's stakes derive from this tree's own fold", () => {
   const state = JSON.parse(readFileSync(join(ROOT, "WORLD", "world-state.json"), "utf8"));
   assert.equal(out.checked, state.marks.length, "every mark in the fold was looked at");
   assert.equal(out.totalN, state.marks.reduce((a, m) => a + (Number(m.stamps) || 0), 0),
-    "the escrow the sweep would read equals the escrow this tree records");
+    "the escrow the gate reads equals the escrow this tree records");
 });
 
 test("[pin] the workflow the posture guards is the one the repository actually has", () => {
   const yaml = readFileSync(join(ROOT, WORKFLOW_REL), "utf8");
   assert.match(yaml, /^name: crossing rehearsal$/m, "the check's name is what a reader looks for on the pull request");
   assert.match(yaml, /tools\/rehearsal-stakes\.mjs/, "the job derives its stakes rather than taking an empty file");
-  assert.match(yaml, /tools\/settlement-sweep\.mjs/, "the job runs the real sweep");
   assert.match(yaml, /tools\/harm-gate\.mjs/, "the job runs the real gate");
   assert.match(yaml, /tools\/rehearsal-posture\.mjs/, "the job asserts its own posture before it runs the tree's code");
-  // POS-421: the box crosses from the store, so the job crosses no git sketchbook. It clears every
-  // draft ref BEFORE the sweep (fetch-depth: 0 brings them all), fetches none, and gates the swept
-  // tree as a snapshot pair whose before-side is the merge's first parent, never the event's sha.
+  // WLD-234 (POS-365/a "Printout only"): the settlement's road is the notary's printout, and the World's sweep is retired. Until
+  // 2026-12-15 this pin held that the job ran the sweep after clearing every draft ref; now it holds that the job runs NO sweep (and no
+  // other publisher), projects the settlement's takes over the merged tree at main's escrow (Wright, 2026-12-15: "the pre-merge coverage
+  // stays"), and gates the projected tree against those acts as a snapshot pair whose before-side is the merge's first parent, never the
+  // event's sha. An empty declared acts file in place of the projection is exactly the bypass this pin and takes-projection.test.mjs red.
   const run = yaml.split(/\r?\n/).filter((l) => !/^\s*#/.test(l)).join("\n");
-  const clear = run.indexOf("git update-ref --stdin");
-  const sweep = run.indexOf("node tools/settlement-sweep.mjs");
-  assert.ok(clear > 0 && clear < sweep, "every draft ref is cleared before the sweep runs");
-  assert.doesNotMatch(run, /git fetch[^\n]*draft/, "no step fetches the git sketchbooks");
-  assert.doesNotMatch(run, /rehearsal-baseline/, "the POS-371 baseline left with the sketchbooks");
+  assert.doesNotMatch(run, /settlement-sweep|settlement-isolate/, "the job runs no sweep");
+  assert.doesNotMatch(run, /git\s+(commit|rebase|checkout -B|update-ref)/, "and nothing in it writes a ref or a commit");
   assert.match(run, /main_now=\$\(git rev-parse HEAD\^1\)/, "main is the merge's first parent");
+  assert.match(run, /node tools\/rehearsal-stakes\.mjs --ref "\$\(cat "\$RUNNER_TEMP\/main-now"\)"/, "the escrow is main's committed snapshot, never the pull request's own copy");
+  assert.doesNotMatch(run, /"published":\[\]/, "no hand-written empty acts stand in for the projection");
+  const projection = run.indexOf("node tools/takes-projection.mjs");
   const exports = run.indexOf("node tools/snapshot-export.mjs");
-  assert.ok(exports > sweep, "the pair is exported after the sweep has committed");
+  const gate = run.indexOf("node tools/harm-gate.mjs");
+  assert.ok(projection > 0 && projection < gate, "the settlement's takes are projected before the gate runs");
+  assert.match(run, /takes-projection\.mjs[^\n]*--acts-out "\$RUNNER_TEMP\/acts\.json"[^\n]*--after-out "\$RUNNER_TEMP\/after\.json"/, "the projection writes the acts and the projected tree");
+  assert.ok(exports > 0 && exports < gate, "the before-side is exported before the gate judges the pair");
+  assert.doesNotMatch(run, /snapshot-export\.mjs[^\n]*--out "\$RUNNER_TEMP\/after\.json"/, "the after-side is the projected tree, never a second export of the unprojected one");
+  assert.match(run, /--snapshot-after "\$RUNNER_TEMP\/after\.json"/, "the gate judges the projected tree");
+  assert.match(run, /--sweep "\$RUNNER_TEMP\/acts\.json"/, "against the projected acts");
   assert.match(run, /--snapshot-before[\s\S]*--snapshot-after/, "the gate judges the snapshot pair");
   assert.doesNotMatch(run, /--base\b/, "the gate's base is the before-export's commit, never the event's sha");
 });
