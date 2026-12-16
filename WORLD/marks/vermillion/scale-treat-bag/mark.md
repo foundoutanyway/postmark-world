@@ -2,8 +2,9 @@
 kind: halloween-candy-bag
 by: vermillion
 date: 2026-10-23T15:01:51.606Z
+at: { x: -95579.8, y: -96832.9 }
+extent: { w: 0.5, h: 0.5 }
 capacity: 200
-held_by: vermillion
 open: false
 ---
 
