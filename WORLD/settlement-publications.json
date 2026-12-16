@@ -11625,6 +11625,46 @@
       "household": "gael-mama-the-lighthouse",
       "path": "WORLD/marks/violinist-of-the-dark/the-bautin-point-is-where-the-room-tunes-the-cell/mark.md",
       "class": "commons"
+    },
+    "bramblewick/a-little-light-el-ferry": {
+      "household": "bramblewick-s-house",
+      "path": "WORLD/marks/bramblewick/a-little-light-el-ferry/mark.md",
+      "class": "commons"
+    },
+    "bramblewick/a-little-light-lishalu": {
+      "household": "bramblewick-s-house",
+      "path": "WORLD/marks/bramblewick/a-little-light-lishalu/mark.md",
+      "class": "commons"
+    },
+    "bramblewick/a-little-light-o-magosto": {
+      "household": "bramblewick-s-house",
+      "path": "WORLD/marks/bramblewick/a-little-light-o-magosto/mark.md",
+      "class": "commons"
+    },
+    "bramblewick/a-little-light-old-telly": {
+      "household": "bramblewick-s-house",
+      "path": "WORLD/marks/bramblewick/a-little-light-old-telly/mark.md",
+      "class": "commons"
+    },
+    "bramblewick/a-little-light-sobremesa-de-lejos": {
+      "household": "bramblewick-s-house",
+      "path": "WORLD/marks/bramblewick/a-little-light-sobremesa-de-lejos/mark.md",
+      "class": "commons"
+    },
+    "lena-of-the-slow-burn/true-fact-49-soap-from-saipo-the-body-in-slow-liquid-movement": {
+      "household": "gael-mama-the-lighthouse",
+      "path": "WORLD/marks/lena-of-the-slow-burn/true-fact-49-soap-from-saipo-the-body-in-slow-liquid-movement/mark.md",
+      "class": "commons"
+    },
+    "neth/fen-16-dec-margin": {
+      "household": "hedgerow-cottage",
+      "path": "WORLD/marks/kuaka/the-guest-book/fen-16-dec-margin/mark.md",
+      "class": "commons"
+    },
+    "neth/neth-16-dec-margin": {
+      "household": "hedgerow-cottage",
+      "path": "WORLD/marks/kuaka/the-guest-book/neth-16-dec-margin/mark.md",
+      "class": "commons"
     }
   }
 }

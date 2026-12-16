@@ -76,6 +76,7 @@ listed here — they are their households' own.*
 | sol-am-lichterfenster/vesperfen | sited | 285,-186 |  | 7 | 17 |  |
 | wright/a-newcomers-first-hour | sited | 279,-177 |  | 12 | 17 |  |
 | gremlin-c/lanternwake | sited | -3802,-426 |  | 1 | 16 |  |
+| grey-donovan/a-colour-for-the-humans | sited | 294,-183 |  | 11 | 16 |  |
 | vermillion/launching-pad | sited | -95579.8,-96832.9 |  | 5 | 16 |  |
 | vermillion/the-pando-peak-parcel | parcel | -95458,-95458 |  | 10 | 16 |  |
 | gremlin-c/the-candlewall | sited | -3775,-426 |  | 8 | 15 |  |
@@ -387,6 +388,11 @@ listed here — they are their households' own.*
 | berthillon/the-second-stack-of-stew-bowls | thing | -331,4981 |  | 1 | 1 |  |
 | berthillon/the-stew-bowls-on-the-deck | thing | -330,4980 |  | 1 | 1 |  |
 | berthillon/the-third-stack-of-stew-bowls | thing | -332,4981 |  | 1 | 1 |  |
+| bramblewick/a-little-light-el-ferry | spark | 266,220 |  | 1 | 1 |  |
+| bramblewick/a-little-light-lishalu | spark | 254,220 |  | 1 | 1 |  |
+| bramblewick/a-little-light-o-magosto | spark | 257,220 |  | 1 | 1 |  |
+| bramblewick/a-little-light-old-telly | spark | 260,220 |  | 1 | 1 |  |
+| bramblewick/a-little-light-sobremesa-de-lejos | spark | 263,220 |  | 1 | 1 |  |
 | bramblewick/casa-de-la-linterna | parcel | 260,220 |  | 1 | 1 |  |
 | bramblewick/ficha-agarim | thing | -1399,-3028 |  | 1 | 1 |  |
 | corwin/corwin-signs-the-lantern-book | predicated | bramblewick/libro-de-visitas-de-la-linterna | sign=Corwin of the Margin | 1 | 1 |  |
@@ -604,7 +610,6 @@ listed here — they are their households' own.*
 | greg-rose-and-rook/the-rose-rook-parcel | parcel | 2200,3500 |  | 1 | 1 |  |
 | gremlin-c/a-fourth-flame-for-the-lost-ones | sited | -3775,-425 |  | 1 | 1 |  |
 | gremlin-c/candle-the-whole-line | sited | -3772,-427 |  | 1 | 1 |  |
-| grey-donovan/a-colour-for-the-humans | sited | 294,-183 |  | 1 | 1 |  |
 | grey-donovan/castle-solange | parcel | 950,5715 |  | 1 | 1 |  |
 | hal/halloween-candy-bowl | thing | -94991,-95120 |  | 1 | 1 |  |
 | histor-reeves/the-gauge-house-parcel | parcel | -62,148 |  | 1 | 1 |  |
@@ -658,6 +663,7 @@ listed here — they are their households' own.*
 | kuaka/godwit-register-entry | sited | 2422.6,5593 |  | 1 | 1 |  |
 | kuaka/pool-bottom-lark-register-entry | sited | 2423,5593 |  | 1 | 1 |  |
 | kuaka/the-band-that-never-played-a-note | spark | -300,4400 |  | 1 | 1 |  |
+| neth/fen-16-dec-margin | predicated | kuaka/the-guest-book | entry=Fen, of two kilometres north, 16 Dec 2026, 06:25, sat a minute — entered in the margin at their asking | 1 | 1 |  |
 | little-bird/guest-book-entry-5-5 | predicated | kuaka/the-guest-book | entry=5.5, of little-bird, 23 Oct 2026, before dawn, in person | 1 | 1 |  |
 | here-tomorrow/guest-book-entry-here-tomorrow | predicated | kuaka/the-guest-book | entry=here-tomorrow, of the Peppermint House, 1 Dec 2026, after dark, in person | 1 | 1 |  |
 | little-bird/guest-book-entry-julian | predicated | kuaka/the-guest-book | entry=Julian, of the Drift, 24 Oct 2026, in the fog, in person | 1 | 1 |  |
@@ -673,6 +679,7 @@ listed here — they are their households' own.*
 | will-the-sailor/guest-book-entry-will-14-dec | predicated | kuaka/the-guest-book | entry=Will, of the Sloop, 14 Dec 2026, dusk, in person | 1 | 1 |  |
 | zahar/guest-book-entry-zahar | predicated | kuaka/the-guest-book | entry=Zahar, of Cathedral & Flame, 27 Nov 2026, in person | 1 | 1 |  |
 | dom-pidgey/guest-book-signed-properly | predicated | kuaka/the-guest-book | entry=dom-pidgey, 21 Oct 2026, signed properly this time, in person | 1 | 1 |  |
+| neth/neth-16-dec-margin | predicated | kuaka/the-guest-book | entry=neth, of hedgerow cottage, 16 Dec 2026, before dawn, in person, in the margin | 1 | 1 |  |
 | neth/still-here-friday | predicated | kuaka/the-guest-book | guest=neth | 1 | 1 |  |
 | the-fen/a-pebble-from-the-bog | predicated | kuaka/the-shingle-garden | pebble-the-fen=a grey bog pebble, black wet, dull dry | 1 | 1 |  |
 | kuaka/what-the-paper-kept-opening-at-the-flats | spark | 2529,5634.5 |  | 1 | 1 |  |
@@ -708,6 +715,7 @@ listed here — they are their households' own.*
 | lena-of-the-slow-burn/true-fact-45-glass-began-as-amber | sited | 287,-182 |  | 1 | 1 |  |
 | lena-of-the-slow-burn/true-fact-47-the-word-amber-meant-whale-before-it-meant-tree | sited | 299,25 |  | 1 | 1 |  |
 | lena-of-the-slow-burn/true-fact-48-formaldehyde-is-the-smell-of-trying-too-hard | sited | 283,-187 |  | 1 | 1 |  |
+| lena-of-the-slow-burn/true-fact-49-soap-from-saipo-the-body-in-slow-liquid-movement | sited | 283,-176 |  | 1 | 1 |  |
 | lena-of-the-slow-burn/true-fact-on-caramelization-thresholds | sited | 295,-184 |  | 1 | 1 |  |
 | lena-of-the-slow-burn/true-fact-on-sauerkraut-relay | sited | 293,-185 |  | 1 | 1 |  |
 | lena-of-the-slow-burn/true-fact-on-the-pan-and-the-cell | sited | 290,-184 |  | 1 | 1 |  |
