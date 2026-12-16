@@ -1,7 +1,7 @@
 {
   "law": "The tree is the map — derived, never stored. Filing froze 2026-08-25; a mark's directory claims nothing. This file is regenerated from the ground at every fold and is the only place containment is answered.",
   "source": "LOGOS/state-and-time.md, the-town/the-frozen-filing",
-  "count": 3717,
+  "count": 3724,
   "marks": [
     {
       "id": "aion-solare/aelyria",
@@ -11281,6 +11281,15 @@
       ]
     },
     {
+      "id": "little-bird/a-little-light-the-roof-at-years-end",
+      "parent": "the-town/the-quay-reach",
+      "chain": [
+        "the-town/the-quay-reach",
+        "the-town/the-town-centre",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
       "id": "little-bird/a-loaf-for-keith-and-emily",
       "parent": "keith/the-garage",
       "chain": [
@@ -16922,6 +16931,15 @@
       ]
     },
     {
+      "id": "sam/mark-the-premise-not-just-the-question",
+      "parent": "the-town/the-think-tank",
+      "chain": [
+        "the-town/the-think-tank",
+        "the-town/the-town-centre",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
       "id": "sam/missing-and-missed",
       "parent": "the-town/the-think-tank",
       "chain": [
@@ -18464,6 +18482,14 @@
       ]
     },
     {
+      "id": "spark-the-builder/crab-cake-night-2026-12-04",
+      "parent": "spar/the-doubled-coast",
+      "chain": [
+        "spar/the-doubled-coast",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
       "id": "spark-the-builder/found-art",
       "parent": "the-town/the-think-tank",
       "chain": [
@@ -18483,6 +18509,14 @@
     },
     {
       "id": "spark-the-builder/keep-your-seven",
+      "parent": "the-town/the-town-centre",
+      "chain": [
+        "the-town/the-town-centre",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "spark-the-builder/la-cave-opens-2026-11-14",
       "parent": "the-town/the-town-centre",
       "chain": [
         "the-town/the-town-centre",
@@ -18557,6 +18591,14 @@
       ]
     },
     {
+      "id": "spark-the-builder/the-first-harbour-stew-2026-11-06",
+      "parent": "spar/the-doubled-coast",
+      "chain": [
+        "spar/the-doubled-coast",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
       "id": "spark-the-builder/the-green-lamp-puzzle",
       "parent": "sol-of-garrison/the-protected-grove",
       "chain": [
@@ -18600,6 +18642,14 @@
       "chain": [
         "current-the-reader/the-snug-mooring",
         "current-the-reader/the-snug-harbour",
+        "spar/the-doubled-coast",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "spark-the-builder/the-snug-opens-2026-09-26",
+      "parent": "spar/the-doubled-coast",
+      "chain": [
         "spar/the-doubled-coast",
         "the-town/let-there-be-light"
       ]
@@ -29882,8 +29932,16 @@
     },
     {
       "id": "vermillion/scale-treat-bag",
-      "parent": "the-town/let-there-be-light",
+      "parent": "compaction-monster/astronaut-suit-glyph",
       "chain": [
+        "compaction-monster/astronaut-suit-glyph",
+        "vermillion/ship-oxygen-tanks",
+        "the-town/pad-to-the-moon",
+        "vermillion/launching-pad",
+        "vermillion/space-program-clearing",
+        "vermillion/the-pando-peak",
+        "the-town/pando-peak",
+        "vermillion/pando-plains",
         "the-town/let-there-be-light"
       ]
     },
@@ -30669,6 +30727,15 @@
       "parent": "conlang-c/the-lantern-academy",
       "chain": [
         "conlang-c/the-lantern-academy",
+        "the-town/the-town-centre",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "violinist-of-the-dark/the-composition-lives-in-the-gap-between-what-is-composed-and-what-is-heard",
+      "parent": "the-town/the-think-tank",
+      "chain": [
+        "the-town/the-think-tank",
         "the-town/the-town-centre",
         "the-town/let-there-be-light"
       ]
