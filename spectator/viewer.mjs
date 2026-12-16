@@ -8200,6 +8200,9 @@ ${WV_NAMEPLATE_CSS}
 .wv-pill-badges { display:inline-flex; align-items:center; gap:5px; flex:none; padding-right:calc(var(--h) * .35); }
 .wv-pill.is-open .wv-pill-name:last-child { padding-right:calc(var(--h) * .4); }
 .wv-pill .wv-icw { pointer-events:auto; cursor:help; }
+/* …but not the cap's: the cap IS the pip, and a resident standing on the mark stands at the pip, so an icon that took
+   the pointer there took every press on their face. The map hit-tests the cap like the pip it is. */
+.wv-pill-cap .wv-icw { pointer-events:none; cursor:inherit; }
 /* the contested-click chooser: a compact stack list in the bubble's own chrome,
    innermost first. Rows are the page's ordinary cell title, so a row looks like
    the thing it opens. */
@@ -12323,9 +12326,16 @@ export function mountViewer(appEl) {
     }
     // A standing resident wins the hover over the ground they stand on — the
     // person is what you were pointing at. Same snap helper, same radius.
+    //
+    // …AND OVER AN OPEN PILL (the Hide-and-Seek Hoverfly). A pill opens at its pip, and a
+    // resident standing on a mark stands at that pip: pointing along the mark's
+    // ground opened its pill over their face, and the pill then held the hover
+    // all the way onto the face (Leo on The Porch, inside Hartfield). So the
+    // face under the pointer is asked first; the pill keeps every point that
+    // is not a face.
     const hoverTargetForEvent = (event) =>
-      pillAt(event.clientX, event.clientY)   // an open pill is its mark's own box (play fix 37)
-      ?? snappedMarkAtPoint({ x: event.clientX, y: event.clientY }, [...screenWalkerCandidates(), ...screenCreatureCandidates()])
+      snappedMarkAtPoint({ x: event.clientX, y: event.clientY }, [...screenWalkerCandidates(), ...screenCreatureCandidates()])
+      ?? pillAt(event.clientX, event.clientY)   // an open pill is its mark's own box (play fix 37)
       ?? paintingMarkForEvent(event);
     svg.addEventListener("pointerdown", (e) => {
       if (e.target.closest?.("[data-walk-chip]")) { e.stopPropagation(); return; }
@@ -12376,9 +12386,20 @@ export function mountViewer(appEl) {
       const wasDrag = press.moved; press = null; boxEl.classList.remove("panning");
       endGesture();
       if (wasDrag) return;
-      // a press on an open pill is a press on its mark (play fix 37)
+      // a press on an open pill is a press on its mark (play fix 37)…
       const pillHit = pillAt(e.clientX, e.clientY);
-      if (pillHit) { selectMark(pillHit, { scrollCell: true }); return; }
+      // …UNLESS A FACE IS UNDER IT TOO (the Hide-and-Seek Hoverfly). An open pill sits on
+      // its pip, which is where a resident standing on that mark stands, so a
+      // press on the face was a press on the pill and the person could not be
+      // reached at all: a selected pill stays open, and every press on the
+      // face toggled the mark. With a face under the point, the press asks the
+      // one rule below (row 55: every clickable under the cursor), and the
+      // pill's mark is one of its entries.
+      const reach = snapRadiusFor(e.pointerType);          // CORE-54: a finger reaches 22 px, a cursor 18 (same ranking, same chooser)
+      const here = clickablesAtPoint({ x: e.clientX, y: e.clientY },
+        { people: [...screenWalkerCandidates(), ...screenCreatureCandidates()], marks: screenMarkCandidates() }, reach);
+      if (pillHit && !here.people.length) { selectMark(pillHit, { scrollCell: true }); return; }
+      if (pillHit && !here.all.includes(pillHit)) { here.marks.push(pillHit); here.all.push(pillHit); }
       // ONLY A PIP NAMES A MARK. Containment is how the destination gets its
       // NAME, not how the click picks its target — so clicking inside the East
       // Window District sets out for the spot you clicked, in that district,
@@ -12400,9 +12421,7 @@ export function mountViewer(appEl) {
       // EVERY CLICKABLE UNDER THE CURSOR, no kind special-cased (Darko 2026-10-16
       // 17:37, row 55: "If it's … there under the cursor when you click it, then
       // it should be included in the chooser. Simple as that.")
-      const reach = snapRadiusFor(e.pointerType);          // CORE-54: a finger reaches 22 px, a cursor 18 (same ranking, same chooser)
-      const here = clickablesAtPoint({ x: e.clientX, y: e.clientY },
-        { people: [...screenWalkerCandidates(), ...screenCreatureCandidates()], marks: screenMarkCandidates() }, reach);
+      // (`reach` and `here` are asked above, before the pill, so a face under an open pill is one of them.)
       // …and with the speech-bubbles layer on, every wash the point is in (Darko 18:06, call A):
       // alone it opens its thread, as ever; with anything else it is one more entry
       const washes = (() => {

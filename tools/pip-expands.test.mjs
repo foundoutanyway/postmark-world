@@ -47,7 +47,11 @@ test("[pin] one family of states: selected wears the same pill, ringed; selected
 
 test("[pin] the map keeps the pointer: an open pill is its mark's box for the hover and the press; only its icons take the pointer", () => {
   assert.match(SOURCE, /pillAt\(event\.clientX, event\.clientY\)   \/\/ an open pill is its mark's own box/);
-  assert.match(SOURCE, /const pillHit = pillAt\(e\.clientX, e\.clientY\);\s*if \(pillHit\) \{ selectMark\(pillHit, \{ scrollCell: true \}\); return; \}/);
+  // CHANGED for the Hide-and-Seek Hoverfly (tools/face-over-open-pill.test.mjs): a press on an open pill is a press on its mark
+  // unless a face is under it too; then the pill's mark is one entry of the chooser
+  assert.match(SOURCE, /const pillHit = pillAt\(e\.clientX, e\.clientY\);[\s\S]{0,1200}?if \(pillHit && !here\.people\.length\) \{ selectMark\(pillHit, \{ scrollCell: true \}\); return; \}/);
   assert.match(SOURCE, /\.wv-pill \{[^}]*pointer-events:none;/, "a drag that starts on a pill still pans");
   assert.match(SOURCE, /\.wv-pill \.wv-icw \{ pointer-events:auto; cursor:help; \}/, "its icons say what they mean");
+  // …except the cap's: the cap is the pip, where a resident standing on the mark stands (the Hide-and-Seek Hoverfly)
+  assert.match(SOURCE, /\.wv-pill-cap \.wv-icw \{ pointer-events:none; cursor:inherit; \}/);
 });

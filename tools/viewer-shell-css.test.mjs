@@ -136,8 +136,13 @@ import { MARK_ICON_CSS } from "../spectator/mark-icons.mjs";
 // "Amber stays the market default" -> "The market's gold stays the default" (+5). Net +816 (119334 -> 120150); nothing else moved. Measured by a separate
 // one-off route (/var/tmp/pos-1380/measure-style.mjs: each tree's own mountViewer under a stub DOM, the two foreign interpolations masked, hashed), which
 // reproduced 1f2ffdcd…/119334 on main 140c1981 itself; a line diff of the two masked texts is exactly those changes.
-const PINNED_MASKED_STYLE_SHA256 = "791e6713f9c51839236f89086c68e84cae57ec315f484fa968e4077a9d087e79";
-const PINNED_MASKED_STYLE_BYTES = 120150;
+// RE-PINNED FOR THE FACE UNDER AN OPEN PILL (lovelyloro, tools/face-over-open-pill.test.mjs), knowingly, an INTENDED change to STYLE over
+// main 05d2f0dd's 120150 (791e6713…): one rule added after `.wv-pill .wv-icw`, `.wv-pill-cap .wv-icw { pointer-events:none; cursor:inherit; }`
+// (62 bytes with its newline), and its 2-line comment above it (223 bytes): the cap is the pip, so its icon stands down for a resident standing there.
+// Net +285 (120150 -> 120435); nothing else moved. Measured by a separate one-off route (each tree's own mountViewer under a stub DOM, the two
+// foreign interpolations masked, hashed), which reproduced 791e6713…/120150 on main 05d2f0dd itself.
+const PINNED_MASKED_STYLE_SHA256 = "53d7fcebd045ed81666d5ad2bda384230b0e26104bb26ec12ce7108aacfdc346";
+const PINNED_MASKED_STYLE_BYTES = 120435;
 
 const HOME_TOKEN = "\u0000HOME_COLUMN_CSS\u0000";
 const ICON_TOKEN = "\u0000MARK_ICON_CSS\u0000";
