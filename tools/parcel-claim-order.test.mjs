@@ -50,7 +50,7 @@ import {
   compareClaimOrder, parcelsInClaimOrder, candidatesInClaimOrder, refuseStaleHouseholds,
   PARCEL_CLAIM_CAP, PARCEL_CAP_LAW_DATE, PARCEL_CAP_EXCEPTIONS, ONE_PARCEL_PER_HANDLE_EXCEPTIONS,
 } from "./marks-fold.mjs";
-import { settlementSweep } from "./settlement-sweep.mjs";
+// WLD-234: the sweep this file once drove is retired; this file whole, its sweep-driven tests included, is kept at _archived/tools/parcel-claim-order.test.mjs
 import { withTool } from "./engine-files.mjs";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
@@ -384,57 +384,6 @@ test("F10b · THE CAN-FAIL CONTROL — the equality rule this lane shipped refus
   assert.equal(asShipped({ town_sha: A }, B), "REFUSED",
     "the shipped rule refused the crossing after a quiet one — if this passes, F10 asserts nothing");
   assert.equal(asShipped({}, B), "REFUSED", "and refused the documented bypass, which was the second blocker");
-});
-
-test("F11 · a crossing whose registry NOBODY verified refuses; one that was verified crosses", (t) => {
-  const repo = mkdtempSync(join(tmpdir(), "postmark-registry-freshness-"));
-  t.after(() => rmSync(repo, { recursive: true, force: true }));
-  const stakesPath = join(repo, "stakes.json");
-
-  const git = (...a) => execFileSync("git", ["-C", repo, ...a], { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] });
-  const put = (p, text) => { mkdirSync(dirname(join(repo, p)), { recursive: true }); writeFileSync(join(repo, p), text); };
-  const commit = (m) => {
-    execFileSync(process.execPath, [join(repo, "tools", "marks-fold.mjs")], { cwd: repo });
-    git("add", "-A");
-    git("-c", "user.name=fixture", "-c", "user.email=f@test.invalid", "commit", "-q", "-m", m);
-  };
-
-  mkdirSync(join(repo, "tools"), { recursive: true });
-  for (const file of withTool("mark-lint.mjs")) cpSync(join(HERE, file), join(repo, "tools", file));
-  put("WORLD/skeleton.json", JSON.stringify({ features: [], physics_registry: {} }, null, 2));
-  put("WORLD/marks/let-there-be-light/mark.md",
-    "---\nkind: sited\nby: the-town\ntier: constitution\nat: { x: 0, y: 0 }\nextent: { w: 320000, h: 320000 }\ndate: 2026-07-01\n---\n\nthe frame\n");
-  writeFileSync(stakesPath, JSON.stringify([]));
-
-  const DERIVED_FROM = "c".repeat(40);
-  const PINNED_NOW = "d".repeat(40);   // a later crossing, a different town sha
-
-  // ── the ordinary crossing: verified now, file stamped from an EARLIER town ──
-  put("WORLD/households.json", `${JSON.stringify({ town_sha: DERIVED_FROM, households: {}, logins: {} }, null, 2)}
-`);
-  git("init", "-q", "-b", "main");
-  commit("canon");
-  assert.ok(settlementSweep({ repo, stakesPath, registryVerification: { verifiedAt: PINNED_NOW } }),
-    "the crossing after a quiet one must cross — the registry was checked, it simply had not changed");
-
-  // ── the bypass: nothing verified it, and a person said so ──────────────────
-  assert.ok(settlementSweep({ repo, stakesPath, registryVerification: { unverified: "SETTLEMENT_REGISTRY=0" } }),
-    "a declared bypass is never a refusal");
-
-  // ── the incident: a registry the export has never written, claimed verified ─
-  put("WORLD/households.json", `${JSON.stringify({ households: {}, logins: {} }, null, 2)}
-`);
-  git("add", "-A");
-  git("-c", "user.name=fixture", "-c", "user.email=f@test.invalid", "commit", "-q", "-m", "the 2026-08-07 shape");
-  assert.throws(
-    () => settlementSweep({ repo, stakesPath, registryVerification: { verifiedAt: PINNED_NOW } }),
-    /NO town_sha/,
-    "a verified claim over a file the export never wrote cannot be true, and folding on it is the incident",
-  );
-
-  // ── and unarmed, the same file crosses, because that is today's contract ───
-  assert.ok(settlementSweep({ repo, stakesPath }),
-    "no statement means no crossing context — hand runs and the isolation pass are unaffected");
 });
 
 test("F13 · Mari's parcel stands by the founder's word; the founder's household's NEXT claim is still refused", () => {

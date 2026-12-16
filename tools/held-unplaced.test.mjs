@@ -1,8 +1,9 @@
 // held-unplaced.test.mjs — POS-688 (Darko, 2026-10-18 20:58): a held thing is
 // PUBLISHED BUT UNPLACED. The settlement prints it with `held_by: <holder>` and
 // no `at`/`extent`; a drop prints a fresh `at`. This file holds the world's half:
-// the lint reads the printout, the fold carries it, the sweep lets a hand-off land
-// and never unpublishes a held thing, and the harm gate reads it as no harm.
+// the lint reads the printout, the fold carries it, a hand-off is a hold-only
+// change, a held thing is never an unpublish candidate, and the harm gate reads it
+// as no harm.
 //
 // ── THE CAN-FAIL FLIPS ─────────────────────────────────────────────────────
 //   the lint's sited rule asked of a held thing   → 1 reds (needs at/extent)
@@ -12,7 +13,6 @@
 //   the fold dropping held_by                     → 4 reds
 //   unpublishVerdict ignoring `held`              → 5 reds
 //   holdOnlyChange counting the body              → 6 reds
-//   positionedInside listing an unplaced child    → 7 reds
 
 import { test, after } from "node:test";
 import assert from "node:assert/strict";
@@ -25,7 +25,7 @@ import { HELD_BY, heldBy, isHeld, holdOnlyChange, OWNED_BY, ownedBy } from "./ma
 import { standingHouseholdOf } from "./mark-standing.mjs";
 import { unpublishVerdict } from "./unpublish-verdict.mjs";
 import { judge } from "./harm-gate.mjs";
-import { positionedInside } from "./settlement-sweep.mjs";
+// WLD-234: the sweep this file once drove is retired; this file whole, its sweep-driven tests included, is kept at _archived/tools/held-unplaced.test.mjs
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const REPO_SRC = join(HERE, "..");
@@ -165,19 +165,6 @@ test("6. a hand-off is a hold-only change: into hands, out of hands, hand to han
   assert.equal(holdOnlyChange(placed, { ...inHands, body: "A cone, eaten." }), false, "new words are new work");
   assert.equal(holdOnlyChange(inHands, inHands), false, "no hand moved");
   assert.equal(holdOnlyChange(null, inHands), false, "a new mark is a publication");
-});
-
-test("7. a thing that frames marks filed inside it is found (its hand-off waits, by name)", () => {
-  const repo = scratch("framed-");
-  const g = (...a) => execFileSync("git", ["-C", repo, ...a], { encoding: "utf8" });
-  g("init", "-q"); g("config", "user.email", "t@t"); g("config", "user.name", "t");
-  const put = (rel, text) => { mkdirSync(join(repo, dirname(rel)), { recursive: true }); writeFileSync(join(repo, rel), text); };
-  put("WORLD/marks/sable/a-box/mark.md", "---\nkind: thing\nby: sable\ndate: 2026-10-01\nat: { x: 1, y: 1 }\nextent: { w: 1, h: 1 }\n---\n\nA box.\n");
-  put("WORLD/marks/sable/a-box/a-boat/mark.md", "---\nkind: thing\nby: sable\ndate: 2026-10-01\nat: { x: 0, y: 0 }\nextent: { w: 0.2, h: 0.1 }\n---\n\nA paper boat.\n");
-  put("WORLD/marks/sable/a-box/its-log/mark.md", "---\nkind: predicate\nby: sable\ndate: 2026-10-01\nslot: log\nvalue: kept\n---\n\nA log.\n");
-  g("add", "-A"); g("commit", "-qm", "fixture");
-  assert.deepEqual(positionedInside(repo, "HEAD", "WORLD/marks/sable/a-box/mark.md"), ["sable/a-boat"], "the boat writes its place against the box; the predicate has none");
-  assert.deepEqual(positionedInside(repo, "HEAD", "WORLD/marks/sable/a-box/a-boat/mark.md"), []);
 });
 
 test("8. the harm gate reads a hand-off as no harm: a held thing has no place to have moved, and it still stands", () => {

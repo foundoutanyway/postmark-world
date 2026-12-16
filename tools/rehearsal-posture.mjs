@@ -21,10 +21,10 @@
 // WHAT THIS IS: a regression guard on OURSELVES. The way this job realistically
 // becomes dangerous is not an attacker — it is a maintainer, months from now,
 // adding a step that needs "just a token", or switching the trigger to reach a
-// base secret, or handing the sweep an env key because something broke at 05:45Z.
+// base secret, or handing a tool an env key because something broke at 05:45Z.
 // Every one of those is a same-repo change by somebody with write access, and
 // every one of them reds this. It runs as the job's FIRST step so it fails before
-// the sweep spends four minutes, and again in the suite as a pin so it holds even
+// the tree's own code runs, and again in the suite as a pin so it holds even
 // on a pull request that never triggers the job.
 //
 // SEVEN CHECKS, all over the one file that decides what the job can do, plus
@@ -42,24 +42,24 @@
 //                     a promise this file makes.
 //   3. secrets      — no `secrets.` reference. There is nothing here to unlock.
 //   4. verbs        — no `git push`, `git tag`, `git remote add|set-url`, and no
-//                     `gh` invocation. The sweep's own header says it never
-//                     pushes; this holds the JOB to the same, so a future step
-//                     cannot quietly do what the tool declines to.
+//                     `gh` invocation. The rehearsal publishes nothing; this
+//                     holds the JOB to that, so a future step cannot quietly
+//                     write where the rehearsal only reads.
 //   5. env          — no `env:` block anywhere in the file. The job hands its
 //                     tools nothing, which is the only claim about env that is
 //                     cheap to keep true.
-//   6. consumers    — the env keys `settlement-sweep.mjs` and `harm-gate.mjs`
-//                     actually read are a subset of a NAMED list. This is the
-//                     half check 5 cannot do alone: "the job sets nothing" is
-//                     only a security property if nothing it runs reads
-//                     something the runner already carries. Measured at write
-//                     time: the sweep reads BOT_NAME and BOT_EMAIL (git identity
-//                     fallbacks, harmless), the gate reads nothing. A new read
-//                     appearing on either side reds this and asks a person.
-//                     Since POS-363 it reads `marks-fold.mjs` too, the seam
-//                     both load the marks through (its snapshot switch:
-//                     WORLD_SNAPSHOT, WORLD_SNAPSHOT_ROOT), and a key a module
-//                     names as its `*_ENV` constant counts as a read.
+//   6. consumers    — the env keys the job's tools (`harm-gate.mjs`, the
+//                     exporter, the takes projection (WLD-234), and
+//                     `marks-fold.mjs`, the seam they load the
+//                     marks through: its snapshot switch WORLD_SNAPSHOT,
+//                     WORLD_SNAPSHOT_ROOT) actually read are a subset of a NAMED
+//                     list. This is the half check 5 cannot do alone: "the job
+//                     sets nothing" is only a security property if nothing it
+//                     runs reads something the runner already carries. A new
+//                     read reds this and asks a person, and a key a module
+//                     names as its `*_ENV` constant counts as a read. (Until
+//                     WLD-234 the job ran the settlement sweep too; it is
+//                     retired, and the job runs no publisher.)
 //   7. weight       — `harm-gate.mjs` reads no `weight`. THIS ONE IS NOT ABOUT
 //                     SECURITY and it is here because it is about this
 //                     rehearsal's honesty: the stakes are rebuilt from
@@ -93,31 +93,31 @@ export const WORKFLOW_REL = ".github/workflows/crossing-rehearsal.yml";
  * tools, not by remembering them: anything outside this set must be argued for
  * by a person before the job hands an untrusted tree's code near it.
  *
- *   BOT_EMAIL, BOT_NAME     the sweep's commit identity: a name and an address,
- *                           no credential.
  *   WORLD_SNAPSHOT,         marks-fold.mjs § snapshotFor (POS-363): a local
  *   WORLD_SNAPSHOT_ROOT     snapshot export to read in place of WORLD/marks, and
  *                           the repo it stands for. Two paths, no credential, no
  *                           store and no pen. The job sets neither (check 5: no
- *                           env block), so its gate and sweep read the tree under
- *                           test; a runner that set both would point the read at
- *                           a file on that runner, nothing more.
+ *                           env block), so its gate reads the pair under test; a
+ *                           runner that set both would point the read at a file
+ *                           on that runner, nothing more.
  *   HARM_GATE_MASS_TAKE_OK  harm-gate.mjs § check 6 (WLD-51): a keeper's receipt,
  *                           "<who>, <why>", that lets a mass take through. A
  *                           sentence, no credential, no store and no pen. The
  *                           job sets it nowhere; a runner that did would only let
  *                           a rehearsal that publishes nothing pass one check.
  */
-export const ALLOWED_TOOL_ENV = ["BOT_EMAIL", "BOT_NAME", "HARM_GATE_MASS_TAKE_OK", "WORLD_SNAPSHOT", "WORLD_SNAPSHOT_ROOT"];
+export const ALLOWED_TOOL_ENV = ["HARM_GATE_MASS_TAKE_OK", "WORLD_SNAPSHOT", "WORLD_SNAPSHOT_ROOT"];
 
 /**
- * The files check 6 reads: the two tools the job runs, and the seam both of
- * them load the marks through (Wright's review of world#165: the snapshot keys
- * reached the gate through marks-fold.mjs, which no check read). Since POS-421
- * also the exporter, which writes the snapshot pair the gate judges. (The
- * POS-371 baseline left with the git sketchbooks it set aside.)
+ * The files check 6 reads: the tools the job runs (the gate, and the exporter
+ * that writes the snapshot pair it judges) and the seam both load the marks
+ * through (Wright's review of world#165: the snapshot keys reached the gate
+ * through marks-fold.mjs, which no check read). The settlement sweep left this
+ * list with WLD-234: the job no longer runs it, and its retired door reads no env.
+ * The takes projection joined it in the same change: the job runs it over the
+ * tree under test, so what it reads from the environment is this check's business.
  */
-export const ENV_CONSUMERS = ["tools/settlement-sweep.mjs", "tools/harm-gate.mjs", "tools/marks-fold.mjs", "tools/snapshot-export.mjs"];
+export const ENV_CONSUMERS = ["tools/harm-gate.mjs", "tools/marks-fold.mjs", "tools/snapshot-export.mjs", "tools/takes-projection.mjs"];
 
 /** Keys whose presence in the job would mean it can reach a store or a pen. */
 export const DENIED_RUNTIME_ENV = [
@@ -187,7 +187,7 @@ export function rehearsalPosture({ repo = ROOT, workflow = WORKFLOW_REL, env = n
     ["git push", /git\s+push\b/], ["git tag", /git\s+tag\b/],
     ["git remote add", /git\s+remote\s+add\b/], ["git remote set-url", /git\s+remote\s+set-url\b/],
     ["gh", /(^|[\s|;&(])gh\s+[a-z]/m],
-  ]) if (re.test(body)) fail("verbs", `${workflow} runs \`${verb}\`. The rehearsal publishes nothing: the sweep's own header says it never pushes, and the job must not be able to do what the tool declines to.`);
+  ]) if (re.test(body)) fail("verbs", `${workflow} runs \`${verb}\`. The rehearsal publishes nothing, and the job must not be able to write where it only reads.`);
 
   // 5 · env block
   if (/^\s*env:\s*$/m.test(body)) fail("env", `${workflow} declares an \`env:\` block. The job hands its tools nothing — that is the only claim about env that stays true without anyone maintaining it.`);
@@ -208,7 +208,7 @@ export function rehearsalPosture({ repo = ROOT, workflow = WORKFLOW_REL, env = n
   {
     const p = join(repo, "tools", "harm-gate.mjs");
     if (existsSync(p) && /\bweight\b/.test(readFileSync(p, "utf8"))) {
-      fail("weight", `tools/harm-gate.mjs now reads \`weight\`. The rehearsal feeds the sweep stakes rebuilt from `
+      fail("weight", `tools/harm-gate.mjs now reads \`weight\`. The rehearsal feeds the gate stakes rebuilt from `
         + `WORLD/world-state.json, whose portfolios carry \`n\` exactly and no per-row breadth bonus, so every row goes in at `
         + `\`weight = n\`. A gate check that reads weight would be measuring a column this rehearsal does not reproduce, and `
         + `its verdict would stop meaning what the check's name says. See tools/rehearsal-stakes.mjs § WHAT IT DOES NOT REPRODUCE.`);

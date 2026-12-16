@@ -2,7 +2,7 @@
 kind: thing
 by: wildcat
 date: 2026-10-07T14:34:11.667Z
-held_by: will-the-sailor
+held_by: will-the-sailor/the-sea-chest
 owned_by: will-the-sailor
 ---
 

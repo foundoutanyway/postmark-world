@@ -1,19 +1,21 @@
-# crossing-rehearsal.yml — the next crossing, run over THIS pull request's tree,
-# so a "would refuse" lands on the PR instead of at 05:45Z twelve hours later.
+# crossing-rehearsal.yml — the next crossing's harm gate, run over THIS pull request's tree,
+# so a harm lands on the PR instead of at the next settlement.
 #
-# WHY. Since 2026-09-16 the crossing refuses only for HARM: the five data-shaped
-# checks in `tools/harm-gate.mjs` over the tree the sweep produced against the
-# tree it started from. That gate is the right gate, and today a pull request
-# meets it for the first time AFTER it has merged — at the next crossing, when a
-# refusal is a crisis for the whole town and the author has gone to bed. The
-# suite (`suite.yml`) tests this tree; nothing rehearses the CROSSING over it.
+# WHY. A crossing is judged only for HARM: the six data-shaped checks in
+# `tools/harm-gate.mjs` (lint, moved, lost, escrow, parcels, takes) over the tree
+# the settlement prints against the tree it started from. Since the printout
+# (POS-1025/c, "Report only") that gate raises an alarm after the seal and the
+# printout stands, so a pull request that would harm the marks must meet the
+# gate BEFORE it merges. The suite (`suite.yml`) tests this tree; this job
+# rehearses the crossing's judgement over it.
 #
-# WHAT THIS IS NOT. The box already rehearses the next crossing hourly
-# (`deploy/settlement-shadow.sh`, twice daily at :23 in the office repo) — but
-# that shadow rehearses MAIN, it is older than the gate (born 2026-08-21, the
-# gate ruled 09-16), and it does not run the gate at all. Its verdict is "would
-# the sweep refuse / would the suite go red". This job asks the newer question,
-# over the tree that has not merged yet.
+# THE SETTLEMENT'S ROAD IS THE PRINTOUT (WLD-234; POS-365/a, Darko 2026-11-13:
+# "Printout only"). What publishes is decided inside the settlement, in the
+# office (POS-1025: world2/tools/settlement-decides.mjs decides, settlement-printout.mjs
+# prints), and the World's old settlement sweep is retired: this job runs no
+# publisher. The office's shadow rehearses the real printout over main and feeds
+# it to this same gate (deploy/settlement-shadow.sh); this job asks the question
+# a pull request is asked, over the tree that has not merged yet.
 #
 # SECURITY, and it is the load-bearing half. The trigger is `pull_request` and
 # never the sibling trigger that runs with the BASE repository's token and
@@ -23,13 +25,11 @@
 # line somebody copied out of a comment. This job runs the pull request's own
 # code, so it gets no secrets and a read-only token. It needs neither. This job
 # installs nothing (the world's one devDependency, playwright, is the suite's,
-# never this job's), so nothing is fetched from a registry; the sweep and
-# the gate read only this repository's own refs; the
-# only env the sweep reads at all is BOT_NAME/BOT_EMAIL, which this job does not
-# set (`git config` covers the same ground where the sweep's rebase actually
-# looks). The posture is asserted rather than asserted-about:
-# `tools/rehearsal-posture.mjs` reads THIS FILE and refuses on the base-token
-# trigger, a widened permission, a secret reference, or a push/tag/remote verb.
+# never this job's), so nothing is fetched from a registry, and its tools read
+# only this repository's own refs. The posture is asserted rather than
+# asserted-about: `tools/rehearsal-posture.mjs` reads THIS FILE and refuses on
+# the base-token trigger, a widened permission, a secret reference, or a
+# push/tag/remote verb.
 #
 # THAT TOOL IS NOT A BOUNDARY AGAINST A HOSTILE PULL REQUEST, and its header says
 # so at the top: it is a file in the tree under test, so a pull request that
@@ -37,39 +37,41 @@
 # author is GitHub's own — a fork's `pull_request` run gets a read-only token and
 # no secrets whatever this file declares. The tool is a regression guard on
 # OURSELVES: the realistic way this job turns dangerous is a maintainer adding a
-# step that needs "just a token" at 05:45Z, and every shape of that reds it. It
-# runs FIRST so it fails before the sweep spends four minutes, and again in the
-# suite as a pin so it holds on pull requests that never trigger this job.
+# step that needs "just a token", and every shape of that reds it. It runs FIRST,
+# and again in the suite as a pin so it holds on pull requests that never trigger
+# this job.
 #
 # THE ONE THING IT CANNOT HAVE, stated so nobody has to discover it: the town.
-# The crossing derives its stakes from a store read or a pinned town clone; a
-# `pull_request` token reaches neither. `tools/rehearsal-stakes.mjs` rebuilds
-# them from `WORLD/world-state.json` — the fold the last crossing committed into
-# this tree — and REFUSES rather than hand the sweep an unreconciled file. Read
-# that tool's header for the run where a merely-WRONG stakes file swept seven
-# marks out of the world under a green gate.
+# The crossing derives its stakes from a store read; a `pull_request` token
+# reaches none. `tools/rehearsal-stakes.mjs` rebuilds them from
+# `WORLD/world-state.json` — the fold the last crossing committed into this tree
+# — and REFUSES rather than hand the gate an unreconciled file.
 #
-# AND NO SKETCHBOOKS, which is the second limit, stated plainly (POS-421, ruled
-# REPLACE by Darko 2026-10-09). The box crosses from the store: the office
-# deletes every draft ref in its settlement clone and writes the store's pending
-# claims down as LOCAL `draft/*` sketchbooks before the sweep runs
-# (`settlement-sweep.mjs` § "WHOSE SKETCHBOOKS THESE ARE, UNDER A STORE
-# CROSSING"; office `src/store-writedown.mjs`). Those claims are the households'
-# own and a `pull_request` token reaches no store, so this job has no candidates
-# to cross. Until 2026-10-09 it swept the git-era `draft/*` branches instead.
-# They were stale stand-ins, red on main itself from 09-26 (POS-371), and they
-# are deleted after the notes import (POS-392). So this job clears every draft
-# ref in its checkout, the way the box does, and rehearses the crossing a store
-# with nothing pending would make: the pull request's own sweep, fold and lint
-# over the merged tree. Then it judges that as a snapshot pair (POS-363):
-# main as the merge sees it (`HEAD^1`), and the merged tree once it is swept.
+# THE SETTLEMENT'S TAKES, PROJECTED (WLD-234; Wright, 2026-12-15: "the pre-merge
+# coverage stays"). A settlement takes marks even when nothing is pending: its
+# unpublish rule takes a ✦0 mark whose walk reaches market ground, and a pull
+# request can change ground or consent so that the next settlement takes marks
+# whose files it never touched. A take cannot be undone, so the mass-take
+# ceiling must meet it here, before merge. `tools/takes-projection.mjs` runs the
+# World's own unpublish rule (`tools/unpublish-verdict.mjs`, the one the
+# settlement loads) over this pull request's marks, at main's committed escrow,
+# and writes the projected takes as acts in the gate's shape, with the projected
+# tree (the takes gone, re-framed so nothing standing moves). It decides
+# nothing and publishes nothing.
 #
-# WHAT THAT GIVES UP: no candidate crosses on a pull request. The sweep's
-# publish path (rebase, amend, nesting, parcel claims) is held by the suite's
-# fixtures and by POS-354's dev rehearsal, which crosses real claims from the
-# dev store through the office's own write-down into world main. What it keeps
-# is what a pull request is actually asked about: lint, moved, lost, escrow and
-# parcels over this tree's marks against the main it lands on.
+# WHAT IT CANNOT SAY. The households' pending claims are in the store, which a
+# `pull_request` token cannot reach, so nothing is laid as written or withdrawn;
+# and the escrow is main's as its last crossing committed it, not the town's
+# live stamps. So this is "what the settlement's rule would take from this tree
+# at main's last committed escrow", never an observation that a real crossing
+# will be quiet. The real printout is rehearsed by the office's shadow, through
+# this same gate.
+#
+# The gate then judges a snapshot pair (POS-363): main as the merge sees it
+# (`HEAD^1`), and the projected tree, which the gate folds itself with main's
+# stakes and lints through the loader's seam, against the projected acts. So a
+# pull request is asked what it does to the marks and what the settlement would
+# then take: lint, moved, lost, escrow, parcels, and takes.
 
 name: crossing rehearsal
 on:
@@ -88,16 +90,13 @@ jobs:
     name: crossing rehearsal
     if: github.repository == 'postmark-town/postmark-world'
     runs-on: ubuntu-latest
-    # The sweep with no sketchbooks is the fold, lint and the main-only passes:
-    # 23 s locally on 2026-10-09, against 15 minutes when it rebased 41 git
-    # sketchbooks and asked main first. A rehearsal that hangs is a red check
-    # nobody can read, so it keeps a ceiling with room in it.
+    # The fold, the lint and the exports, over the whole record. A rehearsal that
+    # hangs is a red check nobody can read, so it keeps a ceiling with room in it.
     timeout-minutes: 20
     steps:
       # fetch-depth: 0 and NO blob filter, which is the one place this job
-      # deliberately differs from suite.yml. The sweep `git archive`s WORLD/ at
-      # main and the fold reads history; the exporter archives WORLD/ again at
-      # `HEAD^1`. That is most of the repository's blobs, fetched one command at
+      # deliberately differs from suite.yml. The exporter archives WORLD/ at
+      # `HEAD^1`, which is most of the repository's blobs, fetched one command at
       # a time on a partial clone. The bytes are cheaper than the round trips.
       - uses: actions/checkout@v4
         with:
@@ -107,97 +106,50 @@ jobs:
         with:
           node-version: 22
 
-      # FIRST, so it fails in two seconds rather than after the sweep. The step
-      # reads this workflow file and holds it to the posture the header claims.
-      # Note honestly what it is: this tool ships in the same tree, so it guards
-      # US against widening the job later, not the tree against itself — the
-      # header of `rehearsal-posture.mjs` says which boundary is which, and this
-      # comment deliberately does not claim the stronger one.
+      # FIRST, so it fails in two seconds rather than after the tree's own code
+      # runs. The step reads this workflow file and holds it to the posture the
+      # header claims. Note honestly what it is: this tool ships in the same
+      # tree, so it guards US against widening the job later, not the tree
+      # against itself — the header of `rehearsal-posture.mjs` says which boundary
+      # is which, and this comment deliberately does not claim the stronger one.
       - name: the job cannot write — asserted against this workflow file
         run: node tools/rehearsal-posture.mjs --workflow .github/workflows/crossing-rehearsal.yml
 
-      # The sweep's own commit is made as whoever the environment says it is,
-      # and a bare runner is nobody. suite.yml measured this the hard way: 48
-      # suites red with "Committer identity unknown". Same runner, same
-      # standing-in.
-      - name: a committer identity, which the sweep's own commit needs
-        run: |
-          git config --global user.name "postmark crossing rehearsal"
-          git config --global user.email "rehearsal@postmark.invalid"
-
-      # NO SKETCHBOOKS, AND THE ABSENCE IS ASSERTED. fetch-depth: 0 brings every
-      # branch, so any git-era `draft/*` still on this remote arrives as a
-      # remote-tracking ref, and the sweep surveys local and remote draft refs
-      # alike. The box clears them before a store crossing for the same reason
-      # (office `store-writedown.mjs` § clearGitSketchbooks: a crossing that only
-      # stopped fetching would still fold every stale one). These are this
-      # runner's local refs; nothing on the remote is touched.
-      - name: no sketchbooks — every draft ref in this checkout cleared, as the box clears them
-        run: |
-          git for-each-ref --format='delete %(refname)' 'refs/heads/draft/' 'refs/remotes/origin/draft/' | git update-ref --stdin
-          books=$(git for-each-ref --format='%(refname)' 'refs/heads/draft/' 'refs/remotes/origin/draft/' | wc -l)
-          echo "sketchbooks left in this checkout: $books"
-          test "$books" -eq 0 || { echo "::error::$books draft ref(s) survived the clear, so the sweep would cross stand-ins nobody wrote for this crossing" >&2; exit 1; }
-
-      # The merged tree, standing in for main. The sweep publishes into its
-      # local main; naming the merge commit `main` is what makes this a rehearsal
-      # of the crossing that would follow this pull request.
-      #
       # MAIN IS THE MERGE'S FIRST PARENT, not the event's base sha (POS-494 item
       # 1). Measured on #173: the event said 33fbe353 while the merge GitHub
       # built was onto ee017ae4, so the event's sha can be an older main than the
-      # one this pull request lands on. It is read here, before the sweep commits
-      # on top of the merge, and kept in a file for the gate's before-side.
-      - name: the merged tree becomes this rehearsal's main
+      # one this pull request lands on. It is kept in a file for the gate's
+      # before-side.
+      - name: main as this merge sees it
         run: |
           main_now=$(git rev-parse HEAD^1) || { echo "::error::the merge has no first parent in this checkout, so the gate has no before-side and cannot gate" >&2; exit 1; }
           echo "$main_now" > "$RUNNER_TEMP/main-now"
-          git checkout -B main HEAD
           echo "rehearsing over $(git rev-parse HEAD); main as this merge sees it: $main_now (the event's base: ${{ github.event.pull_request.base.sha }})"
 
-      # NOT A TOWN READ. See tools/rehearsal-stakes.mjs's header. Exit 2 here is
-      # "could not derive", and it fails the job on purpose.
-      - name: the stake picture this tree records about itself
-        run: node tools/rehearsal-stakes.mjs --out "$RUNNER_TEMP/stakes.json"
+      # NOT A TOWN READ. See tools/rehearsal-stakes.mjs's header. MAIN's escrow:
+      # read from the fold committed at the merge's first parent, never from this
+      # pull request's own copy of the state. Exit 2 here is "could not derive",
+      # and it fails the job on purpose.
+      - name: the stake picture main's last crossing committed
+        run: node tools/rehearsal-stakes.mjs --ref "$(cat "$RUNNER_TEMP/main-now")" --out "$RUNNER_TEMP/stakes.json"
 
-      # The sweep, local only: it never pushes, tags, pins or deploys — its own
-      # header says so and nothing in this job hands it a remote it could. With
-      # no sketchbooks it publishes nothing, and it still folds, lints and runs
-      # its main-only passes over this tree: a refusal here IS the finding, what
-      # the next crossing would have said.
-      - name: the sweep, rehearsed — no sketchbooks, no push, no tag, no store
-        run: |
-          set -o pipefail
-          if ! node tools/settlement-sweep.mjs --stakes "$RUNNER_TEMP/stakes.json" --json > "$RUNNER_TEMP/sweep.json" 2> "$RUNNER_TEMP/sweep.err"; then
-            echo "::error::the crossing would REFUSE — this pull request's tree does not sweep"
-            grep -h 'SETTLEMENT-SWEEP-STARVING\|SETTLEMENT-SWEEP-REFUSAL\|^settlement sweep refused' "$RUNNER_TEMP/sweep.err" >&2 || tail -40 "$RUNNER_TEMP/sweep.err" >&2
-            exit 1
-          fi
-          node -e 'const r=require(process.env.RUNNER_TEMP+"/sweep.json");console.log(`sweep: ${r.published.length} published · ${r.left_drafted.length} left drafted · ${r.unpublished.length} unpublished · ${r.withdrawn.length} withdrawn · ${r.quarantined.length} quarantined · ${r.dropped.length} dropped · ${r.rebased.length} rebased`);console.log(`surveyed: ${r.surveyed.branches} sketchbook(s), ${r.surveyed.delta_rows} delta row(s), ${r.surveyed.escrow_backed_deltas} escrow-backed`)'
-          # The sweep commits its own result onto the local main (its header:
-          # "publishes eligible draft marks into main"), so there is nothing for
-          # this job to commit. Said out loud because the absence of a commit
-          # step is the kind of thing a reader assumes is a bug.
-          git --no-pager log --oneline "$(cat "$RUNNER_TEMP/main-now")..HEAD" | sed 's/^/  /'
-          test -z "$(git status --porcelain)" || { echo "::error::the sweep left the tree dirty — the next crossing refuses at checkout for this" >&2; git status --porcelain >&2; exit 1; }
+      # THE SETTLEMENT'S TAKES, PROJECTED over this merge's tree (HEAD) at main's
+      # escrow: the acts the gate judges, and the projected tree it judges them
+      # on. Exit 2 is "could not project", which is never a pass.
+      - name: the settlement's takes, projected — the unpublish rule over this tree at main's escrow
+        run: node tools/takes-projection.mjs --repo . --stakes "$RUNNER_TEMP/stakes.json" --acts-out "$RUNNER_TEMP/acts.json" --after-out "$RUNNER_TEMP/after.json"
 
       # THE PAIR (POS-363's seam). Before is main as the merge sees it, read from
-      # a scratch extraction at that commit; after is the merged tree once the
-      # sweep has committed. Both are the tree loader's own records.
-      - name: the snapshot pair — main as this merge sees it, and the swept tree
-        run: |
-          node tools/snapshot-export.mjs --repo . --ref "$(cat "$RUNNER_TEMP/main-now")" --out "$RUNNER_TEMP/before.json"
-          node tools/snapshot-export.mjs --repo . --out "$RUNNER_TEMP/after.json"
+      # a scratch extraction at that commit; after is the projected tree the step
+      # above wrote. Both are the tree loader's own records.
+      - name: the snapshot pair — main as this merge sees it, and the projected tree
+        run: node tools/snapshot-export.mjs --repo . --ref "$(cat "$RUNNER_TEMP/main-now")" --out "$RUNNER_TEMP/before.json"
 
       # THE GATE, in its own sentences, over the pair. Its before-side is the
-      # main this pull request lands on, not the tree the sweep started from, and
-      # that is deliberate: the crossing gates only what the sweep did, while a
-      # pull request must be gated on what the sweep did AND what the pull
-      # request itself did to the marks. So this diff is strictly wider than the
-      # crossing's, and a red here can be the pull request's own hand — which is
-      # the point. The gate folds the after side itself with these stakes and
-      # lints it through the loader's seam; it prints the before-side's commit as
-      # its base.
+      # main this pull request lands on, so a red here is the pull request's own
+      # hand, or a take the settlement would make because of it — which is the
+      # point. The gate folds the after side itself with these stakes and lints it
+      # through the loader's seam; it prints the before-side's commit as its base.
       #
       # Exit 0 is no harm. Exit 1 is harm, named. Exit 2 is "could not gate" —
       # and is never a pass.
@@ -208,12 +160,12 @@ jobs:
             --repo . \
             --snapshot-before "$RUNNER_TEMP/before.json" \
             --snapshot-after "$RUNNER_TEMP/after.json" \
-            --sweep "$RUNNER_TEMP/sweep.json" \
+            --sweep "$RUNNER_TEMP/acts.json" \
             --stakes "$RUNNER_TEMP/stakes.json" || rc=$?
           if [ "$rc" = 0 ]; then
             echo "no harm — this tree would cross"
           elif [ "$rc" = 1 ]; then
-            echo "::error::the crossing would REFUSE. The harm is named above, in the gate's own sentences."
+            echo "::error::this pull request would harm the marks. The harm is named above, in the gate's own sentences."
           else
             echo "::error::the crossing would be UNGATED — the gate could not measure this tree (exit $rc), which is never a pass."
           fi

@@ -1,0 +1,51 @@
+# town-closing-words.yml — the closing-word check, again, when a PR's title or body is edited (POS-1412).
+#
+# Darko, 2026-12-12, POS-1412/a: "Yes, as a hotfix", to "the PR check that refuses a closing word aimed
+# at a town issue". suite.yml runs the check as its last step on every push to a PR, but suite.yml does
+# not run on an edit: an `edited` trigger there would cancel and rerun the whole 15-minute suite. So an
+# edited title or body is judged here, by the same one step and nothing else. World main requires no
+# checks, so this is a check the merger reads by name, like `suite`.
+#
+# `pull_request`, not `pull_request_target`: it runs the PR's own copy of the tool with read-only
+# contents and no secrets, and needs none. The title and body travel in env values, never inline in
+# the script, so nothing in them is ever run.
+
+name: town-closing-words
+on:
+  pull_request:
+    types: [edited]
+    branches: [main]
+
+concurrency:
+  group: town-closing-words-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  town-closing-words:
+    if: github.repository == 'postmark-town/postmark-world'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          filter: blob:none
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: no closing word aimed at a town issue
+        env:
+          BASE: ${{ github.event.pull_request.base.ref }}
+          HEAD_REF: ${{ github.event.pull_request.head.ref }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          PR_TITLE: ${{ github.event.pull_request.title }}
+          PR_BODY: ${{ github.event.pull_request.body }}
+        run: |
+          set -euo pipefail
+          git rev-parse -q --verify refs/remotes/origin/main >/dev/null \
+            || git fetch -q origin '+refs/heads/main:refs/remotes/origin/main'
+          node tools/town-closing-words.mjs --base-sha "$BASE_SHA" --head-sha "$HEAD_SHA" --base "$BASE" --head "$HEAD_REF" --main-ref origin/main

@@ -1,34 +1,44 @@
 #!/usr/bin/env node
-// harm-gate.mjs — THE CROSSING'S REFUSING GATE.
+// harm-gate.mjs — THE CROSSING'S HARM GATE.
 //
 // Founder, 2026-09-16 (the day two crossings refused, one for twelve marks that
 // would have moved and one for a test's ledger of an August path): "A failed
 // settlement should be a crisis. Under that definition we face crises almost
 // every day. That's dangerous because that dilutes the urgency of a real
-// crisis." So a crossing REFUSES only for what it did to residents, and
+// crisis." So a crossing is judged only for what it did to residents, and
 // everything else in the suite is a warning and a pull request.
 //
-// Six checks, all data-shaped. Each compares the tree the sweep produced (the
-// working tree, HEAD once the sweep has committed) with the tree it started from
-// (`--base`, the main the crossing was measured against), and reads the sweep's
-// own report as the list of declared acts. Nothing here compares today's world
-// with August's, so nothing here needs a hand list, and nothing here decays:
+// REPORT ONLY AFTER THE SEAL (POS-1025/c, Darko 2026-11-13: "Report only"). What
+// publishes is decided inside the settlement and printed (the notary's printout,
+// POS-1025); the Office runs this gate over the printed tree, and a red is an
+// alarm while the printout stands. On a pull request (crossing-rehearsal.yml) the
+// same checks are that pull request's red check, before anything merges, over the
+// takes the settlement's rule would make from its tree (tools/takes-projection.mjs).
+//
+// Six checks, all data-shaped. Each compares the tree the settlement printed (the
+// working tree, HEAD once the printout is committed) with the tree it started
+// from (`--base`, the main the crossing was measured against), and reads the
+// settlement's acts (the printout's written, removed and re-framed rows) as the
+// list of declared acts. Nothing here compares today's world with August's, so
+// nothing here needs a hand list, and nothing here decays:
 //
 //   1. lint      — mark-lint reports no error.
-//   2. moved     — no standing mark's world position changed, unless the sweep
-//                  published it this crossing (its author's edit). A mark the
-//                  reparent verb re-expressed must NOT have moved: keeping world
-//                  is the verb's whole claim, and this is where it is held.
-//   3. lost      — no mark left the tree, unless the sweep says it unpublished or
-//                  withdrew it. And the sweep's word is held to the tree both
-//                  ways: a mark it says it published stands, a mark it says it
-//                  removed is gone.
+//   2. moved     — no standing mark's world position changed, unless the
+//                  settlement wrote it this crossing (its author's edit). A mark
+//                  the reparent verb re-expressed must NOT have moved: keeping
+//                  world is the verb's whole claim, and this is where it is held.
+//   3. lost      — no mark left the tree, unless the acts say it was removed or
+//                  withdrawn. And the acts are held to the tree both ways: a mark
+//                  they say was written stands, a mark they say was removed is
+//                  gone.
 //   4. escrow    — the fold ran with the town's stakes and reported no error, and
 //                  it did not fold stampless (stake rows naming standing marks,
 //                  and every mark at zero stamps — the 09-16 scratch-fold class).
 //   5. parcels   — no two standing parcels overlap.
-//   6. takes     — the sweep takes no more than 5 marks from home rows, and no
-//                  more than 10 in all, unless a keeper lets it (below).
+//   6. takes     — the settlement takes no more than 5 marks from home rows, and
+//                  no more than 10 in all, unless a keeper lets it (below). A
+//                  take's row class is read from the registry at the base when
+//                  the acts do not carry it (§ THE PRINTOUT'S ACTS).
 //
 // ── 6 · THE MASS-TAKE CEILING (WLD-51, a belt for G2) ──────────────────────
 //
@@ -36,7 +46,7 @@
 // directions) a home row is taken at ✦0 whenever its walk reaches market
 // ground. That widened the rows judged at ✦0 each crossing from 2 to 238, and
 // before it a home row was immune by its class. Each one now rests on the walk,
-// every crossing. The "lost" check above accepts any removal the sweep names,
+// every crossing. The "lost" check above accepts any removal the acts name,
 // so a walk that misread a district would take its homes silently. So a
 // crossing that takes more than MASS_TAKE.home marks from home rows, or more
 // than MASS_TAKE.all marks in all, is HARM, and the red names every one.
@@ -50,9 +60,10 @@
 // is no harm; 1 is harm, named; 2 is "could not gate" — a report or a tree it
 // could not read — which is never a pass.
 //
-//   node tools/harm-gate.mjs --repo <sweep clone> --sweep <sweep.json> --base <ref> [--stakes <file>] [--json]
+//   node tools/harm-gate.mjs --repo <printed clone> --sweep <acts.json> --base <ref> [--stakes <file>] [--json]
 //   node tools/harm-gate.mjs --snapshot-before <export> --snapshot-after <export> --sweep <the window's acts> [--stakes <file>] [--json]
-//                                  the same five checks over a snapshot pair (POS-363; harmGateOnSnapshots)
+//                                  the same checks over a snapshot pair (POS-363; harmGateOnSnapshots)
+// `--sweep` keeps its name (the Office's deploy scripts pass it): it is the acts file, `{ published, unpublished, withdrawn, reframed }`.
 
 import { existsSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -100,8 +111,34 @@ export function defaultBase(repo) {
 
 const ids = (rows) => new Set((Array.isArray(rows) ? rows : []).map((r) => r?.id).filter(Boolean));
 
+// ── THE PRINTOUT'S ACTS (WLD-234) ───────────────────────────────────────────
+//
+// The settlement's acts now come from the notary's printout (POS-1025), not a sweep report. The Office's adapter hands each list as bare
+// `{ id }` rows (deploy/settlement-auto.sh and settlement-shadow.sh: `published` = written, `unpublished` = removed, `reframed`, and
+// `withdrawn` empty), so a removed row no longer says which registry row it was taken from. Check 6 counts takes from HOME rows by that
+// row's `class`, so without it the home ceiling could never fire. The class is read where the sweep read it: the publication registry
+// (WORLD/settlement-publications.json) at the gate's base, the tree the settlement started from, which the printout keeps (it rebuilds the
+// registry from the sealed one). A removed mark with no row is `unregistered`, the sweep's own word for it. A row that already says its
+// class (a sweep-shaped report) is taken as it says. A registry that cannot be read leaves a take unclassified, and that is COULD NOT GATE:
+// a class is never assumed.
+const REGISTRY_REL = "WORLD/settlement-publications.json";
+export function classifyTakes(acts = {}, readRegistry) {
+  const taken = Array.isArray(acts.unpublished) ? acts.unpublished : [];
+  if (!taken.some((r) => r?.id && !r.class)) return acts;
+  let published;
+  try { published = readRegistry()?.published; } catch (e) { throw new Error(`could not gate: the removed marks carry no row class, and ${REGISTRY_REL} at the base could not be read (${String(e?.message ?? e).slice(0, 160)})`); }
+  if (!published || typeof published !== "object") throw new Error(`could not gate: the removed marks carry no row class, and ${REGISTRY_REL} at the base holds no published rows to read it from`);
+  return { ...acts, unpublished: taken.map((r) => {
+    if (!r?.id || r.class) return r;
+    const row = published[r.id];
+    return row ? { ...r, class: row.class, household: r.household ?? row.household } : { ...r, class: "unregistered" };
+  }) };
+}
+const registryAt = (repo, ref) => () => JSON.parse(git(repo, ["show", `${ref}:${REGISTRY_REL}`]));
+
 export function harmGate({ repo, sweep = {}, base = null, stakes = null, lint = true } = {}) {
   const baseRef = base ?? defaultBase(repo);
+  sweep = classifyTakes(sweep, registryAt(repo, baseRef));
   const before = marksAt(repo, baseRef);
   const after = byId(loadMarks(join(repo, "WORLD", "marks")));
   const statePath = join(repo, "WORLD", "world-state.json");
@@ -122,6 +159,11 @@ export function harmGate({ repo, sweep = {}, base = null, stakes = null, lint = 
 // world-state.json; lint runs over the new snapshot through the loader's seam
 // (WORLD_SNAPSHOT), so mark-lint reads exactly the marks the gate judges.
 export function harmGateOnSnapshots({ repo = join(HERE, ".."), before, after, acts = {}, stakes = null, lint = true } = {}) {
+  // the takes' row class, from the registry at the before-export's commit. A pair that names no commit (a store snapshot, POS-363) has no
+  // registry to read: its takes go to the judgement as they came, and check 6's note says how many it could not judge by row (never a class
+  // assumed for them).
+  const beforeRef = exportRef(before);
+  if (beforeRef) acts = classifyTakes(acts, registryAt(repo, beforeRef));
   const read = (x) => (typeof x === "string" ? loadSnapshot(x) : structuredClone(x ?? []));
   const was = byId(read(before)), now = read(after);
   const stakeRows = stakes ? (typeof stakes === "string" ? stakesFrom(stakes) : stakes) : [];
@@ -184,12 +226,12 @@ export function judge({ before, after, sweep = {}, state = {}, stakes = null, li
     check("moved", rows);
   }
 
-  // 3 · lost, and the sweep's word held to the tree both ways
+  // 3 · lost, and the acts held to the tree both ways
   {
     const rows = [];
     for (const id of before.keys()) if (!after.has(id) && !unpublished.has(id) && !withdrawn.has(id)) rows.push(`${id}: gone, and no act names it`);
-    for (const id of published) if (!after.has(id)) rows.push(`${id}: the sweep says it published this mark, and it does not stand`);
-    for (const id of [...unpublished, ...withdrawn]) if (after.has(id)) rows.push(`${id}: the sweep says it removed this mark, and it still stands`);
+    for (const id of published) if (!after.has(id)) rows.push(`${id}: the acts say this mark was written, and it does not stand`);
+    for (const id of [...unpublished, ...withdrawn]) if (after.has(id)) rows.push(`${id}: the acts say this mark was removed, and it still stands`);
     check("lost", rows);
   }
 
@@ -228,7 +270,9 @@ export function judge({ before, after, sweep = {}, state = {}, stakes = null, li
       ? [`a mass take: ${taken.length} mark(s), ${home.length} from home rows, over the ceiling (more than ${MASS_TAKE.home} from home rows or ${MASS_TAKE.all} in all) — a keeper reads the list, and ${MASS_TAKE_OK_ENV}="<who>, <why>" lets the crossing through`,
         ...taken.map((r) => `${r.id}: taken from a ${r.class ?? "?"} row (${r.household ?? "?"})`)]
       : [];
-    check("takes", rows, `${taken.length} taken, ${home.length} from home rows${over && massTakeOk ? `; over the ceiling, let through by ${MASS_TAKE_OK_ENV}: ${massTakeOk}` : ""}`);
+    // a take whose row class was not read (a snapshot pair with no commit) is not counted as a home row, and the note says so (WLD-234)
+    const unread = taken.filter((r) => !r.class).length;
+    check("takes", rows, `${taken.length} taken, ${home.length} from home rows${unread ? `; ${unread} without a row class, which the home ceiling cannot judge` : ""}${over && massTakeOk ? `; over the ceiling, let through by ${MASS_TAKE_OK_ENV}: ${massTakeOk}` : ""}`);
   }
 
   return { ok: checks.every((c) => c.ok), before: before.size, after: after.size, checks };
@@ -238,7 +282,7 @@ function main(argv) {
   const opt = (n, d = null) => { const i = argv.indexOf(n); return i >= 0 ? argv[i + 1] : d; };
   const repo = opt("--repo", join(HERE, ".."));
   const sweepPath = opt("--sweep");
-  if (!sweepPath) { console.error("harm-gate: could not gate — no --sweep <sweep.json>: the sweep's report is the list of declared acts"); process.exit(2); }
+  if (!sweepPath) { console.error("harm-gate: could not gate — no --sweep <acts.json>: the settlement's acts are the list of declared acts"); process.exit(2); }
   let sweep; try { sweep = JSON.parse(readFileSync(sweepPath, "utf8")); } catch (e) { console.error(`harm-gate: could not gate — ${sweepPath} unreadable: ${e.message}`); process.exit(2); }
   // A snapshot pair (POS-363): --snapshot-before and --snapshot-after are snapshot exports; --sweep is the window's acts.
   const pair = opt("--snapshot-after") ? { before: opt("--snapshot-before"), after: opt("--snapshot-after") } : null;
