@@ -18272,9 +18272,11 @@ export function mountViewer(appEl) {
       actOnSearchHit(hit.dataset.kind, hit.dataset.hit);
       clearSearch();
       // the hit just pressed is gone with the list, and the keyboard with it (to the top of the page, WCAG 2.4.3): it goes to
-      // the column the hit opened, at its name, or back to the search field when the hit opened none. A pointer's focus was
-      // on the hit too, and is put somewhere real the same way.
-      if (!hit.isConnected || !hit.getClientRects().length) { if (!homeColumn.takeFocus()) searchPill().focus(); }
+      // the column the hit opened, at its name. A pointer goes there too: where a click focuses the hit (Chrome, Android) its
+      // focus left with it, and where it does not (Safari, iOS) it was still in the field, whose phone keyboard the column's
+      // name puts away. When the hit opened no column, only the keyboard (a press with no clicks, e.detail 0) is put back in
+      // the search field: a tap there would raise a phone's keyboard over the place the reader just went to (Truey, #525).
+      if (!hit.isConnected || !hit.getClientRects().length) { if (!homeColumn.takeFocus() && e.detail === 0) searchPill().focus(); }
       return;
     }
     const dot = e.target.closest("[data-tour-to]");

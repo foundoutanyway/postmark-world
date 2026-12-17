@@ -12,13 +12,20 @@
 //   4. a keyboard that was NOT in the column is never moved (Escape from the Filters button clears the selection and stays put)
 //   5. at a phone's width (390 px), 1 and 2 hold the same
 //   6. the opener rules: an opener still on the page gets the keyboard back exactly; a subject reached from inside keeps the
-//      first opener; an opener that left falls to returnFocus; with neither, nothing is focused; a pointer is never moved
+//      first opener; an opener that left falls to returnFocus; with neither, nothing is focused; a pointer is never moved;
+//      6f: focus inside the column that a POINTER put there (not :focus-visible) is not the keyboard's, and is not moved
+//   7. a mouse click on the ✕, on a column opened by a click on the map, moves nothing: not to the search field
+//   8. a TAP on the ✕ at a phone's width (390 px, touch) moves nothing: the search field would raise the phone's keyboard
+//   9. a tapped search hit that opens no column (a resident: the camera goes to them) does not put focus back in the field
+//   (7 to 9 and 6f are Truey's review of #525, 2026-12-17: the first version moved a pointer's focus too)
 //
 // THE CAN-FAIL FLIPS (each run, each red, receipts in the PR):
 //   • drop `returnFocus` from the page's createHomeColumn call → 2, 3 and 5 red (the keyboard lands on <body>)
 //   • drop the search hit's takeFocus line → 1 and 5 red
 //   • drop `if (!had) return;` in close() → 4 and 6d red (the search field takes the keyboard from the Filters button)
 //   • drop the `holds(active)` test in open() → 6's "reached from inside" red
+//   • drop `&& keyboards(doc.activeElement)` in close() → 6f, 7 and 8 red (a click or tap on the ✕ sends focus to the field)
+//   • drop `&& e.detail === 0` in the search hit's branch → 9 red (a tapped resident hit puts focus back in the field)
 
 import { test, after, before } from "node:test";
 import assert from "node:assert/strict";
@@ -61,6 +68,7 @@ const HOUSE = SERVED.marks.filter((m) => m?.kind === "parcel" && m.at && Number.
 const HOUSE_ID = HOUSE?.id ?? "", HOUSE_Q = slugOf(HOUSE?.id);
 const NO_HOUSE = `the record carries no unambiguously-named placed parcel (${SERVED.marks.length} marks)`;
 
+const PERSON = { handle: "rig-person", x: 1200, y: -800 };
 const READ = {
   handle: "rig-resident", standpoint: { x: HOUSE?.at?.x ?? 0, y: HOUSE?.at?.y ?? 0, name: "the rig's standpoint" },
   within: [], nearby: [], records: Object.fromEntries(townRegionMarks(SERVED.marks).map((m) => [m.id, m])),
@@ -77,7 +85,8 @@ async function bootStubOffice() {
     if (req.method === "OPTIONS") { res.writeHead(204); return res.end(); }
     const send = (b) => { res.writeHead(200, { "content-type": "application/json" }); res.end(JSON.stringify(b)); };
     if (url.pathname === "/world/apex") return send(READ);
-    if (url.pathname === "/world/walkers") return send({ at: 187.5, walkers: [], standing: [] });
+    // one resident out walking (search-the-town's rig-person), so a search finds a hit that opens no column (test 9)
+    if (url.pathname === "/world/walkers") return send({ at: 187.5, walkers: [{ handle: PERSON.handle, x: PERSON.x, y: PERSON.y, standing: true }], standing: [] });
     // a house's own page: one line, so the column has words and a name to land on
     if (url.pathname.startsWith("/residents/")) return send({ handle: url.pathname.split("/")[2], description: "# A rig house\n\nA quiet porch." });
     res.writeHead(404, { "content-type": "application/json" });
@@ -123,8 +132,8 @@ before(async () => {
   CLEANUP.push(() => browser.close());
 });
 
-async function openPage(viewport = { width: 1500, height: 950 }) {
-  const page = await machinePage(browser, { viewport });
+async function openPage(viewport = { width: 1500, height: 950 }, { touch = false } = {}) {
+  const page = await machinePage(browser, touch ? { viewport, hasTouch: true, isMobile: true } : { viewport });
   const errors = [];
   page.on("pageerror", (e) => errors.push(e.message.slice(0, 200)));
   await page.addInitScript((base) => { try { localStorage.setItem("pm.office.base", base); } catch {} }, "http://127.0.0.1:" + office.port);
@@ -227,6 +236,75 @@ test("5. at a phone's width (390 px), in by search and out by Escape keep the ke
   await page.waitForTimeout(300);
   assert.equal(await columnOpen(page), false, "premise");
   assert.equal(await focusNow(page), "the search field", "out: the keyboard went to the top of the page");
+  await page.close();
+  assert.deepEqual(errors, [], "the page threw: " + errors.join(" | "));
+});
+
+/** a pointer's way in: a click (or a tap) on the house where the map draws it. Marks overlap, so a tap may ask which one first:
+ *  the first offered is taken, the way a reader would. Then the column is open with nothing of the keyboard's in it. */
+async function openByPointer(page, touch) {
+  const at = await page.evaluate((id) => {
+    const el = document.querySelector(`#wv-overlay [data-id="${id}"]`);
+    if (!el) return null;
+    const r = el.getBoundingClientRect();
+    return { x: r.left + r.width / 2, y: r.top + r.height / 2 };
+  }, HOUSE_ID);
+  assert.ok(at, "premise: the map draws the house");
+  if (touch) await page.touchscreen.tap(at.x, at.y); else await page.mouse.click(at.x, at.y);
+  await page.waitForTimeout(800);
+  if (await page.locator(".wv-choose-row").count()) {
+    const row = page.locator(".wv-choose-row").first();
+    if (touch) await row.tap(); else await row.click();
+    await page.waitForTimeout(800);
+  }
+  await page.waitForFunction(() => { const c = document.querySelector(".wv-homecol"); return !!c && !c.hidden; }, null, { timeout: 10_000 });
+  await page.waitForTimeout(400);
+}
+
+test("7. a mouse click on the ✕ moves nothing: the column closes and the search field is not handed anything", async (t) => {
+  if (!chromium) return t.skip(skipReason);
+  if (!HOUSE) return t.skip(NO_HOUSE);
+  const { page, errors } = await openPage();
+  await openByPointer(page, false);
+  await page.locator(".wv-homecol-close").click();
+  await page.waitForTimeout(300);
+  assert.equal(await columnOpen(page), false, "premise: the ✕ puts the column away");
+  assert.notEqual(await focusNow(page), "the search field", "a mouse's click on the ✕ was treated as the keyboard's");
+  await page.close();
+  assert.deepEqual(errors, [], "the page threw: " + errors.join(" | "));
+});
+
+test("8. a TAP on the ✕ at a phone's width moves nothing: no field takes focus and raises the phone's keyboard", async (t) => {
+  if (!chromium) return t.skip(skipReason);
+  if (!HOUSE) return t.skip(NO_HOUSE);
+  const { page, errors } = await openPage({ width: 390, height: 844 }, { touch: true });
+  await openByPointer(page, true);
+  await page.locator(".wv-homecol-close").tap();
+  await page.waitForTimeout(300);
+  assert.equal(await columnOpen(page), false, "premise: the ✕ puts the column away");
+  const now = await page.evaluate(() => {
+    const a = document.activeElement;
+    return { body: !a || a === document.body, field: !!a?.matches?.("input, textarea, [contenteditable]"), name: a ? (a.getAttribute("aria-label") || a.className || a.tagName) : "" };
+  });
+  assert.equal(now.field, false, "a tap on the ✕ put focus in a field (" + now.name + "): a phone raises its keyboard over the map");
+  assert.equal(now.body, true, "a tap on the ✕ moved focus to " + now.name + ": a pointer's focus is never moved");
+  await page.close();
+  assert.deepEqual(errors, [], "the page threw: " + errors.join(" | "));
+});
+
+test("9. a tapped search hit that opens no column (a resident) does not put focus back in the search field", async (t) => {
+  if (!chromium) return t.skip(skipReason);
+  const { page, errors } = await openPage({ width: 390, height: 844 }, { touch: true });
+  await page.evaluate(() => document.activeElement?.blur?.());
+  await page.keyboard.press("/");
+  await page.keyboard.type(PERSON.handle, { delay: 8 });
+  const hit = page.locator(`.wv-search-hit[data-hit="${PERSON.handle}"]`);
+  await hit.waitFor({ timeout: 10_000 });
+  assert.equal(await hit.getAttribute("data-kind"), "person", "premise: the hit is a resident's, which opens no column");
+  await hit.tap();
+  await page.waitForTimeout(500);
+  assert.equal(await columnOpen(page), false, "premise: a resident hit opens no column");
+  assert.notEqual(await focusNow(page), "the search field", "a tap on a resident hit put focus back in the field: a phone raises its keyboard again");
   await page.close();
   assert.deepEqual(errors, [], "the page threw: " + errors.join(" | "));
 });
@@ -340,4 +418,24 @@ test("6e. takeFocus lands on the column's name, and says false when nothing is o
   assert.equal(col.takeFocus(), true);
   assert.equal(doc.activeElement, title);
   assert.equal(title.getAttribute("tabindex"), "-1", "a name is focusable by script only, never a Tab stop");
+});
+
+test("6f. focus a pointer put inside the column (not :focus-visible) is not the keyboard's, and is not moved", () => {
+  const { doc, node } = standIn();
+  const host = doc.body.appendChild(node("aside")), search = doc.body.appendChild(node("input", "search"));
+  const col = createHomeColumn({ doc, host, returnFocus: () => search });
+  col.open(view("rig-x/one"));                                       // opened from the map: no opener
+  const x = host.appendChild(node("button", "close"));
+  x.matches = (sel) => sel === ":focus-visible" ? false : false;   // a click or a tap focused it: the browser withholds the ring
+  x.focus();
+  col.close();
+  assert.notEqual(doc.activeElement, search, "a pointer's press on the ✕ was treated as the keyboard's");
+  assert.equal(doc.activeElement, doc.body, "premise: the ✕ left with the column and took focus with it, as on main");
+
+  col.open(view("rig-x/two"));
+  const y = host.appendChild(node("button", "close"));
+  y.matches = (sel) => sel === ":focus-visible";                     // the same press by key: the keyboard's
+  y.focus();
+  col.close();
+  assert.equal(doc.activeElement, search, "the keyboard's close no longer gives the keyboard back");
 });

@@ -1101,12 +1101,17 @@ export function createHomeColumn({ doc, host, readHome, imagePath = null, reside
   // INSIDE the column keeps the opener it had. On close, and only if the keyboard was inside the column, it goes back to the opener if
   // that is still on the page and drawn; otherwise to the host's `returnFocus()`; otherwise it stays where the browser put it. A
   // pointer, or a keyboard that was elsewhere, sees no difference: nothing is focused that the reader was not already in.
+  // A POINTER IS NEVER MOVED (Truey's review of World #525, 2026-12-17): a click or a tap on the ✕ focuses the ✕ too, so "focus
+  // was inside" alone would send a phone's tap to the search field and raise its keyboard over the map. So the focus inside must
+  // also be the keyboard's: `:focus-visible`, which the browser gives a node reached by keys and withholds from one a pointer
+  // pressed. A document that cannot say (no `matches`) is taken at its word that the focus is the keyboard's.
   let opener = null;
   const holds = (node) => !!node && node !== host && !!host?.contains?.(node);
+  const keyboards = (node) => { try { return typeof node?.matches !== "function" || node.matches(":focus-visible"); } catch { return true; } };
   const drawn = (node) => !!node && node.isConnected !== false && !node.disabled && !node.closest?.("[hidden]")
     && (typeof node.getClientRects !== "function" || node.getClientRects().length > 0);
   function close() {
-    const had = holds(doc?.activeElement ?? null);
+    const had = holds(doc?.activeElement ?? null) && keyboards(doc.activeElement);
     const back = opener;
     opener = null;
     shown = null; lastView = null; painted = null;
