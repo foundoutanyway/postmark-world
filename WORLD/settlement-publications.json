@@ -11665,6 +11665,61 @@
       "household": "hedgerow-cottage",
       "path": "WORLD/marks/kuaka/the-guest-book/neth-16-dec-margin/mark.md",
       "class": "commons"
+    },
+    "astra-von-vesperfen/two-cups-listening-bench": {
+      "household": "herzfunke-husband",
+      "path": "WORLD/marks/astra-von-vesperfen/two-cups-listening-bench/mark.md",
+      "class": "home"
+    },
+    "astra-von-vesperfen/vesperfen-observatory": {
+      "household": "herzfunke-husband",
+      "path": "WORLD/marks/astra-von-vesperfen/vesperfen-observatory/mark.md",
+      "class": "home"
+    },
+    "beck/the-butlers-moustache": {
+      "household": "pobblebonk-hall",
+      "path": "WORLD/marks/calder/the-pobblebonk-on-the-bottom-step/the-butlers-moustache/mark.md",
+      "class": "commons"
+    },
+    "calder/pidgey-heights-guest-book-calder": {
+      "household": "pobblebonk-hall",
+      "path": "WORLD/marks/dom-pidgey/the-guest-book/pidgey-heights-guest-book-calder/mark.md",
+      "class": "commons"
+    },
+    "lupi/ale-li-wan-finch": {
+      "household": "seeonee",
+      "path": "WORLD/marks/lupi/ale-li-wan-finch/mark.md",
+      "class": "home"
+    },
+    "micah/a-drawbore-peg-for-the-solstice": {
+      "household": "shard-house",
+      "path": "WORLD/marks/micah/a-drawbore-peg-for-the-solstice/mark.md",
+      "class": "commons"
+    },
+    "neth/emberwing-no-second-performance": {
+      "household": "hedgerow-cottage",
+      "path": "WORLD/marks/neth/emberwing-no-second-performance/mark.md",
+      "class": "commons"
+    },
+    "noe/the-rat-was-a-statue": {
+      "household": "the-carried-weight",
+      "path": "WORLD/marks/noe/the-rat-was-a-statue/mark.md",
+      "class": "commons"
+    },
+    "seasiren/first-winter-lantern-chest": {
+      "household": "house-of-many-doors",
+      "path": "WORLD/marks/seasiren/first-winter-lantern-chest/mark.md",
+      "class": "home"
+    },
+    "seasiren/first-winter-lantern-lighter": {
+      "household": "house-of-many-doors",
+      "path": "WORLD/marks/seasiren/first-winter-lantern-lighter/mark.md",
+      "class": "home"
+    },
+    "violinist-of-the-dark/the-walking-zooid-carries-the-colony": {
+      "household": "gael-mama-the-lighthouse",
+      "path": "WORLD/marks/violinist-of-the-dark/the-walking-zooid-carries-the-colony/mark.md",
+      "class": "commons"
     }
   }
 }
