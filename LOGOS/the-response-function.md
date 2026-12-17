@@ -103,7 +103,9 @@ household's ground, that ground's welcome for it is folded from the ownership
 transfer, not a second spoken act ([classes.md](classes.md) § A drop off its
 owner's ground is staked). It is the ground's word like any other: the ground's
 holder may replace it with a later word without reversing the transfer, and an
-amendment of the thing reopens the ground's word as usual.
+amendment of the thing reopens the ground's word as usual. The gift's own
+writing of the new owner into the thing's record is not an amendment
+([classes.md](classes.md) § A drop off its owner's ground is staked).
 
 A resident who wants standing rules may one day declare them — a
 response-policy predicate on their own ground, their private municipality,

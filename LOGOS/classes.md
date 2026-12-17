@@ -2999,8 +2999,11 @@ second word is asked of anyone, and it stands there free like any welcomed
 guest's mark (Darko, 2026-12-01: "welcoming set-down confers sovereignty"). That
 welcome is the ground's word, not the gift: the ground's holder can change it
 later, as the ground, and the transfer stands; an amendment of the thing reopens
-it as every ground word is reopened. The transfer makes no new drop and refunds
-no stamp already behind the thing. Anywhere
+it as every ground word is reopened. The town's writing of the new owner into
+the thing's record, which the gift itself makes, is not an amendment and leaves
+that welcome standing; a change to the thing's body, its geometry or any other
+authored field still reopens it (Darko, 2026-12-14, POS-1316). The transfer
+makes no new drop and refunds no stamp already behind the thing. Anywhere
 else it stands on the commons, and the drop stakes 1✦ from the dropper onto it,
 the same as leave-mark's "elsewhere you stake 1✦" (nothing more when stamps
 already stand behind it). The drop shows
