@@ -1017,7 +1017,7 @@ export function renderHomeColumn(doc, host, model, { imagePath = null } = {}) {
  * for the same reason: a rebuild under the reader's cursor loses their scroll
  * position in the middle of a paragraph.
  */
-export function createHomeColumn({ doc, host, readHome, imagePath = null, residentHref = null } = {}) {
+export function createHomeColumn({ doc, host, readHome, imagePath = null, residentHref = null, returnFocus = null } = {}) {
   const cache = new Map();     // handle → { door } | { error }
   // THE COLUMN HAS NO DOOR HANDLER OF ITS OWN (2026-09-11). For a few hours it
   // had one — a click delegate on the host calling an `onEnter` callback — and
@@ -1094,12 +1094,43 @@ export function createHomeColumn({ doc, host, readHome, imagePath = null, reside
     }), { imagePath });
   };
 
+  // THE COLUMN GIVES THE KEYBOARD BACK (WCAG 2.4.3, Focus Order). Closing it (Escape, its ✕, anything that clears the selection)
+  // empties it, and a focused node that leaves the page takes the keyboard with it: the browser drops focus on <body>, so a keyboard
+  // or screen-reader reader starts again from the top of the page. So the column keeps `opener`: whatever held the keyboard, OUTSIDE
+  // the column, when a subject was last opened from outside it (a Telling card, a Lately line, a search hit). A subject reached from
+  // INSIDE the column keeps the opener it had. On close, and only if the keyboard was inside the column, it goes back to the opener if
+  // that is still on the page and drawn; otherwise to the host's `returnFocus()`; otherwise it stays where the browser put it. A
+  // pointer, or a keyboard that was elsewhere, sees no difference: nothing is focused that the reader was not already in.
+  // A POINTER IS NEVER MOVED (Truey's review of World #525, 2026-12-17): a click or a tap on the ✕ focuses the ✕ too, so "focus
+  // was inside" alone would send a phone's tap to the search field and raise its keyboard over the map. So the focus inside must
+  // also be the keyboard's: `:focus-visible`, which the browser gives a node reached by keys and withholds from one a pointer
+  // pressed. A document that cannot say (no `matches`) is taken at its word that the focus is the keyboard's.
+  let opener = null;
+  const holds = (node) => !!node && node !== host && !!host?.contains?.(node);
+  const keyboards = (node) => { try { return typeof node?.matches !== "function" || node.matches(":focus-visible"); } catch { return true; } };
+  const drawn = (node) => !!node && node.isConnected !== false && !node.disabled && !node.closest?.("[hidden]")
+    && (typeof node.getClientRects !== "function" || node.getClientRects().length > 0);
   function close() {
+    const had = holds(doc?.activeElement ?? null) && keyboards(doc.activeElement);
+    const back = opener;
+    opener = null;
     shown = null; lastView = null; painted = null;
     if (!host) return;
     host.hidden = true;
     host.parentElement?.classList.remove("has-homecol");
     while (host.firstChild) host.removeChild(host.firstChild);
+    if (!had) return;
+    const to = drawn(back) ? back : (returnFocus?.() ?? null);
+    if (drawn(to)) to.focus?.();
+  }
+  /** a subject opened from somewhere the keyboard cannot stay (a search hit that goes away when it is picked): the keyboard goes to
+   *  the column's name, where a reader of it starts. False when nothing is open, so the caller can put it somewhere else. */
+  function takeFocus() {
+    const to = shown === null || host?.hidden ? null : host?.querySelector?.(".wv-homecol-title");
+    if (!to) return false;
+    to.setAttribute("tabindex", "-1");
+    to.focus?.({ preventScroll: true });
+    return true;
   }
 
   // A column that hosts the circle reader keeps ONE key for the life of the conversation, so a repaint never rebuilds the reader under the
@@ -1171,6 +1202,9 @@ export function createHomeColumn({ doc, host, readHome, imagePath = null, reside
     if (!host || !doc || !view?.handle || !view?.key) return false;
     lastView = view;
     if (shown === view.key) { liveUpdate(view); return true; }
+    // a NEW subject: opened from outside the column, it is the keyboard's new way back (or none, for a pointer on the map); from inside, the old one stands
+    const active = doc.activeElement ?? null;
+    if (!holds(active)) opener = active && active !== doc.body ? active : null;
     shown = view.key;
     host.hidden = false;
     host.parentElement?.classList.add("has-homecol");
@@ -1199,7 +1233,7 @@ export function createHomeColumn({ doc, host, readHome, imagePath = null, reside
 
   // the circle reader refreshes itself in place (it keeps the reader's scroll and focus and offers new says); the column never repaints for it
   const refreshReader = () => host?.__circleReader?.refresh({ quiet: true });
-  return { open, close, isOpen: () => shown !== null, shownKey: () => shown, refreshReader, refreshIdentities, reader: () => host?.__circleReader ?? null };
+  return { open, close, takeFocus, isOpen: () => shown !== null, shownKey: () => shown, refreshReader, refreshIdentities, reader: () => host?.__circleReader ?? null };
 }
 
 // ── the dress ───────────────────────────────────────────────────────────────
