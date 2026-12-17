@@ -16172,6 +16172,9 @@ export function mountViewer(appEl) {
     // the column's enter button IS the little card's enter verb — same class,
     // same `data-enter`, same root click delegate, same sheet for terms and
     // refusals (crossInto). No callback: a second handler here crossed twice.
+    // WCAG 2.4.3: when the column closes with the keyboard in it and whatever opened it has left the page (a search hit
+    // is gone once picked), the keyboard goes to the search field, the page's own way to the next place: never the top of the page
+    returnFocus: () => $(root, ".wv-search-input"),
   });
   // WLD-249: when this viewer's host sets (or sets again, or clears) its speaker identity, the open conversation's labels are drawn again in place
   // (the column's speakers row, plain lines and its reader's bylines): no remount, no read, the camera and selection untouched
@@ -18268,6 +18271,10 @@ export function mountViewer(appEl) {
     if (hit) {
       actOnSearchHit(hit.dataset.kind, hit.dataset.hit);
       clearSearch();
+      // the hit just pressed is gone with the list, and the keyboard with it (to the top of the page, WCAG 2.4.3): it goes to
+      // the column the hit opened, at its name, or back to the search field when the hit opened none. A pointer's focus was
+      // on the hit too, and is put somewhere real the same way.
+      if (!hit.isConnected || !hit.getClientRects().length) { if (!homeColumn.takeFocus()) searchPill().focus(); }
       return;
     }
     const dot = e.target.closest("[data-tour-to]");
