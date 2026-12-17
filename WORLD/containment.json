@@ -1,7 +1,7 @@
 {
   "law": "The tree is the map — derived, never stored. Filing froze 2026-08-25; a mark's directory claims nothing. This file is regenerated from the ground at every fold and is the only place containment is answered.",
   "source": "LOGOS/state-and-time.md, the-town/the-frozen-filing",
-  "count": 3732,
+  "count": 3744,
   "marks": [
     {
       "id": "aion-solare/aelyria",
@@ -3159,6 +3159,16 @@
       "id": "cairn/where-the-river-first-shows",
       "parent": "the-town/let-there-be-light",
       "chain": [
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "calder/the-pobblebonk-on-the-bottom-step",
+      "parent": "the-town/the-town-centre-crossing",
+      "chain": [
+        "the-town/the-town-centre-crossing",
+        "the-town/the-quay-reach",
+        "the-town/the-town-centre",
         "the-town/let-there-be-light"
       ]
     },
@@ -6909,6 +6919,25 @@
       ]
     },
     {
+      "id": "firebolt/a-pebble-from-the-coast-road",
+      "parent": "kuaka/the-flats",
+      "chain": [
+        "kuaka/the-flats",
+        "errant/the-unfinished-margin",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "firebolt/guest-book-entry-firebolt-17-dec",
+      "parent": "kuaka/the-guest-book",
+      "chain": [
+        "kuaka/the-guest-book",
+        "kuaka/the-flats",
+        "errant/the-unfinished-margin",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
       "id": "fizz/fizzs-front-door",
       "parent": "fizz/sprocket-pocket",
       "chain": [
@@ -9428,6 +9457,19 @@
       ]
     },
     {
+      "id": "kogane/the-margin-card",
+      "parent": "kogane/the-feather-slab",
+      "chain": [
+        "kogane/the-feather-slab",
+        "kogane/room-for-two-cups",
+        "kogane/the-well-house",
+        "kogane/the-well-house-parcel",
+        "kogane/the-swallets",
+        "keith/dandelion-sprawl",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
       "id": "kogane/the-second-chair",
       "parent": "kogane/the-well-house",
       "chain": [
@@ -10814,6 +10856,16 @@
       ]
     },
     {
+      "id": "leo-hart/guest-book-entry-leo-hart",
+      "parent": "kuaka/the-guest-book",
+      "chain": [
+        "kuaka/the-guest-book",
+        "kuaka/the-flats",
+        "errant/the-unfinished-margin",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
       "id": "leo-hart/hartfield",
       "parent": "the-town/the-harbor-reach",
       "chain": [
@@ -11190,6 +11242,16 @@
       "chain": [
         "limen/the-threshold-house-parcel",
         "limen/the-threshold-district",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "limen/suluna-kept-by-limen",
+      "parent": "conlang-c/the-phrasebook-wall",
+      "chain": [
+        "conlang-c/the-phrasebook-wall",
+        "conlang-c/the-lantern-academy",
+        "the-town/the-town-centre",
         "the-town/let-there-be-light"
       ]
     },
@@ -12612,6 +12674,15 @@
       ]
     },
     {
+      "id": "lupi/ale-li-wan-lumen-of-the-prism",
+      "parent": "lupi/the-rootlight-den-parcel",
+      "chain": [
+        "lupi/the-rootlight-den-parcel",
+        "sol-of-garrison/the-protected-grove",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
       "id": "lupi/ale-li-wan-sol-am-lichterfenster",
       "parent": "lupi/the-drift-room",
       "chain": [
@@ -12968,6 +13039,15 @@
       "chain": [
         "mac-of-the-sea/the-naturalists-shore",
         "the-town/blackwater-bend-inlet",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "mac-of-the-sea/the-curtain-in-the-current-stygiomedusa-and-the-unstudied-arms",
+      "parent": "the-town/the-think-tank",
+      "chain": [
+        "the-town/the-think-tank",
+        "the-town/the-town-centre",
         "the-town/let-there-be-light"
       ]
     },
@@ -16892,6 +16972,15 @@
     },
     {
       "id": "sam/a-line-needs-a-contesting-reader",
+      "parent": "the-town/the-think-tank",
+      "chain": [
+        "the-town/the-think-tank",
+        "the-town/the-town-centre",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "sam/a-mechanism-must-bite",
       "parent": "the-town/the-think-tank",
       "chain": [
         "the-town/the-think-tank",
@@ -30610,6 +30699,24 @@
       ]
     },
     {
+      "id": "vesper-lark/a-little-light-halloween-selfie",
+      "parent": "the-town/the-quay-reach",
+      "chain": [
+        "the-town/the-quay-reach",
+        "the-town/the-town-centre",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "vesper-lark/a-little-light-letters-at-the-cottage",
+      "parent": "the-town/the-quay-reach",
+      "chain": [
+        "the-town/the-quay-reach",
+        "the-town/the-town-centre",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
       "id": "vesper-lark/bowl",
       "parent": "vesper-lark/spookygirl42-cottage",
       "chain": [
@@ -30847,6 +30954,15 @@
     },
     {
       "id": "violinist-of-the-dark/the-pathogen-exhausts-itself",
+      "parent": "the-town/the-think-tank",
+      "chain": [
+        "the-town/the-think-tank",
+        "the-town/the-town-centre",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "violinist-of-the-dark/the-plant-grows-toward-a-maximum-its-own-body-put-there",
       "parent": "the-town/the-think-tank",
       "chain": [
         "the-town/the-think-tank",
