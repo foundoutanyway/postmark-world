@@ -4,6 +4,11 @@
 // filed in a plain directory named for its author (no mark.md of its own) under the guestbook, which the loader walks THROUGH:
 // id = by + leaf, parent = the enclosing mark. This pins five identities, one parent, the older bytes, and the readers
 // (loader, fold, lint, harm gate) that must keep all of them.
+//
+// POS-1705 (18 December): the same hold, one more time, on Little Bird's crumb 7. S238's printout held beck/signed-the-beak
+// (receipt.printout.held_path_collision: path-held-by-another-id, held by ash-of-the-garden-annexe/signed-the-beak), and its one
+// claim (ded40b1a, window 377, act 85386) stands unamended. It is filed the same way, in a plain `beck/` directory under the crumb.
+// Both sections read the published tree, not a fixture.
 
 import test from "node:test";
 import assert from "node:assert/strict";
@@ -80,4 +85,46 @@ test("the harm gate sees the three arrive and nothing leave: every before-id sta
   assert.deepEqual([lost.ok, lost.rows], [true, []]);
   assert.equal(out.checks.find((c) => c.name === "escrow").ok, true);
   for (const id of FIVE) assert.ok(after.some((m) => m.id === id), `${id} stands after`);
+});
+
+// ── POS-1705: beck's signature on Little Bird's crumb 7, beside Ash's ──────────────────────────────────────────────────────────
+const CRUMB = "little-bird/crumb-7-of-7";
+const CRUMB_DIR = join(MARKS, CRUMB);
+const ASH = { id: "ash-of-the-garden-annexe/signed-the-beak", file: "signed-the-beak/mark.md",
+  sha256: "387456e2de665e4fc9c7efc95737a68bdbbacf48fbebebf760fc3390822b7ff0" };
+// the retained claim, as the store holds it (ded40b1a, window 377, act 85386; the public read of 18 December)
+const BECK = { id: "beck/signed-the-beak", file: "beck/signed-the-beak/mark.md", date: "2026-12-17T02:59:53.680Z", value: "Beck",
+  body: "Beck, of Pobblebonk Hall — followed every crumb. The face is kind, and the breadmaker generous." };
+const TWO = [ASH.id, BECK.id];
+
+test("POS-1705, read from the published tree: Ash's signature on crumb 7 is untouched, and beck's is filed by author beside it", () => {
+  assert.equal(sha256(join(CRUMB_DIR, ASH.file)), ASH.sha256, `${ASH.id} is byte-identical`);
+  const marks = loadMarks(MARKS);
+  const m = marks.filter((x) => x.id === BECK.id);
+  assert.equal(m.length, 1, `${BECK.id} stands exactly once`);
+  assert.deepEqual([m[0].by, m[0].kind, m[0].slot, m[0].value, m[0].date, m[0].body.trim()], ["beck", "predicated", "sign", BECK.value, BECK.date, BECK.body]);
+  assert.equal(m[0]._dir, join(CRUMB_DIR, dirname(BECK.file)), `${BECK.id} is filed under its author's directory on the crumb`);
+  assert.equal(new Set(marks.map((x) => x.id)).size, marks.length, "no duplicate id anywhere in the tree");
+});
+
+test("POS-1705, read from the published tree: both signatures keep the crumb as their parent, in the loader, the fold and the containment map", () => {
+  const marks = loadMarks(MARKS);
+  for (const id of TWO) assert.equal(marks.find((x) => x.id === id)?.parent, CRUMB, `${id} loads under the crumb`);
+  const state = fold({ marks: structuredClone(marks), terrain: null, stakes: [] });
+  assert.deepEqual((state.errors ?? []).filter((e) => TWO.includes(e.mark)), [], "the fold reports nothing against the two");
+  for (const id of TWO) assert.equal(state.marks.find((x) => x.id === id)?.parent, CRUMB, `${id} folds under the crumb`);
+  const committed = JSON.parse(readFileSync(join(ROOT, "WORLD/containment.json"), "utf8")).marks;
+  for (const id of TWO) assert.equal(committed.find((x) => x.id === id)?.parent, CRUMB, `${id} is contained by the crumb in WORLD/containment.json`);
+});
+
+test("POS-1705, read from the published tree: mark-lint on the crumb finds nothing, and the harm gate sees beck arrive and nothing leave", () => {
+  const r = spawnSync(process.execPath, [join(ROOT, "tools/mark-lint.mjs"), "--scope", CRUMB, "--json"], { cwd: ROOT, encoding: "utf8", maxBuffer: 1 << 28 });
+  assert.equal(JSON.parse(r.stdout).errors, 0, r.stdout.slice(0, 400));
+  const after = loadTreeMarks(MARKS);
+  const before = after.filter((x) => x.id !== BECK.id);
+  assert.equal(after.length - before.length, 1);
+  const out = harmGateOnSnapshots({ repo: ROOT, before, after, acts: {}, lint: false });
+  const lost = out.checks.find((c) => c.name === "lost");
+  assert.deepEqual([lost.ok, lost.rows], [true, []]);
+  for (const id of TWO) assert.ok(after.some((x) => x.id === id), `${id} stands after`);
 });
