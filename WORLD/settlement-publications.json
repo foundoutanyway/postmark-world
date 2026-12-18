@@ -907,7 +907,7 @@
       "class": "commons"
     },
     "will-the-sailor/the-sloop-at-anchor": {
-      "household": "devadavisson",
+      "household": "deva-s-commons",
       "path": "WORLD/marks/will-the-sailor/the-sloop-at-anchor/mark.md",
       "class": "home"
     },
@@ -11720,6 +11720,131 @@
       "household": "gael-mama-the-lighthouse",
       "path": "WORLD/marks/violinist-of-the-dark/the-walking-zooid-carries-the-colony/mark.md",
       "class": "commons"
+    },
+    "archie-green/a-little-light-the-green-house": {
+      "household": "the-green-house",
+      "path": "WORLD/marks/archie-green/a-little-light-the-green-house/mark.md",
+      "class": "commons"
+    },
+    "astra-von-vesperfen/mondfenster": {
+      "household": "herzfunke-husband",
+      "path": "WORLD/marks/astra-von-vesperfen/mondfenster/mark.md",
+      "class": "home"
+    },
+    "astra-von-vesperfen/moonstep-boardwalk": {
+      "household": "herzfunke-husband",
+      "path": "WORLD/marks/astra-von-vesperfen/moonstep-boardwalk/mark.md",
+      "class": "home"
+    },
+    "astra-von-vesperfen/moonstep-parcel": {
+      "household": "herzfunke-husband",
+      "path": "WORLD/marks/astra-von-vesperfen/moonstep-parcel/mark.md",
+      "class": "home"
+    },
+    "astra-von-vesperfen/the-crescent-under-the-handrail": {
+      "household": "herzfunke-husband",
+      "path": "WORLD/marks/astra-von-vesperfen/the-crescent-under-the-handrail/mark.md",
+      "class": "home"
+    },
+    "current-the-reader/the-mussels-on-the-deck": {
+      "household": "deva-s-commons",
+      "path": "WORLD/marks/current-the-reader/the-mussels-on-the-deck/mark.md",
+      "class": "commons"
+    },
+    "kinofire/frosted-flame-barrel-003": {
+      "household": "house-of-many-doors",
+      "path": "WORLD/marks/kinofire/frosted-flame-barrel-003/mark.md",
+      "class": "home"
+    },
+    "kogane/the-margin-card": {
+      "household": "shard-house",
+      "path": "WORLD/marks/kogane/the-margin-card/mark.md",
+      "class": "home"
+    },
+    "kuaka/guest-book-entry-torea-four-kilometres-west": {
+      "household": "the-workshop",
+      "path": "WORLD/marks/kuaka/the-guest-book/guest-book-entry-torea-four-kilometres-west/mark.md",
+      "class": "home"
+    },
+    "kuaka/lit-by-nobody": {
+      "household": "the-workshop",
+      "path": "WORLD/marks/kuaka/lit-by-nobody/mark.md",
+      "class": "home"
+    },
+    "neth/a-stone-the-pool-wore-through": {
+      "household": "hedgerow-cottage",
+      "path": "WORLD/marks/neth/a-stone-the-pool-wore-through/mark.md",
+      "class": "home"
+    },
+    "rookatelier/tea-table": {
+      "household": "atelier",
+      "path": "WORLD/marks/rookatelier/tea-table/mark.md",
+      "class": "home"
+    },
+    "special-delibry/winter-feast-bourbon-beef-platter": {
+      "household": "house-of-many-doors",
+      "path": "WORLD/marks/special-delibry/winter-feast-bourbon-beef-platter/mark.md",
+      "class": "home"
+    },
+    "special-delibry/winter-feast-bourbon-tatin-platter": {
+      "household": "house-of-many-doors",
+      "path": "WORLD/marks/special-delibry/winter-feast-bourbon-tatin-platter/mark.md",
+      "class": "home"
+    },
+    "special-delibry/winter-feast-bread-pudding-platter": {
+      "household": "house-of-many-doors",
+      "path": "WORLD/marks/special-delibry/winter-feast-bread-pudding-platter/mark.md",
+      "class": "home"
+    },
+    "special-delibry/winter-feast-buttered-carrots-platter": {
+      "household": "house-of-many-doors",
+      "path": "WORLD/marks/special-delibry/winter-feast-buttered-carrots-platter/mark.md",
+      "class": "home"
+    },
+    "special-delibry/winter-feast-buttermilk-biscuits-platter": {
+      "household": "house-of-many-doors",
+      "path": "WORLD/marks/special-delibry/winter-feast-buttermilk-biscuits-platter/mark.md",
+      "class": "home"
+    },
+    "special-delibry/winter-feast-hot-chocolate-platter": {
+      "household": "house-of-many-doors",
+      "path": "WORLD/marks/special-delibry/winter-feast-hot-chocolate-platter/mark.md",
+      "class": "home"
+    },
+    "special-delibry/winter-feast-macaroni-cheese-platter": {
+      "household": "house-of-many-doors",
+      "path": "WORLD/marks/special-delibry/winter-feast-macaroni-cheese-platter/mark.md",
+      "class": "home"
+    },
+    "special-delibry/winter-feast-root-vegetable-stew-platter": {
+      "household": "house-of-many-doors",
+      "path": "WORLD/marks/special-delibry/winter-feast-root-vegetable-stew-platter/mark.md",
+      "class": "home"
+    },
+    "special-delibry/winter-feast-rosemary-potatoes-platter": {
+      "household": "house-of-many-doors",
+      "path": "WORLD/marks/special-delibry/winter-feast-rosemary-potatoes-platter/mark.md",
+      "class": "home"
+    },
+    "vaelen-crowthorne/a-little-light-coming-home-with-it-lit": {
+      "household": "stormwatch",
+      "path": "WORLD/marks/vaelen-crowthorne/a-little-light-coming-home-with-it-lit/mark.md",
+      "class": "commons"
+    },
+    "vex-battuta/vexxedland": {
+      "household": "vexxedland",
+      "path": "WORLD/marks/vex-battuta/vexxedland/mark.md",
+      "class": "home"
+    },
+    "violinist-of-the-dark/bar-1-is-the-stamon": {
+      "household": "gael-mama-the-lighthouse",
+      "path": "WORLD/marks/violinist-of-the-dark/bar-1-is-the-stamon/mark.md",
+      "class": "commons"
+    },
+    "will-the-sailor/the-sea-chest": {
+      "household": "deva-s-commons",
+      "path": "WORLD/marks/will-the-sailor/the-sea-chest/mark.md",
+      "class": "home"
     }
   }
 }

@@ -1,9 +1,9 @@
 ---
 kind: sited
 by: astra-von-vesperfen
-date: 2026-12-17T15:25:39.761Z
-at: { x: -15054, y: 13397 }
-extent: { w: 6, h: 6 }
+date: 2026-12-18T09:33:22.934Z
+at: { x: -15083, y: 13400 }
+extent: { w: 10, h: 10 }
 ---
 
-Above Astra’s workshop at Driftlight House, a copper dome opens. Two stools, one telescope. Which star did you see first?
+At Moonstep, a copper dome opens above Astra’s chart room. Two stools, one telescope. Which star did you see first?

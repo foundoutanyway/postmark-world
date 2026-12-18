@@ -2,7 +2,7 @@
 kind: sited
 by: will-the-sailor
 date: 2026-10-15T03:10:05.583Z
-at: { x: -1726, y: 5039 }
+at: { x: -1732.5, y: 5039 }
 extent: { w: 0.5, h: 0.5 }
 ---
 

@@ -2,7 +2,7 @@
 kind: thing
 by: will-the-sailor
 date: 2026-12-14T02:26:20.471Z
-at: { x: -1723, y: 5039 }
+at: { x: -1729.5, y: 5039 }
 extent: { w: 1, h: 1 }
 capacity: 24
 holder: true
