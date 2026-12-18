@@ -118,8 +118,11 @@ test("POS-1705, read from the published tree: both signatures keep the crumb as 
 });
 
 test("POS-1705, read from the published tree: mark-lint on the crumb finds nothing, and the harm gate sees beck arrive and nothing leave", () => {
-  const r = spawnSync(process.execPath, [join(ROOT, "tools/mark-lint.mjs"), "--scope", CRUMB, "--json"], { cwd: ROOT, encoding: "utf8", maxBuffer: 1 << 28 });
-  assert.equal(JSON.parse(r.stdout).errors, 0, r.stdout.slice(0, 400));
+  // the scope is a tree path: a bare `<author>/<slug>` scope resolves under the repo root, lints nothing and answers 0 errors
+  const r = spawnSync(process.execPath, [join(ROOT, "tools/mark-lint.mjs"), "--scope", `WORLD/marks/${CRUMB}`, "--json"], { cwd: ROOT, encoding: "utf8", maxBuffer: 1 << 28 });
+  const lint = JSON.parse(r.stdout);
+  assert.equal(lint.marks, 3, `mark-lint read the crumb and both signatures under it (${r.stdout.slice(0, 200)})`);
+  assert.equal(lint.errors, 0, r.stdout.slice(0, 400));
   const after = loadTreeMarks(MARKS);
   const before = after.filter((x) => x.id !== BECK.id);
   assert.equal(after.length - before.length, 1);
