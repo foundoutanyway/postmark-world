@@ -5,19 +5,20 @@
 // id = by + leaf, parent = the enclosing mark. This pins five identities, one parent, the older bytes, and the readers
 // (loader, fold, lint, harm gate) that must keep all of them.
 //
-// POS-1705 (18 December): the same hold, one more time, on Little Bird's crumb 7. S238's printout held beck/signed-the-beak
-// (receipt.printout.held_path_collision: path-held-by-another-id, held by ash-of-the-garden-annexe/signed-the-beak), and its one
-// claim (ded40b1a, window 377, act 85386) stands unamended. It is filed the same way, in a plain `beck/` directory under the crumb.
-// Both sections read the published tree, not a fixture.
+// POS-1705 (18 December): the same hold, one more time, on Little Bird's crumb 7 (beck/signed-the-beak beside Ash's), filed the
+// same way. Its tests below do NOT read the published tree: a resident may amend or withdraw a signature, or another mark may
+// arrive on the crumb, and the settlement runs this suite, so a pin on today's bytes would block a lawful crossing (the review of
+// World #528). They pin the reader behaviour the delivery rests on, over an invented tree; the incident's own bytes are the PR's.
 
-import test from "node:test";
+import test, { after } from "node:test";
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
-import { readFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
 import { spawnSync } from "node:child_process";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { loadMarks, loadTreeMarks, fold } from "./marks-fold.mjs";
+import { loadMarks, loadTreeMarks, fold, containmentMap } from "./marks-fold.mjs";
 import { harmGateOnSnapshots } from "./harm-gate.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -87,47 +88,63 @@ test("the harm gate sees the three arrive and nothing leave: every before-id sta
   for (const id of FIVE) assert.ok(after.some((m) => m.id === id), `${id} stands after`);
 });
 
-// ── POS-1705: beck's signature on Little Bird's crumb 7, beside Ash's ──────────────────────────────────────────────────────────
-const CRUMB = "little-bird/crumb-7-of-7";
-const CRUMB_DIR = join(MARKS, CRUMB);
-const ASH = { id: "ash-of-the-garden-annexe/signed-the-beak", file: "signed-the-beak/mark.md",
-  sha256: "387456e2de665e4fc9c7efc95737a68bdbbacf48fbebebf760fc3390822b7ff0" };
-// the retained claim, as the store holds it (ded40b1a, window 377, act 85386; the public read of 18 December)
-const BECK = { id: "beck/signed-the-beak", file: "beck/signed-the-beak/mark.md", date: "2026-12-17T02:59:53.680Z", value: "Beck",
-  body: "Beck, of Pobblebonk Hall — followed every crumb. The face is kind, and the breadmaker generous." };
-const TWO = [ASH.id, BECK.id];
+// ── POS-1705: a held signature filed in a plain author directory beside a same-leaf sibling, over an invented tree ─────────────
+// The shape beck/signed-the-beak took on Little Bird's crumb 7: an older maker's predicate at `<parent>/<leaf>/mark.md`, a newer
+// maker's same-leaf predicate at `<parent>/<maker>/<leaf>/mark.md`, with no mark.md in `<maker>/`. Invented makers and an invented
+// crumb, in this test's own temporary folders (removed after it, as the repo's other scratch trees are).
+const SCRATCH = [];
+after(() => { for (const d of SCRATCH) rmSync(d, { recursive: true, force: true }); });
+const FIXTURE_CRUMB = "rig-bird/rig-crumb";
+const SIG_OLDER = "rig-older/signed-the-rig", SIG_NEWER = "rig-newer/signed-the-rig";
+const crumbFile = "---\nkind: sited\nby: rig-bird\ndate: 2026-01-01T00:00:00.000Z\nat: { x: -120, y: 1460 }\nextent: { w: 40, h: 40 }\n---\n\nAn invented crumb.\n";
+const signFile = (by, date, value) => `---\nkind: predicated\nby: ${by}\ndate: ${date}\nslot: sign\nvalue: ${value}\n---\n\n${value}, an invented signature.\n`;
+const OLDER_FILE = signFile("rig-older", "2026-01-02T00:00:00.000Z", "Older");
+const NEWER_FILE = signFile("rig-newer", "2026-01-03T00:00:00.000Z", "Newer");
+// one invented marks tree per call: { relative path under the marks root: bytes }
+const fixtureTree = (files) => {
+  const root = mkdtempSync(join(tmpdir(), "pos-1705-"));
+  SCRATCH.push(root);
+  for (const [rel, text] of Object.entries(files)) { mkdirSync(dirname(join(root, rel)), { recursive: true }); writeFileSync(join(root, rel), text); }
+  return root;
+};
+const BEFORE = { [`${FIXTURE_CRUMB}/mark.md`]: crumbFile, [`${FIXTURE_CRUMB}/signed-the-rig/mark.md`]: OLDER_FILE };
+const AFTER = { ...BEFORE, [`${FIXTURE_CRUMB}/rig-newer/signed-the-rig/mark.md`]: NEWER_FILE };
 
-test("POS-1705, read from the published tree: Ash's signature on crumb 7 is untouched, and beck's is filed by author beside it", () => {
-  assert.equal(sha256(join(CRUMB_DIR, ASH.file)), ASH.sha256, `${ASH.id} is byte-identical`);
-  const marks = loadMarks(MARKS);
-  const m = marks.filter((x) => x.id === BECK.id);
-  assert.equal(m.length, 1, `${BECK.id} stands exactly once`);
-  assert.deepEqual([m[0].by, m[0].kind, m[0].slot, m[0].value, m[0].date, m[0].body.trim()], ["beck", "predicated", "sign", BECK.value, BECK.date, BECK.body]);
-  assert.equal(m[0]._dir, join(CRUMB_DIR, dirname(BECK.file)), `${BECK.id} is filed under its author's directory on the crumb`);
-  assert.equal(new Set(marks.map((x) => x.id)).size, marks.length, "no duplicate id anywhere in the tree");
+test("POS-1705, invented tree: a plain author directory under the parent gives the newer signature its own id and the same parent as the older", () => {
+  const marks = loadMarks(fixtureTree(AFTER));
+  for (const id of [SIG_OLDER, SIG_NEWER]) {
+    const m = marks.filter((x) => x.id === id);
+    assert.equal(m.length, 1, `${id} loads exactly once`);
+    assert.equal(m[0].parent, FIXTURE_CRUMB, `${id} loads under the crumb`);
+  }
+  assert.equal(marks.some((x) => x.id === "rig-bird/rig-newer"), false, "the author directory is not a mark: it holds no mark.md");
+  assert.equal(new Set(marks.map((x) => x.id)).size, marks.length, "no duplicate id");
+  // CONTROL: the directory must stay plain; a mark.md of its own makes it the newer signature's parent instead of the crumb
+  const withOwnFile = loadMarks(fixtureTree({ ...AFTER, [`${FIXTURE_CRUMB}/rig-newer/mark.md`]: signFile("rig-newer", "2026-01-03T00:00:00.000Z", "Dir") }));
+  assert.notEqual(withOwnFile.find((x) => x.id === SIG_NEWER)?.parent, FIXTURE_CRUMB, "a mark.md in the author directory would re-parent the signature");
 });
 
-test("POS-1705, read from the published tree: both signatures keep the crumb as their parent, in the loader, the fold and the containment map", () => {
-  const marks = loadMarks(MARKS);
-  for (const id of TWO) assert.equal(marks.find((x) => x.id === id)?.parent, CRUMB, `${id} loads under the crumb`);
+test("POS-1705, invented tree: both signatures fold and are contained under the crumb, and mark-lint reads all three marks and finds nothing", () => {
+  const root = fixtureTree(AFTER);
+  const marks = loadMarks(root);
   const state = fold({ marks: structuredClone(marks), terrain: null, stakes: [] });
-  assert.deepEqual((state.errors ?? []).filter((e) => TWO.includes(e.mark)), [], "the fold reports nothing against the two");
-  for (const id of TWO) assert.equal(state.marks.find((x) => x.id === id)?.parent, CRUMB, `${id} folds under the crumb`);
-  const committed = JSON.parse(readFileSync(join(ROOT, "WORLD/containment.json"), "utf8")).marks;
-  for (const id of TWO) assert.equal(committed.find((x) => x.id === id)?.parent, CRUMB, `${id} is contained by the crumb in WORLD/containment.json`);
+  assert.deepEqual(state.errors ?? [], [], "the fold reports nothing");
+  for (const id of [SIG_OLDER, SIG_NEWER]) assert.equal(state.marks.find((x) => x.id === id)?.parent, FIXTURE_CRUMB, `${id} folds under the crumb`);
+  const rows = containmentMap(marks).marks;
+  for (const id of [SIG_OLDER, SIG_NEWER]) assert.equal(rows.find((x) => x.id === id)?.parent, FIXTURE_CRUMB, `${id} is contained by the crumb`);
+  const r = spawnSync(process.execPath, [join(ROOT, "tools/mark-lint.mjs"), "--marks-dir", root, "--json"], { cwd: ROOT, encoding: "utf8", maxBuffer: 1 << 28 });
+  const lint = JSON.parse(r.stdout);
+  assert.equal(lint.marks, 3, `mark-lint read the crumb and both signatures (${r.stdout.slice(0, 200)})`);
+  assert.equal(lint.errors, 0, r.stdout.slice(0, 400));
 });
 
-test("POS-1705, read from the published tree: mark-lint on the crumb finds nothing, and the harm gate sees beck arrive and nothing leave", () => {
-  // the scope is a tree path: a bare `<author>/<slug>` scope resolves under the repo root, lints nothing and answers 0 errors
-  const r = spawnSync(process.execPath, [join(ROOT, "tools/mark-lint.mjs"), "--scope", `WORLD/marks/${CRUMB}`, "--json"], { cwd: ROOT, encoding: "utf8", maxBuffer: 1 << 28 });
-  const lint = JSON.parse(r.stdout);
-  assert.equal(lint.marks, 3, `mark-lint read the crumb and both signatures under it (${r.stdout.slice(0, 200)})`);
-  assert.equal(lint.errors, 0, r.stdout.slice(0, 400));
-  const after = loadTreeMarks(MARKS);
-  const before = after.filter((x) => x.id !== BECK.id);
-  assert.equal(after.length - before.length, 1);
-  const out = harmGateOnSnapshots({ repo: ROOT, before, after, acts: {}, lint: false });
-  const lost = out.checks.find((c) => c.name === "lost");
-  assert.deepEqual([lost.ok, lost.rows], [true, []]);
-  for (const id of TWO) assert.ok(after.some((x) => x.id === id), `${id} stands after`);
+test("POS-1705, invented tree: the harm gate sees the newer signature arrive and nothing lost; filed over the older one instead, it names the loss", () => {
+  const before = loadTreeMarks(fixtureTree(BEFORE));
+  const lostOf = (tree) => harmGateOnSnapshots({ repo: ROOT, before, after: tree, acts: {}, lint: false }).checks.find((c) => c.name === "lost");
+  const beside = lostOf(loadTreeMarks(fixtureTree(AFTER)));
+  assert.deepEqual([beside.ok, beside.rows], [true, []], "filed beside: nothing lost");
+  // CONTROL, WLD-230's own failure: the newer signature written at the older one's path
+  const over = lostOf(loadTreeMarks(fixtureTree({ ...BEFORE, [`${FIXTURE_CRUMB}/signed-the-rig/mark.md`]: NEWER_FILE })));
+  assert.equal(over.ok, false, "filed over: the gate refuses");
+  assert.ok(over.rows.some((row) => String(row).startsWith(`${SIG_OLDER}:`)), `the gate names the older signature as lost: ${JSON.stringify(over.rows)}`);
 });
