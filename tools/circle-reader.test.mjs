@@ -2602,9 +2602,11 @@ test("POS-1623 · the column hands its reader's state on to the host that asked 
     const host = element("div");
     const col = createHomeColumn({ doc, host });
     col.open({ handle: "the-town", residentLink: false, key: "convo:t1|circles", kicker: "a conversation · live", title: "Cave Interior", region: "3 statements · 2 speakers",
-      door: { blocks: [] }, reader: { roomId: "t1", source, hostOwnsHeader: true, onState: (st, d) => { seen.push([st, d]); if (hook === "throws") throw new Error("the host's own bug"); } } });
+      door: { blocks: [] }, reader: { roomId: "t1", source, hostOwnsHeader: true, onState: (st, d, r) => { seen.push([st, d, r]); if (hook === "throws") throw new Error("the host's own bug"); } } });
     await tick(); await tick();
     assert.equal(roomStates(seen).at(-1)?.summary?.says, 14, `${hook}: the host is told the drawn room's counts`);
     assert.equal(byAttr(host, "data-circle").length, 3, `${hook}: and the reader drew its room`);
+    // the review of POS-1623's repair: each report names the reader that made it, the column's live one, so a host can refuse a closed or replaced reader's
+    assert.ok(seen.length > 0 && seen.every(([, , r]) => r === host.__circleReader && r !== null), `${hook}: every report names the column's live reader`);
   }
 });

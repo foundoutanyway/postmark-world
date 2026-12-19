@@ -14370,25 +14370,31 @@ export function mountViewer(appEl) {
   // THE HEADER COUNTS THE ROOM THE READER SHOWS (POS-1623; Shard House, week 52 H6: "It said '3 statements · 2 speakers · began … · latest …' with four
   // lines listed under it … It still said 3 a minute later"). The column's lines are the reader's own room read (`?room=`); the header was the map's list
   // read (`voice_count`), a different read on its own beat, so the two could disagree for as long as the conversation stayed open. The reader now tells its
-  // host the counts of the room it DREW (circle-reader.mjs § shownOf), and the header says those. It is held per room: a reader of another conversation, or
-  // a late word from one already closed, is not this room's. Until the reader has drawn the room, after it could not read it, and from an office that sends no
-  // room counts, the header says what the list says, as before; nothing is made up.
-  let convoShown = null;   // { roomId, says, people, started, latest } of the room the open reader drew
+  // host the counts of the room it DREW (circle-reader.mjs § shownOf), and the header says those.
+  // THE COUNTS ARE THE READER'S OWN (the review of this repair, FIX at 975ed065: counts kept past the reader that drew them left a room re-opened with the
+  // same counts on the list's 3, and showed a re-opened room's old counts while its new reader was still loading). They are held with the reader that
+  // reported them, and the header uses them only while that reader is the column's live one: a re-opened room's new reader owns its heading from its own
+  // first draw, and a closed or replaced reader supplies nothing. Until the live reader has drawn, after it could not read the room, and from an office
+  // that sends no room counts, the header says what the list says, as before; nothing is made up.
+  let convoShown = null;   // { reader, roomId, says, people, started, latest }: the room the reporting reader drew
   // the column's key for a conversation (convoColumnView's `key`): a word counts only while the column showing is that conversation's
   const convoColumnKey = (roomId) => [`${CONVO_CHOICE_PREFIX}${roomId}`, "circles"].join("|");
   const convoColumnShows = (roomId) => homeColumn.shownKey?.() === convoColumnKey(roomId);
-  function convoReaderState(roomId, st, detail) {
+  const convoLiveReader = (reader) => !!reader && homeColumn.reader?.() === reader;
+  function convoReaderState(roomId, st, detail, reader) {
     const rid = String(roomId);
-    if (!convoColumnShows(rid)) return;               // a reader of a conversation already closed, or another one's: not this header's
-    let next = convoShown;
+    // a reader of a conversation already closed, another one's, or one the column has replaced: not this header's
+    if (!convoColumnShows(rid) || !convoLiveReader(reader)) return;
+    const mine = convoShown?.reader === reader ? convoShown : null;
+    let next = mine;
     if (st === "room") {
       const s = detail?.summary;
-      next = s && Number.isFinite(s.says) && Number.isFinite(s.people) ? { roomId: rid, says: s.says, people: s.people, started: s.started ?? null, latest: s.latest ?? null }
-        : (convoShown?.roomId === rid ? null : convoShown);
+      next = s && Number.isFinite(s.says) && Number.isFinite(s.people) ? { reader, roomId: rid, says: s.says, people: s.people, started: s.started ?? null, latest: s.latest ?? null } : null;
     } else if (st === "unavailable") {
-      if (convoShown?.roomId === rid) next = null;   // the reader cleared the room for its notice: nothing of it is shown
+      next = null;                                    // the reader cleared the room for its notice: nothing of it is shown
     } else return;                                    // loading, or a circle opened inside the room: the room's counts stand
-    const same = next === convoShown || (next && convoShown && ["roomId", "says", "people", "started", "latest"].every((k) => next[k] === convoShown[k]));
+    // nothing new from THIS reader: the header has it already (a previous reader's counts are never compared, and never used: see convoColumnView)
+    const same = next === mine || (next && mine && ["roomId", "says", "people", "started", "latest"].every((k) => next[k] === mine[k]));
     if (same) return;
     convoShown = next;
     // told after the reader's draw has finished, never inside it
@@ -14418,7 +14424,7 @@ export function mountViewer(appEl) {
     // WLD-219: the header's speakers name a human as their own lines do (the presentation served on this thread's voices for that handle), with pronouns for a hover
     const shownAs = speakersShownAs(voices);
     // POS-1623: the header's counts and times are the drawn room's when the reader has drawn THIS room; the list's otherwise (above)
-    const drawn = convoShown?.roomId === String(tid) && convoColumnShows(tid) ? convoShown : null;
+    const drawn = convoShown?.roomId === String(tid) && convoColumnShows(tid) && convoLiveReader(convoShown.reader) ? convoShown : null;
     const hn = drawn ? drawn.says : n, hp = drawn ? drawn.people : people.length;
     const began = convoWhen(drawn?.started ?? t.started), latestAt = convoWhen(drawn?.latest ?? t.latest);
     return {
@@ -14438,7 +14444,7 @@ export function mountViewer(appEl) {
         hostOwnsHeader: true, faceForSpeaker: (h) => { const f = faceOf(h); return speakerFaceEl(document, { name: f.name, monogram: f.monogram, color: f.color, picture: f.avatar ?? null }, (u) => markImagePath({ image: u })); },   // the same gate the occupant tokens' pictures pass (the column's own imagePath)
         identityForSpeaker,   // WLD-249: the host's whole identity when it set one for this viewer (null without: the face above and the name, as ever)
         pronounsForSpeaker: heldPronouns,   // WLD-219 (point 2): a resident's pronouns as this page already holds them (a card it read); never a read of its own
-        onState: (st, detail) => convoReaderState(tid, st, detail) },   // POS-1623: the reader tells the header the counts of the room it drew
+        onState: (st, detail, reader) => convoReaderState(tid, st, detail, reader) },   // POS-1623: the reader tells the header the counts of the room it drew
       handle: "the-town", residentLink: false,
       kicker: live ? "a conversation · live" : "a conversation · gone quiet",
       // the old "now" row's meaning, kept where "live" is said
