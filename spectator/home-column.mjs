@@ -814,7 +814,12 @@ export function renderHomeColumn(doc, host, model, { imagePath = null } = {}) {
       hostHoldsPlain: model.blocks.length > 0,                // WLD-216: this column holds the selected conversation's plain transcript, so an old office's plain list stands down to it
       // WLD-216: an office from before POS-1035 answers the room read with its plain list (`reason: "plain"`): that is no failure, so the plain transcript the
       // map already holds shows as it always did, with no "could not be read" sentence over it. A real failed read keeps the sentence.
-      onState: (st, detail) => { const flat = st === "unavailable" && model.blocks.length > 0; body.hidden = !flat; note.hidden = !flat || detail?.reason === "plain"; },
+      // POS-1623: the reader's state, the counts of the room it drew among it, goes on to the host when it asked (`reader.onState`); a host hook that
+      // throws never breaks the column
+      onState: (st, detail) => {
+        const flat = st === "unavailable" && model.blocks.length > 0; body.hidden = !flat; note.hidden = !flat || detail?.reason === "plain";
+        if (typeof model.reader.onState === "function") { try { model.reader.onState(st, detail ?? {}); } catch { /* the host's own note never breaks the reader */ } }
+      },
     });
     host.__circleReader = reader;
     appendBlocks(doc, body, model.blocks, imagePath, model.reader.faceForSpeaker ?? null, model.reader.identityForSpeaker ?? null);
