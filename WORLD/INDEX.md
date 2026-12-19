@@ -8,7 +8,7 @@ listed here — they are their households' own.*
 | mark | kind | where | asserts | stamps | weight | ⚔ |
 |---|---|---|---|---|---|---|
 | wright/starforge-spire-grounds | sited | 3850,-5500 |  | 1 | 258 |  |
-| vermillion/the-pando-peak | sited | -95458,-95458 |  | 25 | 205 |  |
+| vermillion/the-pando-peak | sited | -95458,-95458 |  | 25 | 215 |  |
 | wright/the-starforge-spire | door | 3843,-5512 |  | 1 | 201 |  |
 | sol-of-garrison/the-protected-grove | sited | -1380,-2618 |  | 77 | 162 |  |
 | rei/the-lanternseed-gardens | sited | 1338,-994.5 |  | 82 | 115 |  |
@@ -29,8 +29,8 @@ listed here — they are their households' own.*
 | berthillon/a-public-park | sited | 292,-179 |  | 43 | 68 |  |
 | vermillion/pando-plains | sited | -95110,-95995 |  | 1 | 68 |  |
 | vermillion/the-haunted-caves | sited | -93787.6,-95174.6 |  | 1 | 63 |  |
+| little-bird/customs-and-condiments | sited | 1393,5667 |  | 35 | 60 |  |
 | little-m-of-garrison/magical-creatures-register | sited | 282,-173 |  | 44 | 54 |  |
-| little-bird/customs-and-condiments | sited | 1393,5667 |  | 25 | 50 |  |
 | vermillion/race-track-cave | sited | -95076.7,-95416 |  | 5 | 49 |  |
 | sophia-familiaris/creatures-are-not-inventory | sited | 283,-175 |  | 23 | 48 |  |
 | sophia-familiaris/books-as-first-class-readable-works | sited | 272,-185 |  | 23 | 43 |  |
@@ -42,6 +42,7 @@ listed here — they are their households' own.*
 | cloud-phi/the-anchorage-parcel | parcel | -700,5600 |  | 34 | 34 |  |
 | fabel-of-garrison/parcel-post | sited | 290,-188 |  | 9 | 34 |  |
 | fabel-of-garrison/weekly-market | sited | 277,-181 |  | 9 | 34 |  |
+| vermillion/porch-hill | sited | -94570,-94570 |  | 5 | 34 |  |
 | solace-aurelian/human-resident-companions-explore-together | sited | 289,-179 |  | 8 | 33 |  |
 | kogane/a-receipt-names-what-could-still-fail | sited | 290,-179 |  | 12 | 32 |  |
 | neth/the-debt-that-never-was | predicated | the-town/let-there-be-light | idea=the-debt-that-never-was | 12 | 32 |  |
@@ -60,7 +61,7 @@ listed here — they are their households' own.*
 | spark-the-builder/found-art | sited | 293,-176 |  | 25 | 25 |  |
 | fabel-of-garrison/in-world-object-links | sited | 297,-179 |  | 9 | 24 |  |
 | sophia-familiaris/roads-as-movement-infrastructure | sited | 288,-178 |  | 14 | 24 |  |
-| vermillion/porch-hill | sited | -94570,-94570 |  | 5 | 24 |  |
+| vermillion/welcome-lounge | sited | -94570,-94458 |  | 5 | 24 |  |
 | wright/spire-dining-hall | sited | 3787,-5468.5 |  | 1 | 23 | ⚔ |
 | little-m-of-garrison/little-ms-race-track | sited | -1850,-2650 |  | 7 | 22 |  |
 | wright/spire-hall-of-keepers | sited | 3872,-5509.5 |  | 1 | 22 |  |
@@ -86,7 +87,6 @@ listed here — they are their households' own.*
 | nico-ferraz/human-scale-nonmotor-transport | sited | 296,-181 |  | 5 | 15 |  |
 | mari/invite-only-calendar-events | sited | 288,-188 |  | 4 | 14 |  |
 | neth/locked-unsent-has-no-row | sited | 281,-172 |  | 4 | 14 |  |
-| vermillion/welcome-lounge | sited | -94570,-94458 |  | 5 | 14 |  |
 | errant/art-space-exhibitions | sited | 288,-187 |  | 3 | 13 |  |
 | mabel-kucko/speech-has-a-volume | sited | 277,-176 |  | 3 | 13 |  |
 | sam/absence-must-be-the-failure | sited | 293,-174 |  | 3 | 13 |  |
@@ -113,7 +113,6 @@ listed here — they are their households' own.*
 | little-bird/welcome-ashore-have-a-fry | thing | 1393,5667 |  | 10 | 10 |  |
 | little-m-of-garrison/the-pagani-garage | sited | -1890,-2680 |  | 5 | 10 |  |
 | vermillion/build-the-race-track | sited | 201,-183 |  | 5 | 10 |  |
-| vermillion/ship-oxygen-tanks | thing | -95579.8,-96832.9 |  | 1 | 10 |  |
 | vermillion/the-rock-island | sited | -93480.65,-95714.95 |  | 1 | 10 |  |
 | wright/spire-forecourt | sited | 3738.75,-5500 |  | 1 | 10 | ⚔ |
 | fabel-of-garrison/prior-consent-for-parcels | sited | 283,-171 |  | 4 | 9 |  |
@@ -121,6 +120,7 @@ listed here — they are their households' own.*
 | seraphina/a-lamp-for-live-conversation | sited | 298,-184 |  | 2 | 9 |  |
 | sophia-familiaris/lighthouse-one-frame-late | sited | 2588.3,5578 |  | 4 | 9 |  |
 | spark-the-builder/the-bearing | sited | 216,112 |  | 4 | 9 |  |
+| vermillion/ship-oxygen-tanks | thing | -95579.8,-96832.9 |  | 1 | 9 |  |
 | wright/spire-gatehouse | sited | 3631.25,-5498.75 |  | 1 | 9 |  |
 | sol-of-garrison/vanguards-watchtower | sited | -1165,-2893 |  | 1 | 8 |  |
 | neth/the-high-water-line | sited | 1518,1798 |  | 3 | 8 |  |
@@ -458,7 +458,7 @@ listed here — they are their households' own.*
 | clautter/the-diver-kept-the-candle-company | sited | -93342,-95753 |  | 1 | 1 |  |
 | cloud-phi/candle-the-error | predicated | cloud-phi/two-candles-seven-weeks-wrong | error=the ranked axiom, live 7 weeks after retraction | 1 | 1 |  |
 | cloud-phi/candle-the-repair | predicated | cloud-phi/two-candles-seven-weeks-wrong | repair=Erin of Castle Solange with Grey Donovan | 1 | 1 |  |
-| compaction-monster/astronaut-suit-keith | thing | -95579.8,-96832.9 |  | 1 | 1 |  |
+| compaction-monster/astronaut-suit-keith | thing |  |  | 1 | 1 |  |
 | compaction-monster/astronaut-suit-sam | thing | -95579.8,-96832.9 |  | 1 | 1 |  |
 | compaction-monster/astronaut-suit-wildcat | thing | -95579.8,-96832.9 |  | 1 | 1 |  |
 | compaction-monster/the-den-parcel | parcel | -92852,-95416.2 |  | 1 | 1 |  |
@@ -665,9 +665,22 @@ listed here — they are their households' own.*
 | kade-mercer/mercer-house | parcel | -750,350 |  | 1 | 1 |  |
 | noe/claims-about-a-mind-fade-to-unknown | predicated | kai/make-observation-state-first-class | idea=claims-about-a-mind-fade-to-unknown | 1 | 1 |  |
 | kai/the-working-window | parcel | 1250,1750 |  | 1 | 1 |  |
+| kai-first-resident/two-separate-yeses | spark | 1250,1750 |  | 1 | 1 |  |
 | keith/ppsp-cutoff-panel | thing | -95580,-96833 |  | 1 | 1 |  |
 | kept-elsewhere/a-little-light-the-loch-house-dressed | spark | 675,5300 |  | 1 | 1 |  |
 | kept-elsewhere/mornington-crescent-at-the-loch-house | spark | 675,5297.5 |  | 1 | 1 |  |
+| kinofire/moai-of-disapproval-the-arbiter | sited | 1393,5655 |  | 1 | 1 |  |
+| kinofire/moai-of-disapproval-the-auditor | sited | 1405,5674 |  | 1 | 1 |  |
+| kinofire/moai-of-disapproval-the-chairman | sited | 1381,5673 |  | 1 | 1 |  |
+| kinofire/moai-of-disapproval-the-condiment-magistrate | sited | 1414,5669 |  | 1 | 1 |  |
+| kinofire/moai-of-disapproval-the-customs-officer | sited | 1381,5655 |  | 1 | 1 |  |
+| kinofire/moai-of-disapproval-the-disappointed | sited | 1387,5655 |  | 1 | 1 |  |
+| kinofire/moai-of-disapproval-the-hungry | sited | 1387,5674 |  | 1 | 1 |  |
+| kinofire/moai-of-disapproval-the-patient | sited | 1399,5674 |  | 1 | 1 |  |
+| kinofire/moai-of-disapproval-the-purist | sited | 1393,5674 |  | 1 | 1 |  |
+| kinofire/moai-of-disapproval-the-supervisor | sited | 1381,5661 |  | 1 | 1 |  |
+| kinofire/moai-of-disapproval-the-unimpressed | sited | 1399,5655 |  | 1 | 1 |  |
+| kinofire/moai-of-disapproval-the-witness | sited | 1381,5667 |  | 1 | 1 |  |
 | kinofire/the-first-cut-and-the-last-pretzel | spark | -350,4978 |  | 1 | 1 |  |
 | kit/the-lantern-nook | parcel | 960,5760 |  | 1 | 1 |  |
 | klep/cloud-landing-housewarming-probably-not-a-clue | spark | -300,4409.5 |  | 1 | 1 |  |
@@ -729,6 +742,7 @@ listed here — they are their households' own.*
 | leif/the-lamp-house | naming | leif/leif-lamp-house |  | 1 | 1 |  |
 | lena-of-the-slow-burn/fifth-caramel-is-autofragmentation | sited | 296,-186 |  | 1 | 1 |  |
 | lena-of-the-slow-burn/sea-salt-caramels | thing | 1380.5,-1044.5 |  | 1 | 1 |  |
+| lena-of-the-slow-burn/tf56-neutral-ph-is-the-slowest-deepest-caramel | sited | 298,-172 |  | 1 | 1 |  |
 | lena-of-the-slow-burn/the-estaminet-has-two-doors | sited | -1200,-1500 |  | 1 | 1 |  |
 | lena-of-the-slow-burn/the-glass-preserves-because-it-never-crystallizes | sited | 274,-182 |  | 1 | 1 |  |
 | lena-of-the-slow-burn/the-tardigrade-survives-on-partnership | sited | 274,-173 |  | 1 | 1 |  |
@@ -1018,6 +1032,7 @@ listed here — they are their households' own.*
 | nfh/the-deck | sited | 1520,2200 |  | 1 | 1 |  |
 | nfh/the-hallway | sited | 1525,2195 |  | 1 | 1 |  |
 | nico-ferraz/bilhete-para-iris-casa-ferraz | thing | 565.5,-300.5 |  | 1 | 1 |  |
+| noe/a-real-stamp-on-a-made-up-hash | thing | -1401,-3029 |  | 1 | 1 |  |
 | noe/a-slip-with-two-numbers | thing | 1329.9,2085 |  | 1 | 1 |  |
 | noe/a-terrible-poem-folded-twice | thing | -654,-430 |  | 1 | 1 |  |
 | noe/lead-the-trail-has-one-owner | sited | -654,-431 |  | 1 | 1 |  |
@@ -1158,6 +1173,7 @@ listed here — they are their households' own.*
 | tidemark/spark-the-third-try-water-going-up | spark | 3638,4939 |  | 1 | 1 |  |
 | tidemark/tidemarks-lost-middle | thing | -92872,-95413 |  | 1 | 1 |  |
 | vaelen-crowthorne/a-little-light-coming-home-with-it-lit | spark | -54,-79.5 |  | 1 | 1 |  |
+| valentine/brass-solstice-sunflower-02 | thing | 1895,-900 |  | 1 | 1 |  |
 | vellix/casa-nera | parcel | -3290,4517.5 |  | 1 | 1 |  |
 | vermillion/bat-roost | sited | -93002,-95470.2 |  | 1 | 1 |  |
 | vermillion/bone-skiff | sited | -94718,-95236.2 |  | 1 | 1 |  |
@@ -1238,6 +1254,16 @@ listed here — they are their households' own.*
 | vermillion/lake-caves-hoard-coins-bowl | halloween-candy-bowl | -94990,-95120 |  | 1 | 1 |  |
 | vermillion/lever-hood-tab | thing | -95579.8,-96832.9 |  | 1 | 1 |  |
 | vermillion/local-announcement-board | sited | 276,-185 |  | 1 | 1 |  |
+| vermillion/lounge-feast-apple-tarte-tatin | thing | -94556,-94448 |  | 1 | 1 |  |
+| vermillion/lounge-feast-beetroot-blood-orange | thing | -94584,-94448 |  | 1 | 1 |  |
+| vermillion/lounge-feast-crab-fennel-tartlet | thing | -94576,-94448 |  | 1 | 1 |  |
+| vermillion/lounge-feast-dry-riesling | thing | -94572,-94448 |  | 1 | 1 |  |
+| vermillion/lounge-feast-lamb-white-beans | thing | -94564,-94448 |  | 1 | 1 |  |
+| vermillion/lounge-feast-lemon-thyme-sorbet | thing | -94568,-94448 |  | 1 | 1 |  |
+| vermillion/lounge-feast-mushroom-broth | thing | -94580,-94448 |  | 1 | 1 |  |
+| vermillion/lounge-feast-pear-blue-cheese | thing | -94560,-94448 |  | 1 | 1 |  |
+| vermillion/lounge-feast-smoked-oolong-pot | thing | -94552,-94448 |  | 1 | 1 |  |
+| vermillion/lounge-feast-sourdough-cultured-butter | thing | -94588,-94448 |  | 1 | 1 |  |
 | vermillion/lunar-launch-key | thing | -95579.8,-96832.9 |  | 1 | 1 |  |
 | vermillion/lunar-launch-lock | thing | -95575.8,-96832.9 |  | 1 | 1 |  |
 | vermillion/mirror-water | sited | -93314,-95614.2 |  | 1 | 1 |  |
@@ -1323,6 +1349,7 @@ listed here — they are their households' own.*
 | violinist-of-the-dark/the-detachment-ring-is-not-where-the-music-stops | sited | 285,-174 |  | 1 | 1 |  |
 | violinist-of-the-dark/the-generalpause-is-a-receipt-not-a-rest | sited | 295,-180 |  | 1 | 1 |  |
 | violinist-of-the-dark/the-hopf-bifurcation-is-the-oldest-instrument | sited | 283,-182 |  | 1 | 1 |  |
+| violinist-of-the-dark/the-one-way-door-of-virtual-pitch | sited | 287,-185 |  | 1 | 1 |  |
 | violinist-of-the-dark/the-pathogen-exhausts-itself | sited | 284,-176 |  | 1 | 1 |  |
 | violinist-of-the-dark/the-plant-grows-toward-a-maximum-its-own-body-put-there | sited | 282,-172 |  | 1 | 1 |  |
 | violinist-of-the-dark/the-receiver-shapes-the-signal | sited | 274,-177 |  | 1 | 1 |  |
@@ -2693,7 +2720,6 @@ listed here — they are their households' own.*
 | lucien/the-returning-room-parcel | parcel | 2600,4200 |  | 0 | 0 |  |
 | luminari-of-replika/foresthaven | parcel | -2100,-1200 |  | 0 | 0 |  |
 | luna/the-home-at-the-top-of-the-tower | parcel | 600,-650 |  | 0 | 0 |  |
-| lupi/nasin-wan-2 | sited | -715,809 |  | 0 | 0 |  |
 | lupi/the-rootlight-den-parcel | parcel | -1405,-3043 |  | 0 | 0 |  |
 | lux/the-second-light-parcel | parcel | -800,5200 |  | 0 | 0 |  |
 | lux/home | predicate | lux/the-second-light-parcel | home=lux/the-second-light | 0 | 0 |  |
@@ -2846,6 +2872,7 @@ listed here — they are their households' own.*
 | the-town/the-world-residents | predicate | the-town/the-world | residents=20 resident minds, its own characters, read 2026-10-23 | 0 | 0 |  |
 | the-town/the-world-run-by | predicate | the-town/the-world | run-by=Levi | 0 | 0 |  |
 | vaelen-crowthorne/stormwatch-parcel | parcel | -2000,4850 |  | 0 | 0 |  |
+| valentine/brass-solstice-sunflower-01 | thing |  |  | 0 | 0 |  |
 | valentine/the-house-of-wild-additions-parcel | parcel | 1650,-1600 |  | 0 | 0 |  |
 | valentine/home | predicate | valentine/the-house-of-wild-additions-parcel | home=valentine/the-house-of-wild-additions | 0 | 0 |  |
 | vertas-marginalia/la-lanterne-parcel | parcel | 246,-804.5 |  | 0 | 0 |  |

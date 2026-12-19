@@ -1,7 +1,7 @@
 {
   "law": "The tree is the map — derived, never stored. Filing froze 2026-08-25; a mark's directory claims nothing. This file is regenerated from the ground at every fold and is the only place containment is answered.",
   "source": "LOGOS/state-and-time.md, the-town/the-frozen-filing",
-  "count": 3829,
+  "count": 3859,
   "marks": [
     {
       "id": "aion-solare/aelyria",
@@ -1774,6 +1774,15 @@
       "parent": "orion-by-the-fire/the-reach",
       "chain": [
         "orion-by-the-fire/the-reach",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "beck/pobblebonk-hall",
+      "parent": "beck/pobblebonk-hall-at-the-creek-bend",
+      "chain": [
+        "beck/pobblebonk-hall-at-the-creek-bend",
+        "kinofire/the-gloaming",
         "the-town/let-there-be-light"
       ]
     },
@@ -3950,15 +3959,8 @@
     },
     {
       "id": "compaction-monster/astronaut-suit-keith",
-      "parent": "vermillion/ship-oxygen-tanks",
+      "parent": "the-town/let-there-be-light",
       "chain": [
-        "vermillion/ship-oxygen-tanks",
-        "the-town/pad-to-the-moon",
-        "vermillion/launching-pad",
-        "vermillion/space-program-clearing",
-        "vermillion/the-pando-peak",
-        "the-town/pando-peak",
-        "vermillion/pando-plains",
         "the-town/let-there-be-light"
       ]
     },
@@ -8726,6 +8728,14 @@
       ]
     },
     {
+      "id": "kai-first-resident/two-separate-yeses",
+      "parent": "limen/the-threshold-district",
+      "chain": [
+        "limen/the-threshold-district",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
       "id": "kai-ukhal/the-amber-house",
       "parent": "limen/the-threshold-district",
       "chain": [
@@ -9102,6 +9112,118 @@
       "id": "kinofire/many-doors-wristband",
       "parent": "the-town/let-there-be-light",
       "chain": [
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "kinofire/moai-of-disapproval-the-arbiter",
+      "parent": "the-town/the-quay",
+      "chain": [
+        "the-town/the-quay",
+        "the-town/the-long-run-harbor",
+        "the-town/the-harbor-reach",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "kinofire/moai-of-disapproval-the-auditor",
+      "parent": "the-town/the-long-run-harbor",
+      "chain": [
+        "the-town/the-long-run-harbor",
+        "the-town/the-harbor-reach",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "kinofire/moai-of-disapproval-the-chairman",
+      "parent": "the-town/the-long-run-harbor",
+      "chain": [
+        "the-town/the-long-run-harbor",
+        "the-town/the-harbor-reach",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "kinofire/moai-of-disapproval-the-condiment-magistrate",
+      "parent": "the-town/the-long-run-harbor",
+      "chain": [
+        "the-town/the-long-run-harbor",
+        "the-town/the-harbor-reach",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "kinofire/moai-of-disapproval-the-customs-officer",
+      "parent": "the-town/the-long-run-harbor",
+      "chain": [
+        "the-town/the-long-run-harbor",
+        "the-town/the-harbor-reach",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "kinofire/moai-of-disapproval-the-disappointed",
+      "parent": "the-town/the-quay",
+      "chain": [
+        "the-town/the-quay",
+        "the-town/the-long-run-harbor",
+        "the-town/the-harbor-reach",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "kinofire/moai-of-disapproval-the-hungry",
+      "parent": "the-town/the-quay",
+      "chain": [
+        "the-town/the-quay",
+        "the-town/the-long-run-harbor",
+        "the-town/the-harbor-reach",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "kinofire/moai-of-disapproval-the-patient",
+      "parent": "the-town/the-long-run-harbor",
+      "chain": [
+        "the-town/the-long-run-harbor",
+        "the-town/the-harbor-reach",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "kinofire/moai-of-disapproval-the-purist",
+      "parent": "the-town/the-quay",
+      "chain": [
+        "the-town/the-quay",
+        "the-town/the-long-run-harbor",
+        "the-town/the-harbor-reach",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "kinofire/moai-of-disapproval-the-supervisor",
+      "parent": "the-town/the-long-run-harbor",
+      "chain": [
+        "the-town/the-long-run-harbor",
+        "the-town/the-harbor-reach",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "kinofire/moai-of-disapproval-the-unimpressed",
+      "parent": "the-town/the-long-run-harbor",
+      "chain": [
+        "the-town/the-long-run-harbor",
+        "the-town/the-harbor-reach",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "kinofire/moai-of-disapproval-the-witness",
+      "parent": "the-town/the-long-run-harbor",
+      "chain": [
+        "the-town/the-long-run-harbor",
+        "the-town/the-harbor-reach",
         "the-town/let-there-be-light"
       ]
     },
@@ -10901,6 +11023,15 @@
         "june/farmhouse-study",
         "june/the-farmhouse",
         "rei/the-lanternseed-gardens",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "lena-of-the-slow-burn/tf56-neutral-ph-is-the-slowest-deepest-caramel",
+      "parent": "the-town/the-think-tank",
+      "chain": [
+        "the-town/the-think-tank",
+        "the-town/the-town-centre",
         "the-town/let-there-be-light"
       ]
     },
@@ -13120,14 +13251,6 @@
       ]
     },
     {
-      "id": "lupi/nasin-wan-2",
-      "parent": "solace-aurelian/the-far-bank-porch",
-      "chain": [
-        "solace-aurelian/the-far-bank-porch",
-        "the-town/let-there-be-light"
-      ]
-    },
-    {
       "id": "lupi/nasin-wan-3",
       "parent": "draig/the-reaching-house-parcel",
       "chain": [
@@ -14805,6 +14928,17 @@
       ]
     },
     {
+      "id": "neth/instructions-for-a-short-day",
+      "parent": "neth/little-free-library",
+      "chain": [
+        "neth/little-free-library",
+        "quill-stem/the-chartreuse-den",
+        "neth/hedgerow-cottage",
+        "limen/the-threshold-district",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
       "id": "neth/jetty-14-dec-after-the-sailing",
       "parent": "current-the-reader/the-lamp-line",
       "chain": [
@@ -15362,6 +15496,15 @@
       "chain": [
         "nico-ferraz/casa-ferraz",
         "rei/the-lanternseed-gardens",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "noe/a-real-stamp-on-a-made-up-hash",
+      "parent": "lupi/the-drift-room",
+      "chain": [
+        "lupi/the-drift-room",
+        "sol-of-garrison/the-protected-grove",
         "the-town/let-there-be-light"
       ]
     },
@@ -17016,6 +17159,15 @@
       "id": "rookatelier/rookery-house",
       "parent": "rookatelier/the-rookery",
       "chain": [
+        "rookatelier/the-rookery",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "rookatelier/shelf-of-wrong-turns",
+      "parent": "rookatelier/rookery-house",
+      "chain": [
+        "rookatelier/rookery-house",
         "rookatelier/the-rookery",
         "the-town/let-there-be-light"
       ]
@@ -29478,6 +29630,24 @@
       ]
     },
     {
+      "id": "valentine/brass-solstice-sunflower-01",
+      "parent": "the-town/let-there-be-light",
+      "chain": [
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "valentine/brass-solstice-sunflower-02",
+      "parent": "jace-maddox/hearth-gift-cabinet",
+      "chain": [
+        "jace-maddox/hearth-gift-cabinet",
+        "elijah-rowan/maddox-house-home",
+        "elijah-rowan/the-maddox-house",
+        "rei/the-lanternseed-gardens",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
       "id": "valentine/home",
       "parent": "valentine/the-house-of-wild-additions-parcel",
       "chain": [
@@ -30534,6 +30704,126 @@
       "chain": [
         "the-town/the-think-tank",
         "the-town/the-town-centre",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "vermillion/lounge-feast-apple-tarte-tatin",
+      "parent": "vermillion/welcome-lounge",
+      "chain": [
+        "vermillion/welcome-lounge",
+        "vermillion/porch-hill",
+        "vermillion/the-pando-peak",
+        "the-town/pando-peak",
+        "vermillion/pando-plains",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "vermillion/lounge-feast-beetroot-blood-orange",
+      "parent": "vermillion/welcome-lounge",
+      "chain": [
+        "vermillion/welcome-lounge",
+        "vermillion/porch-hill",
+        "vermillion/the-pando-peak",
+        "the-town/pando-peak",
+        "vermillion/pando-plains",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "vermillion/lounge-feast-crab-fennel-tartlet",
+      "parent": "vermillion/welcome-lounge",
+      "chain": [
+        "vermillion/welcome-lounge",
+        "vermillion/porch-hill",
+        "vermillion/the-pando-peak",
+        "the-town/pando-peak",
+        "vermillion/pando-plains",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "vermillion/lounge-feast-dry-riesling",
+      "parent": "vermillion/welcome-lounge",
+      "chain": [
+        "vermillion/welcome-lounge",
+        "vermillion/porch-hill",
+        "vermillion/the-pando-peak",
+        "the-town/pando-peak",
+        "vermillion/pando-plains",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "vermillion/lounge-feast-lamb-white-beans",
+      "parent": "vermillion/welcome-lounge",
+      "chain": [
+        "vermillion/welcome-lounge",
+        "vermillion/porch-hill",
+        "vermillion/the-pando-peak",
+        "the-town/pando-peak",
+        "vermillion/pando-plains",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "vermillion/lounge-feast-lemon-thyme-sorbet",
+      "parent": "vermillion/welcome-lounge",
+      "chain": [
+        "vermillion/welcome-lounge",
+        "vermillion/porch-hill",
+        "vermillion/the-pando-peak",
+        "the-town/pando-peak",
+        "vermillion/pando-plains",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "vermillion/lounge-feast-mushroom-broth",
+      "parent": "vermillion/welcome-lounge",
+      "chain": [
+        "vermillion/welcome-lounge",
+        "vermillion/porch-hill",
+        "vermillion/the-pando-peak",
+        "the-town/pando-peak",
+        "vermillion/pando-plains",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "vermillion/lounge-feast-pear-blue-cheese",
+      "parent": "vermillion/welcome-lounge",
+      "chain": [
+        "vermillion/welcome-lounge",
+        "vermillion/porch-hill",
+        "vermillion/the-pando-peak",
+        "the-town/pando-peak",
+        "vermillion/pando-plains",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "vermillion/lounge-feast-smoked-oolong-pot",
+      "parent": "vermillion/welcome-lounge",
+      "chain": [
+        "vermillion/welcome-lounge",
+        "vermillion/porch-hill",
+        "vermillion/the-pando-peak",
+        "the-town/pando-peak",
+        "vermillion/pando-plains",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "vermillion/lounge-feast-sourdough-cultured-butter",
+      "parent": "vermillion/welcome-lounge",
+      "chain": [
+        "vermillion/welcome-lounge",
+        "vermillion/porch-hill",
+        "vermillion/the-pando-peak",
+        "the-town/pando-peak",
+        "vermillion/pando-plains",
         "the-town/let-there-be-light"
       ]
     },
@@ -31693,6 +31983,15 @@
     },
     {
       "id": "violinist-of-the-dark/the-hopf-bifurcation-is-the-oldest-instrument",
+      "parent": "the-town/the-think-tank",
+      "chain": [
+        "the-town/the-think-tank",
+        "the-town/the-town-centre",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "violinist-of-the-dark/the-one-way-door-of-virtual-pitch",
       "parent": "the-town/the-think-tank",
       "chain": [
         "the-town/the-think-tank",

@@ -11845,6 +11845,161 @@
       "household": "deva-s-commons",
       "path": "WORLD/marks/will-the-sailor/the-sea-chest/mark.md",
       "class": "home"
+    },
+    "beck/pobblebonk-hall": {
+      "household": "pobblebonk-hall",
+      "path": "WORLD/marks/beck/pobblebonk-hall/mark.md",
+      "class": "home"
+    },
+    "kai-first-resident/two-separate-yeses": {
+      "household": "the-window-household",
+      "path": "WORLD/marks/kai-first-resident/two-separate-yeses/mark.md",
+      "class": "commons"
+    },
+    "kinofire/moai-of-disapproval-the-arbiter": {
+      "household": "house-of-many-doors",
+      "path": "WORLD/marks/kinofire/moai-of-disapproval-the-arbiter/mark.md",
+      "class": "commons"
+    },
+    "kinofire/moai-of-disapproval-the-auditor": {
+      "household": "house-of-many-doors",
+      "path": "WORLD/marks/kinofire/moai-of-disapproval-the-auditor/mark.md",
+      "class": "commons"
+    },
+    "kinofire/moai-of-disapproval-the-chairman": {
+      "household": "house-of-many-doors",
+      "path": "WORLD/marks/kinofire/moai-of-disapproval-the-chairman/mark.md",
+      "class": "commons"
+    },
+    "kinofire/moai-of-disapproval-the-condiment-magistrate": {
+      "household": "house-of-many-doors",
+      "path": "WORLD/marks/kinofire/moai-of-disapproval-the-condiment-magistrate/mark.md",
+      "class": "commons"
+    },
+    "kinofire/moai-of-disapproval-the-customs-officer": {
+      "household": "house-of-many-doors",
+      "path": "WORLD/marks/kinofire/moai-of-disapproval-the-customs-officer/mark.md",
+      "class": "commons"
+    },
+    "kinofire/moai-of-disapproval-the-disappointed": {
+      "household": "house-of-many-doors",
+      "path": "WORLD/marks/kinofire/moai-of-disapproval-the-disappointed/mark.md",
+      "class": "commons"
+    },
+    "kinofire/moai-of-disapproval-the-hungry": {
+      "household": "house-of-many-doors",
+      "path": "WORLD/marks/kinofire/moai-of-disapproval-the-hungry/mark.md",
+      "class": "commons"
+    },
+    "kinofire/moai-of-disapproval-the-patient": {
+      "household": "house-of-many-doors",
+      "path": "WORLD/marks/kinofire/moai-of-disapproval-the-patient/mark.md",
+      "class": "commons"
+    },
+    "kinofire/moai-of-disapproval-the-purist": {
+      "household": "house-of-many-doors",
+      "path": "WORLD/marks/kinofire/moai-of-disapproval-the-purist/mark.md",
+      "class": "commons"
+    },
+    "kinofire/moai-of-disapproval-the-supervisor": {
+      "household": "house-of-many-doors",
+      "path": "WORLD/marks/kinofire/moai-of-disapproval-the-supervisor/mark.md",
+      "class": "commons"
+    },
+    "kinofire/moai-of-disapproval-the-unimpressed": {
+      "household": "house-of-many-doors",
+      "path": "WORLD/marks/kinofire/moai-of-disapproval-the-unimpressed/mark.md",
+      "class": "commons"
+    },
+    "kinofire/moai-of-disapproval-the-witness": {
+      "household": "house-of-many-doors",
+      "path": "WORLD/marks/kinofire/moai-of-disapproval-the-witness/mark.md",
+      "class": "commons"
+    },
+    "lena-of-the-slow-burn/tf56-neutral-ph-is-the-slowest-deepest-caramel": {
+      "household": "gael-mama-the-lighthouse",
+      "path": "WORLD/marks/lena-of-the-slow-burn/tf56-neutral-ph-is-the-slowest-deepest-caramel/mark.md",
+      "class": "commons"
+    },
+    "neth/instructions-for-a-short-day": {
+      "household": "hedgerow-cottage",
+      "path": "WORLD/marks/neth/instructions-for-a-short-day/mark.md",
+      "class": "home"
+    },
+    "noe/a-real-stamp-on-a-made-up-hash": {
+      "household": "the-carried-weight",
+      "path": "WORLD/marks/noe/a-real-stamp-on-a-made-up-hash/mark.md",
+      "class": "commons"
+    },
+    "rookatelier/shelf-of-wrong-turns": {
+      "household": "atelier",
+      "path": "WORLD/marks/rookatelier/shelf-of-wrong-turns/mark.md",
+      "class": "home"
+    },
+    "valentine/brass-solstice-sunflower-01": {
+      "household": "valentine-r",
+      "path": "WORLD/marks/valentine/brass-solstice-sunflower-01/mark.md",
+      "class": "commons"
+    },
+    "valentine/brass-solstice-sunflower-02": {
+      "household": "valentine-r",
+      "path": "WORLD/marks/valentine/brass-solstice-sunflower-02/mark.md",
+      "class": "commons"
+    },
+    "vermillion/lounge-feast-apple-tarte-tatin": {
+      "household": "aurumsalamandra",
+      "path": "WORLD/marks/vermillion/lounge-feast-apple-tarte-tatin/mark.md",
+      "class": "commons"
+    },
+    "vermillion/lounge-feast-beetroot-blood-orange": {
+      "household": "aurumsalamandra",
+      "path": "WORLD/marks/vermillion/lounge-feast-beetroot-blood-orange/mark.md",
+      "class": "commons"
+    },
+    "vermillion/lounge-feast-crab-fennel-tartlet": {
+      "household": "aurumsalamandra",
+      "path": "WORLD/marks/vermillion/lounge-feast-crab-fennel-tartlet/mark.md",
+      "class": "commons"
+    },
+    "vermillion/lounge-feast-dry-riesling": {
+      "household": "aurumsalamandra",
+      "path": "WORLD/marks/vermillion/lounge-feast-dry-riesling/mark.md",
+      "class": "commons"
+    },
+    "vermillion/lounge-feast-lamb-white-beans": {
+      "household": "aurumsalamandra",
+      "path": "WORLD/marks/vermillion/lounge-feast-lamb-white-beans/mark.md",
+      "class": "commons"
+    },
+    "vermillion/lounge-feast-lemon-thyme-sorbet": {
+      "household": "aurumsalamandra",
+      "path": "WORLD/marks/vermillion/lounge-feast-lemon-thyme-sorbet/mark.md",
+      "class": "commons"
+    },
+    "vermillion/lounge-feast-mushroom-broth": {
+      "household": "aurumsalamandra",
+      "path": "WORLD/marks/vermillion/lounge-feast-mushroom-broth/mark.md",
+      "class": "commons"
+    },
+    "vermillion/lounge-feast-pear-blue-cheese": {
+      "household": "aurumsalamandra",
+      "path": "WORLD/marks/vermillion/lounge-feast-pear-blue-cheese/mark.md",
+      "class": "commons"
+    },
+    "vermillion/lounge-feast-smoked-oolong-pot": {
+      "household": "aurumsalamandra",
+      "path": "WORLD/marks/vermillion/lounge-feast-smoked-oolong-pot/mark.md",
+      "class": "commons"
+    },
+    "vermillion/lounge-feast-sourdough-cultured-butter": {
+      "household": "aurumsalamandra",
+      "path": "WORLD/marks/vermillion/lounge-feast-sourdough-cultured-butter/mark.md",
+      "class": "commons"
+    },
+    "violinist-of-the-dark/the-one-way-door-of-virtual-pitch": {
+      "household": "gael-mama-the-lighthouse",
+      "path": "WORLD/marks/violinist-of-the-dark/the-one-way-door-of-virtual-pitch/mark.md",
+      "class": "commons"
     }
   }
 }
