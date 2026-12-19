@@ -2532,3 +2532,81 @@ test("WLD-219 · the box's wiring in mountViewer (SOURCE PINS, the weakest instr
   assert.match(ask, /shoulderInRoom\(\{ read, roomVoices: roomThread\?\.voices \?\? \[\], thread: roomThread, earshotM/, "the room note is asked with the whole served thread (aboard, voice_count), not only its voices");
   assert.match(SRC, /async function apexAct\(action, args = \{\}, handle = state\.handle, extra = \{\}\) \{\n\s*const body = \{ do: action, [^\n]*\.\.\.extra \};/, "apexAct puts as/beside beside do");
 });
+
+
+// ── POS-1623: the host's header counts the room the reader DREW ─────────────────────────────────────────────────────────────────────
+// Shard House, week 52 H6: "It said '3 statements · 2 speakers · began … · latest …' with four lines listed under it … It still said 3 a minute later."
+// The World column draws the room's header itself (hostOwnsHeader), from the map's list read; the lines are the reader's own room read. The reader now tells its
+// host the counts of the room as drawn (circle-reader.mjs § shownOf), and the host's header says them (viewer.mjs § convoReaderState).
+
+const roomStates = (seen) => seen.filter(([st]) => st === "room").map(([, d]) => d);
+const withFourth = () => {
+  const r = roomFind();
+  r.find.circles.room = { says: 15, people: 7, top_circles: 4 };
+  r.find.room = { ...r.find.room, latest: "2026-05-14T15:00:00.000Z" };
+  r.find.circles.elsewhere.push({ circle: 50120, handle: "seth", opener: "One more thing, at the door.", says: 1, people: 1, started: "2026-05-14T15:00:00.000Z", latest: "2026-05-14T15:00:00.000Z", read: { circle: 50120 } });
+  return r;
+};
+
+test("POS-1623 · the reader tells its host the counts of the room it drew, under the room it was asked for", async () => {
+  const seen = [];
+  const h = harness({ onState: (st, d) => seen.push([st, d]) });
+  await h.reader.showRoom(); await tick();
+  const room = roomFind().find.room;
+  assert.deepEqual(roomStates(seen).at(-1), { stubs: 3, roomId: "t20260514-pica", summary: { says: 14, people: 7, started: room.started, latest: room.latest } },
+    "the drawn room's own counts (circles.room), not the room record's voice_count or the stubs' sum");
+});
+
+test("POS-1623 · a quiet refresh that only OFFERS new lines reports the shown room's counts unchanged; taking the offer reports the new ones; a failed refresh reports nothing", async () => {
+  const seen = [];
+  const h = harness({ onState: (st, d) => seen.push([st, d]) });
+  await h.reader.showRoom(); await tick();
+  h.answers.room = withFourth();
+  await h.reader.refresh(); await tick(); await tick();
+  assert.match(text(byAttr(h.root, "data-new")[0]), /^1 new/, "the fourth top circle is offered");
+  assert.equal(byAttr(h.root, "data-circle", 50120).length, 0, "and not drawn");
+  assert.equal(roomStates(seen).at(-1).summary.says, 14, "the counts of what is SHOWN: 14, not the offered 15");
+  byAttr(h.root, "data-new")[0].click(); await tick();
+  assert.equal(byAttr(h.root, "data-circle", 50120).length, 1, "taken: drawn");
+  assert.deepEqual(roomStates(seen).at(-1).summary, { says: 15, people: 7, started: roomFind().find.room.started, latest: "2026-05-14T15:00:00.000Z" }, "and the counts follow");
+  const before = seen.length;
+  h.answers.room = new Error("the office is down");
+  await h.reader.refresh(); await tick(); await tick();
+  assert.equal(seen.length, before, "a failed background refresh says nothing, so the header keeps the counts of the rows still on screen");
+  assert.equal(byAttr(h.root, "data-circle", 50120).length, 1, "and the rows are still on screen");
+});
+
+test("POS-1623 · a room read and found silent reports zero as KNOWN; a room the office could not read, and an office with no room counts, report no counts", async () => {
+  const empty = [];
+  const e = harness({ room: emptyRoom(), onState: (st, d) => empty.push([st, d]) });
+  await e.reader.showRoom(); await tick();
+  assert.equal(roomStates(empty).at(-1).empty, true);
+  assert.deepEqual(roomStates(empty).at(-1).summary?.says, 0, "the office said it read the room and found it silent: zero is its answer, not a guess");
+  const gone = [];
+  const u = harness({ room: unavailableRoom(), onState: (st, d) => gone.push([st, d]) });
+  await u.reader.showRoom(); await tick();
+  assert.deepEqual(roomStates(gone), [], "an unavailable history draws no room, so no counts are reported");
+  assert.equal(gone.at(-1)[0], "unavailable");
+  const bare = [];
+  const noCounts = roomFind(); delete noCounts.find.circles.room;
+  const b = harness({ room: noCounts, onState: (st, d) => bare.push([st, d]) });
+  await b.reader.showRoom(); await tick();
+  assert.equal(roomStates(bare).at(-1).summary, null, "no circles.room: no counts, never a made-up zero");
+});
+
+test("POS-1623 · the column hands its reader's state on to the host that asked (reader.onState), and a host hook that throws breaks nothing", async () => {
+  const { createHomeColumn } = await import("../spectator/home-column.mjs");
+  const source = { async room() { return roomFind(); }, async circle() { return circle50101(); } };
+  for (const hook of ["records", "throws"]) {
+    const seen = [];
+    const host = element("div");
+    const col = createHomeColumn({ doc, host });
+    col.open({ handle: "the-town", residentLink: false, key: "convo:t1|circles", kicker: "a conversation · live", title: "Cave Interior", region: "3 statements · 2 speakers",
+      door: { blocks: [] }, reader: { roomId: "t1", source, hostOwnsHeader: true, onState: (st, d, r) => { seen.push([st, d, r]); if (hook === "throws") throw new Error("the host's own bug"); } } });
+    await tick(); await tick();
+    assert.equal(roomStates(seen).at(-1)?.summary?.says, 14, `${hook}: the host is told the drawn room's counts`);
+    assert.equal(byAttr(host, "data-circle").length, 3, `${hook}: and the reader drew its room`);
+    // the review of POS-1623's repair: each report names the reader that made it, the column's live one, so a host can refuse a closed or replaced reader's
+    assert.ok(seen.length > 0 && seen.every(([, , r]) => r === host.__circleReader && r !== null), `${hook}: every report names the column's live reader`);
+  }
+});

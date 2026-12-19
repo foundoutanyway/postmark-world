@@ -804,6 +804,7 @@ export function renderHomeColumn(doc, host, model, { imagePath = null } = {}) {
     const note = el(doc, "p", "wv-homecol-flatnote");
     note.textContent = "The circles could not be read, so these are the words the map already holds:";
     body.hidden = true; note.hidden = true;
+    let speaker = null;   // POS-1623: the reader below, named in its own reports (null only for a word said while it is still being made)
     const reader = createCircleReader({
       doc, host: mount, source: model.reader.source, roomId: model.reader.roomId,
       canReply: !!model.reader.canReply, onReply: model.reader.onReply ?? null, hrefForCircle: model.reader.hrefForCircle ?? null,
@@ -814,8 +815,15 @@ export function renderHomeColumn(doc, host, model, { imagePath = null } = {}) {
       hostHoldsPlain: model.blocks.length > 0,                // WLD-216: this column holds the selected conversation's plain transcript, so an old office's plain list stands down to it
       // WLD-216: an office from before POS-1035 answers the room read with its plain list (`reason: "plain"`): that is no failure, so the plain transcript the
       // map already holds shows as it always did, with no "could not be read" sentence over it. A real failed read keeps the sentence.
-      onState: (st, detail) => { const flat = st === "unavailable" && model.blocks.length > 0; body.hidden = !flat; note.hidden = !flat || detail?.reason === "plain"; },
+      // POS-1623: the reader's state, the counts of the room it drew among it, goes on to the host when it asked (`reader.onState`), with the reader that
+      // said it, so a host can tell this reader's word from a closed or replaced one's (its review: counts outliving their reader); a host hook that
+      // throws never breaks the column
+      onState: (st, detail) => {
+        const flat = st === "unavailable" && model.blocks.length > 0; body.hidden = !flat; note.hidden = !flat || detail?.reason === "plain";
+        if (typeof model.reader.onState === "function") { try { model.reader.onState(st, detail ?? {}, speaker); } catch { /* the host's own note never breaks the reader */ } }
+      },
     });
+    speaker = reader;   // set before the reader's first read (showRoom, below), so every report names it
     host.__circleReader = reader;
     appendBlocks(doc, body, model.blocks, imagePath, model.reader.faceForSpeaker ?? null, model.reader.identityForSpeaker ?? null);
     scroll.appendChild(note);

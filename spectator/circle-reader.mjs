@@ -982,7 +982,7 @@ export function createCircleReader({ doc, host, source, roomId = null, canReply 
       setState("unavailable", { reason: "unknown" });
       return;
     }
-    if (m.empty) { root.appendChild(notice("none", W.none)); setState("room", { empty: true }); return; }
+    if (m.empty) { root.appendChild(notice("none", W.none)); setState("room", { empty: true, ...shownOf(m) }); return; }
     if (m.history === "folded" || m.timelineFolded) {
       root.appendChild(notice("folded", m.timelineFolded ? `${W.folded} (${plural(m.timelineFolded, "older line", "older lines")})` : W.folded));
     }
@@ -1031,7 +1031,17 @@ export function createCircleReader({ doc, host, source, roomId = null, canReply 
       root.appendChild(timelineEl(m.timeline));
     }
     state.shownRoom = new Set([...state.loaded.values()].flatMap((h) => h.pages.flatMap((p) => p.lines)).filter((l) => isId(l.id)).map((l) => String(l.id)));
-    setState("room", { stubs: m.stubs.length });
+    setState("room", { stubs: m.stubs.length, ...shownOf(m) });
+  }
+  // POS-1623 (Shard House, week 52 H6: "It said '3 statements · 2 speakers …' with four lines listed under it … It still said 3 a minute later"): a host
+  // that owns the room's header (`hostOwnsHeader`) is told the counts of the room as DRAWN, under the room it asked for, so its header counts the lines
+  // the reader shows. It is the drawn model's: a quiet refresh that holds new lines behind "new" redraws the shown model and reports its counts unchanged,
+  // and a failed refresh reports nothing (the last good view stands). An office that sends no room counts reports `summary: null`, never a made-up zero.
+  function shownOf(m) {
+    return {
+      roomId: state.roomId,
+      summary: m.summary ? { says: m.summary.says, people: m.summary.people, started: m.room.started || null, latest: m.room.latest || null } : null,
+    };
   }
 
   // ── the circle view ──
