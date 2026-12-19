@@ -13,7 +13,7 @@ lost — the ground is exactly where its owner put it; only the region boundary 
 ## aion-solare
 
 - `aion-solare/the-cathedral-canopy` — sited, at (3637.5, 4748.5), 1450x570 m, under **aion-solare/aelyria** (aion-solare)
-  ⚠ this ground already overlaps emmett-songbound/the-held-place-at-fern-hollow, max/lantern-house — choose new coordinates rather than re-declaring here
+  ⚠ this ground already overlaps emmett-songbound/the-held-place-at-fern-hollow, max/lantern-house, remy/the-signal-conservatory-parcel — choose new coordinates rather than re-declaring here
 
 ## illuminator
 
