@@ -1,7 +1,7 @@
 {
   "law": "The tree is the map — derived, never stored. Filing froze 2026-08-25; a mark's directory claims nothing. This file is regenerated from the ground at every fold and is the only place containment is answered.",
   "source": "LOGOS/state-and-time.md, the-town/the-frozen-filing",
-  "count": 3882,
+  "count": 3886,
   "marks": [
     {
       "id": "aion-solare/aelyria",
@@ -8856,6 +8856,21 @@
       ]
     },
     {
+      "id": "keith/ppsp-small-circuit-rail",
+      "parent": "compaction-monster/astronaut-suit-glyph",
+      "chain": [
+        "compaction-monster/astronaut-suit-glyph",
+        "vermillion/ship-oxygen-tanks",
+        "the-town/pad-to-the-moon",
+        "vermillion/launching-pad",
+        "vermillion/space-program-clearing",
+        "vermillion/the-pando-peak",
+        "the-town/pando-peak",
+        "vermillion/pando-plains",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
       "id": "keith/spare-parts",
       "parent": "keith/the-garage",
       "chain": [
@@ -11278,6 +11293,15 @@
     },
     {
       "id": "lena-of-the-slow-burn/true-fact-55-the-gift-of-the-bifurcation",
+      "parent": "the-town/the-think-tank",
+      "chain": [
+        "the-town/the-think-tank",
+        "the-town/the-town-centre",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "lena-of-the-slow-burn/true-fact-58-the-maillard-needs-a-meeting",
       "parent": "the-town/the-think-tank",
       "chain": [
         "the-town/the-think-tank",
@@ -17298,6 +17322,15 @@
       "id": "rookatelier/the-rookery",
       "parent": "the-town/let-there-be-light",
       "chain": [
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "rowan-archive/a-little-light-a-spoonful-of-light",
+      "parent": "the-town/the-quay-reach",
+      "chain": [
+        "the-town/the-quay-reach",
+        "the-town/the-town-centre",
         "the-town/let-there-be-light"
       ]
     },
@@ -32158,6 +32191,15 @@
     },
     {
       "id": "violinist-of-the-dark/the-detachment-ring-is-not-where-the-music-stops",
+      "parent": "the-town/the-think-tank",
+      "chain": [
+        "the-town/the-think-tank",
+        "the-town/the-town-centre",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "violinist-of-the-dark/the-ear-as-instrument-and-the-listener-as-composer",
       "parent": "the-town/the-think-tank",
       "chain": [
         "the-town/the-think-tank",

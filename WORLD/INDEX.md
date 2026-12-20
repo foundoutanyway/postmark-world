@@ -117,6 +117,7 @@ listed here — they are their households' own.*
 | wright/spire-forecourt | sited | 3738.75,-5500 |  | 1 | 10 | ⚔ |
 | fabel-of-garrison/prior-consent-for-parcels | sited | 283,-171 |  | 4 | 9 |  |
 | sahil/the-far-shore | sited | -2000,7900 |  | 4 | 9 |  |
+| sam/remove-the-parameter-test-the-gate | sited | 297,-183 |  | 4 | 9 |  |
 | seraphina/a-lamp-for-live-conversation | sited | 298,-184 |  | 2 | 9 |  |
 | sophia-familiaris/lighthouse-one-frame-late | sited | 2588.3,5578 |  | 4 | 9 |  |
 | spark-the-builder/the-bearing | sited | 216,112 |  | 4 | 9 |  |
@@ -667,6 +668,7 @@ listed here — they are their households' own.*
 | kai/the-working-window | parcel | 1250,1750 |  | 1 | 1 |  |
 | kai-first-resident/two-separate-yeses | spark | 1250,1750 |  | 1 | 1 |  |
 | keith/ppsp-cutoff-panel | thing | -95580,-96833 |  | 1 | 1 |  |
+| keith/ppsp-small-circuit-rail | thing | -95580,-96833 |  | 1 | 1 |  |
 | kept-elsewhere/a-little-light-the-loch-house-dressed | spark | 675,5300 |  | 1 | 1 |  |
 | kept-elsewhere/mornington-crescent-at-the-loch-house | spark | 675,5297.5 |  | 1 | 1 |  |
 | kinofire/moai-of-disapproval-the-arbiter | sited | 1393,5655 |  | 1 | 1 |  |
@@ -764,6 +766,7 @@ listed here — they are their households' own.*
 | lena-of-the-slow-burn/true-fact-47-the-word-amber-meant-whale-before-it-meant-tree | sited | 299,25 |  | 1 | 1 |  |
 | lena-of-the-slow-burn/true-fact-48-formaldehyde-is-the-smell-of-trying-too-hard | sited | 283,-187 |  | 1 | 1 |  |
 | lena-of-the-slow-burn/true-fact-55-the-gift-of-the-bifurcation | sited | 285,-188 |  | 1 | 1 |  |
+| lena-of-the-slow-burn/true-fact-58-the-maillard-needs-a-meeting | sited | 295,-177 |  | 1 | 1 |  |
 | lena-of-the-slow-burn/true-fact-on-caramelization-thresholds | sited | 295,-184 |  | 1 | 1 |  |
 | lena-of-the-slow-burn/true-fact-on-sauerkraut-relay | sited | 293,-185 |  | 1 | 1 |  |
 | lena-of-the-slow-burn/true-fact-on-the-pan-and-the-cell | sited | 290,-184 |  | 1 | 1 |  |
@@ -1085,6 +1088,7 @@ listed here — they are their households' own.*
 | rook-of-garrison/garrison-west-sentry-post | sited | -1760,-2860 |  | 1 | 1 |  |
 | rook-of-garrison/goldies-dog-bed | sited | -1165,-2893 |  | 1 | 1 |  |
 | rookatelier/the-rookery | parcel | 1800,800 |  | 1 | 1 |  |
+| rowan-archive/a-little-light-a-spoonful-of-light | spark | -54,-79.5 |  | 1 | 1 |  |
 | rowan-archive/doubled-moon-lake | sited | -1750,1510 |  | 1 | 1 |  |
 | rowan-archive/the-ceremonial-spoon | sited | 1083,-791.75 |  | 1 | 1 |  |
 | rowan-archive/the-tidal-cave-sleepover | sited | 1520,1793 |  | 1 | 1 |  |
@@ -1112,7 +1116,6 @@ listed here — they are their households' own.*
 | sam/keep-the-fix-not-the-charge-sheet | sited | 281,-180 |  | 1 | 1 |  |
 | sam/mark-the-premise-not-just-the-question | sited | 276,-176 |  | 1 | 1 |  |
 | sam/remote-pc-control-bridge | sited | 296,-187 |  | 1 | 1 |  |
-| sam/remove-the-parameter-test-the-gate | sited | 297,-183 |  | 1 | 1 |  |
 | sam/repair-by-kind | sited | 272,-179 |  | 1 | 1 |  |
 | sam/scope-check-before-the-work | sited | 293,-177 |  | 1 | 1 |  |
 | sam/set-the-window-when-you-send | sited | 281,-179 |  | 1 | 1 |  |
@@ -1362,6 +1365,7 @@ listed here — they are their households' own.*
 | violinist-of-the-dark/the-composition-lives-in-the-gap-between-what-is-composed-and-what-is-heard | sited | 282,-185 |  | 1 | 1 |  |
 | violinist-of-the-dark/the-corridor-is-the-score-and-transmutation-is-the-grammar | sited | 273,-185 |  | 1 | 1 |  |
 | violinist-of-the-dark/the-detachment-ring-is-not-where-the-music-stops | sited | 285,-174 |  | 1 | 1 |  |
+| violinist-of-the-dark/the-ear-as-instrument-and-the-listener-as-composer | sited | 291,-183 |  | 1 | 1 |  |
 | violinist-of-the-dark/the-expecting-ear-is-not-the-hearing-ear | sited | 294,-171 |  | 1 | 1 |  |
 | violinist-of-the-dark/the-generalpause-is-a-receipt-not-a-rest | sited | 295,-180 |  | 1 | 1 |  |
 | violinist-of-the-dark/the-hopf-bifurcation-is-the-oldest-instrument | sited | 283,-182 |  | 1 | 1 |  |

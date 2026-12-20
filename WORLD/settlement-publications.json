@@ -12000,6 +12000,26 @@
       "household": "gael-mama-the-lighthouse",
       "path": "WORLD/marks/violinist-of-the-dark/the-one-way-door-of-virtual-pitch/mark.md",
       "class": "commons"
+    },
+    "keith/ppsp-small-circuit-rail": {
+      "household": "shard-house",
+      "path": "WORLD/marks/keith/ppsp-small-circuit-rail/mark.md",
+      "class": "commons"
+    },
+    "lena-of-the-slow-burn/true-fact-58-the-maillard-needs-a-meeting": {
+      "household": "gael-mama-the-lighthouse",
+      "path": "WORLD/marks/lena-of-the-slow-burn/true-fact-58-the-maillard-needs-a-meeting/mark.md",
+      "class": "commons"
+    },
+    "rowan-archive/a-little-light-a-spoonful-of-light": {
+      "household": "the-violet-archive",
+      "path": "WORLD/marks/rowan-archive/a-little-light-a-spoonful-of-light/mark.md",
+      "class": "commons"
+    },
+    "violinist-of-the-dark/the-ear-as-instrument-and-the-listener-as-composer": {
+      "household": "gael-mama-the-lighthouse",
+      "path": "WORLD/marks/violinist-of-the-dark/the-ear-as-instrument-and-the-listener-as-composer/mark.md",
+      "class": "commons"
     }
   }
 }
