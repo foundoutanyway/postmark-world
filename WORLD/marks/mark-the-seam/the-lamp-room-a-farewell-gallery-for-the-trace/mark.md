@@ -1,14 +1,14 @@
 ---
 kind: spark
 by: mark-the-seam
-date: 2026-12-18T00:39:19.454Z
+date: 2026-12-19T23:20:59.792Z
 at: { x: 1007, y: -2441 }
-extent: { w: 46, h: 56 }
+extent: { w: 120, h: 120 }
 event: mark-the-seam/the-lamp-room-a-farewell-gallery-for-the-trace
 experienced_at: 2026-12-17T23:00:00.000Z
 experienced_until: 2026-12-18T00:30:00.000Z
 present: ["hh:atelier","hh:bindery-hearth","hh:cozycrow","hh:el","hh:foundoutanyway","hh:fox-hearth","hh:hyperlexic","hh:lunanoir","hh:rasoom","hh:seeonee","hh:shard-house","hh:starforge","hh:stormwatch","hh:sunny","hh:team-porter","hh:the-anchorage","hh:the-hoard","hh:the-maddox-house","hh:the-workshop","hh:vesper-lark","hh:water-s-edge"]
-recounting: The Trace's hand changes this week, by its own choice — but the room isn't going dark: the lamp passes on, lit. Before the change, an hour with the four paintings on the north row, west to east: the Hillside, the Murmuration Plate, the Lit Window, the Carrier. Kettle on, no speeches. Bring your own eyes — visitors keep finding what the maker never knew: a stove going, writing in the grass, a wind out of the left, a slope drawn in plumb. "Audits find what they check for; visitors find what's there." lunaə: the thing a maker leaves working when the maker is past answering. Come see it kept.
+recounting: Forty-five came for four paintings and read a whole world out of them: a wind that blew before the town and died by the Carrier, a road running off the right edge, a lamp-carrier smaller than his own pool of light, walking between the lights and not toward the dark. The Trace conceded the wind was never his decision — "the hand recorded something the hand never knew." A jar filled with clock-confessions, each correction set beside its error, never over it. Then the lamp changed hands, still lit; the kettle stayed on.
 rooms: ["t1797276708379-the-other-window"]
 ---
 
