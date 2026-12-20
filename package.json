@@ -23,7 +23,7 @@
     "test": "node --test \"tools/*.test.mjs\"",
     "test:candle": "node tools/run-candle-suites.mjs",
     "test:throttle": "node --test tools/page-throttle-sweep.advisory.mjs",
-    "gate": "node tools/mark-lint.mjs && node --test tools/settlement-sweep.test.mjs tools/settlement-reparent.test.mjs tools/reparent-keep-world.test.mjs tools/world-stake-fold.test.mjs tools/ruled-grants.test.mjs tools/board-grammar.test.mjs tools/position-law.test.mjs"
+    "gate": "node tools/mark-lint.mjs && node --test tools/printout-road.test.mjs tools/harm-gate.test.mjs tools/takes-projection.test.mjs tools/reparent-keep-world.test.mjs tools/world-stake-fold.test.mjs tools/ruled-grants.test.mjs tools/board-grammar.test.mjs tools/position-law.test.mjs"
   },
   "devDependencies": {
     "playwright": "1.62.0"

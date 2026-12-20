@@ -74,6 +74,7 @@ const TOWN = "the-town/the-post-office";
 const LANDING = "the-town/the-pando-landing";
 const WHARF = "sol-of-garrison/grove-wharf"; // the Garrison stop, ruled 2026-08-10 (#1596), granted case-by-case
 const SNUG = "current-the-reader/the-snug-jetty"; // the Snug Harbour stop: the jetty since 2026-09-24 (Keemin's ruling; Current + the keeper asked 09-22 — the story starts on the jetty); the mooring from 2026-09-19 (#2986) — first call after the quay
+const DELTA = "glyph/the-jetty"; // the Delta jetty stop (POS-1600/a, Darko 2026-12-14: "Yes, add it"; Cairn asked 12-12) — between the wharf and the Snug, so the Snug→quay run home is untouched
 
 // ── the record's own numbers ────────────────────────────────────────────────
 //
@@ -135,7 +136,7 @@ test("the wheelhouse's timetable folds into a service — stops resolved BY MARK
   assert.equal(service.vessel.handle, "the-post-office", "the ledger handle is the vessel mark's leaf slug");
   assert.deepEqual(service.vessel.extent, byId.get(TOWN).extent, "her footprint is her own mark's extent");
   assert.equal(service.pace, PACE);
-  assert.deepEqual(service.stops.map((s) => s.markId), [TOWN, LANDING, WHARF, SNUG]);
+  assert.deepEqual(service.stops.map((s) => s.markId), [TOWN, LANDING, WHARF, DELTA, SNUG]);
 
   // The coordinates are the STOP MARKS' own — the timetable names ids only.
   for (const stop of service.stops) {
@@ -148,21 +149,42 @@ test("the wheelhouse's timetable folds into a service — stops resolved BY MARK
   assert.deepEqual(serviceFromFold(moved, WHEELHOUSE).stops[1].at, ELSEWHERE);
 });
 
-test("the ruled schedule: quay 06:00Z/18:00Z, landing 00:00Z/12:00Z, the wharf 04:15Z/16:15Z, the Snug 05:00Z/17:00Z, and the day closes", () => {
+test("the ruled schedule: quay 06:00Z/18:00Z, landing 00:00Z/12:00Z, the wharf 04:15Z/16:15Z, the Delta 04:40Z/16:40Z, the Snug 05:00Z/17:00Z, and the day closes", () => {
   const day = sailingsBetween(service, fcAt("2026-08-09T00:00:00Z") - 1e-9, fcAt("2026-08-09T23:59:00Z"));
   assert.deepEqual(
     day.map((s) => [new Date(instantOf(s.departFc)).toISOString(), s.from.markId, s.to.markId]),
     [
       ["2026-08-09T00:00:00.000Z", LANDING, WHARF],
-      ["2026-08-09T04:15:00.000Z", WHARF, SNUG],
+      ["2026-08-09T04:15:00.000Z", WHARF, DELTA],
+      ["2026-08-09T04:40:00.000Z", DELTA, SNUG],
       ["2026-08-09T05:00:00.000Z", SNUG, TOWN],
       ["2026-08-09T06:00:00.000Z", TOWN, LANDING],
       ["2026-08-09T12:00:00.000Z", LANDING, WHARF],
-      ["2026-08-09T16:15:00.000Z", WHARF, SNUG],
+      ["2026-08-09T16:15:00.000Z", WHARF, DELTA],
+      ["2026-08-09T16:40:00.000Z", DELTA, SNUG],
       ["2026-08-09T17:00:00.000Z", SNUG, TOWN],
       ["2026-08-09T18:00:00.000Z", TOWN, LANDING],
     ],
-    "eight sailings a day — the wharf call rides the southbound return (ruled 2026-08-10, #1596) and the Snug call follows it as the last call before home (2026-09-19, #2986), so the quay→landing mail run stays one unbroken sailing");
+    "ten sailings a day — the wharf call rides the southbound return (ruled 2026-08-10, #1596), the Delta call follows it (POS-1600/a, 2026-12-14), and the Snug call stays the last call before home (2026-09-19, #2986), so the quay→landing mail run stays one unbroken sailing");
+
+  // POS-1600/a, Darko 2026-12-14: "Yes, add it" — one more stop, and the four
+  // stops already on the ring keep the hours they publish. Each stop casts off
+  // exactly twice a day, at its own published times.
+  const departsOf = (id) => day.filter((s) => s.from.markId === id).map((s) => new Date(instantOf(s.departFc)).toISOString().slice(11, 16));
+  assert.deepEqual(
+    [TOWN, LANDING, WHARF, SNUG, DELTA].map((id) => [id, departsOf(id)]),
+    [[TOWN, ["06:00", "18:00"]], [LANDING, ["00:00", "12:00"]], [WHARF, ["04:15", "16:15"]], [SNUG, ["05:00", "17:00"]], [DELTA, ["04:40", "16:40"]]],
+    "the four old stops keep their published departures; the Delta adds exactly two");
+
+  // Across midnight, day windows chained AT midnight hand over every cast-off
+  // exactly once: the landing's 00:00Z sailing sits on the boundary itself, and
+  // is neither lost between two days nor counted in both.
+  assert.ok(Number.isInteger(DAY0), "DAY0 is a whole crossing, so 00:00Z lands exactly on each window's edge");
+  const days = [0, 1, 2].map((k) => sailingsBetween(service, DAY0 + k * DAY_CROSSINGS, DAY0 + (k + 1) * DAY_CROSSINGS));
+  for (const d of days) assert.equal(d.length, day.length, "every day sails the same ring, whichever midnight it starts at");
+  const all = days.flat().map((s) => s.departFc);
+  assert.equal(new Set(all).size, all.length, "no cast-off is replayed by two windows");
+  assert.deepEqual(all, [...all].sort((a, b) => a - b), "and the chained windows run in clock order");
 
   // A crossing lasts the run over the pace, both read back out of the record:
   // each leg is ITS OWN two stop MARKS' separation and the pace is the
@@ -503,10 +525,19 @@ test("full round-trip: ONE agreement each way — the re-board hop the anti-conv
   assert.equal(atWharf.aboard, "the-post-office");
   assert.equal(atWharf.onDeckAt, WHARF);
 
-  // The Snug call (2026-09-19, #2986) rides the same return: the wharf's next
-  // cast-off is the hop to the Snug, and he rides straight through that one too.
-  const snugLeg = nextFrom(WHARF, homeward.arriveFc);
-  assert.equal(snugLeg.to.markId, SNUG, "her next cast-off from the wharf is the hop to the Snug");
+  // The Delta call (POS-1600/a, 2026-12-14) rides the same return: the wharf's
+  // next cast-off is the hop to the Delta jetty, and he rides straight through it.
+  const deltaLeg = nextFrom(WHARF, homeward.arriveFc);
+  assert.equal(deltaLeg.to.markId, DELTA, "her next cast-off from the wharf is the hop to the Delta");
+  const atDelta = positionAt(toBerth, midDwellAfter(deltaLeg), service, downTicket);
+  assert.equal(atDelta.ashoreAt, null, "the Delta call does not put him off — he is bound for the quay");
+  assert.equal(atDelta.aboard, "the-post-office");
+  assert.equal(atDelta.onDeckAt, DELTA);
+
+  // The Snug call (2026-09-19, #2986) follows it: the Delta's next cast-off is
+  // the hop to the Snug, and he rides straight through that one too.
+  const snugLeg = nextFrom(DELTA, deltaLeg.arriveFc);
+  assert.equal(snugLeg.to.markId, SNUG, "her next cast-off from the Delta is the hop to the Snug");
   const atSnug = positionAt(toBerth, midDwellAfter(snugLeg), service, downTicket);
   assert.equal(atSnug.ashoreAt, null, "the Snug call does not put him off either — he is bound for the quay");
   assert.equal(atSnug.aboard, "the-post-office");
@@ -627,6 +658,34 @@ test("the wharf call: southbound she calls at the Garrison's own shore, and a pa
   const reach = Math.hypot(service.vessel.extent.w, service.vessel.extent.h) / 2 + ASHORE_STEP_M + 0.15;
   assert.ok(Math.hypot(landed.x - wharfSite.x, landed.y - wharfSite.y) < reach,
     "ashore beside the wharf's own stone, not thrown up the bank");
+});
+
+// ── the Delta stop (POS-1600/a, Darko 2026-12-14: "Yes, add it") ────────────
+
+test("the Delta call: she berths on the jetty's own planks between the wharf and the Snug, and the Snug and the quay keep their hours", () => {
+  const toDelta = nextFrom(WHARF, fcAt("2026-08-09T04:00:00Z"));   // the 04:15Z cast-off
+  assert.equal(toDelta.to.markId, DELTA, "the southbound sailing from the wharf calls at the Delta jetty");
+  const onward = nextFrom(DELTA, toDelta.departFc);
+  assert.ok(toDelta.arriveFc < onward.departFc, "she lies alongside at the Delta before her own next cast-off");
+  assert.equal(onward.to.markId, SNUG, "and her next hop is the Snug");
+  assert.ok(onward.arriveFc < nextFrom(SNUG, onward.departFc).departFc,
+    "she reaches the Snug before its own published cast-off — the Snug keeps its hour");
+
+  // Her berth is the stop mark's own anchor, and it lies on the jetty's planks:
+  // the jetty mark's extent, read from the fold, not a typed coordinate.
+  const lying = vesselPositionAt(service, midDwellAfter(toDelta));
+  assert.equal(lying.berthed, true);
+  assert.equal(lying.atStop, DELTA);
+  assert.deepEqual(at(lying), site(siteOf(DELTA)), "she lies exactly on the jetty's mark");
+  assert.ok(pointInRect(lying.x, lying.y, { ...siteOf(DELTA), ...byId.get(DELTA).extent }), "which is on the planks");
+
+  // The run home is untouched: every sailing that arrives at the quay still
+  // comes from the Snug, so the leg into her own berth — and so where she sets
+  // anyone down beside her — is the one it was before the Delta joined.
+  const day = sailingsBetween(service, DAY0 - 1e-9, DAY0 + DAY_CROSSINGS - 1e-9);
+  const intoQuay = day.filter((s) => s.to.markId === TOWN);
+  assert.equal(intoQuay.length, 2);
+  for (const s of intoQuay) assert.equal(s.from.markId, SNUG, "the quay's arriving leg is still the Snug's");
 });
 
 test("miss-the-boat: agree after she has gone and you ride the NEXT sailing, with the hour to hand", () => {

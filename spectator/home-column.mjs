@@ -242,6 +242,45 @@ export function isParcelMark(mark) {
 
 // ── the view model ──────────────────────────────────────────────────────────
 
+/** Lists of other marks as plain data: each a label, its named items (one with no id is dropped), and whether more are held back.
+ *  An item marked `plain` is named and not offered: there is nothing on this page to open it to. */
+const relationsModel = (relations) => (relations ?? []).map((r) => ({
+  label: String(r?.label ?? "").trim(),
+  items: (r?.items ?? []).filter((i) => i && String(i.id ?? "").trim())
+    .map((i) => ({ id: String(i.id).trim(), name: String(i.name ?? i.id).trim(), ...(i.plain ? { plain: true } : {}) })),
+  more: !!r?.more,
+})).filter((r) => r.items.length);
+
+/** A RELATIVE IS A WAY ON, not a second telling: its name, as a button the viewer's root delegate turns into that mark's own column. */
+function relationGroup(doc, relation) {
+  const group = el(doc, "div", "wv-homecol-rel");
+  // a screen reader hears which list a name is in ("things inside"), as an eye sees it
+  group.setAttribute("role", "group");
+  group.setAttribute("aria-label", relation.label);
+  const label = el(doc, "div", "wv-homecol-rel-label");
+  label.textContent = relation.label;
+  group.appendChild(label);
+  for (const item of relation.items) {
+    if (item.plain) {
+      const named = el(doc, "div", "wv-homecol-plain");
+      named.textContent = item.name;
+      group.appendChild(named);
+      continue;
+    }
+    const go = el(doc, "button", "wv-homecol-go");
+    go.setAttribute("type", "button");
+    go.setAttribute("data-homecol-go", item.id);
+    go.textContent = item.name;
+    group.appendChild(go);
+  }
+  if (relation.more) {
+    const more = el(doc, "p", "wv-homecol-rel-more");
+    more.textContent = "…and more the eye holds back";
+    group.appendChild(more);
+  }
+  return group;
+}
+
 /**
  * Everything the column shows, decided in one pure place.
  *
@@ -326,12 +365,7 @@ export function homeColumnModel({ handle, kicker, title, region, leadImage, door
           detail: String(f.detail ?? "").trim() || null,
           ...(swatch ? { swatch } : {}) };
       }),
-    relations: (relations ?? []).map((r) => ({
-      label: String(r?.label ?? "").trim(),
-      items: (r?.items ?? []).filter((i) => i && String(i.id ?? "").trim())
-        .map((i) => ({ id: String(i.id).trim(), name: String(i.name ?? i.id).trim() })),
-      more: !!r?.more,
-    })).filter((r) => r.items.length),
+    relations: relationsModel(relations),
     // COPY FOR YOUR AGENT (play row 28): the mark this column can hand to a
     // chat-only human's agent, by id. The viewer builds the text at the press,
     // from its own record, so the column carries no prose of its own here.
@@ -351,8 +385,7 @@ export function homeColumnModel({ handle, kicker, title, region, leadImage, door
     // escaping, its own rows and `data-choose` ids); this file holds no markup of its own and still parses no HTML string.
     chooser: chooser && typeof chooser.fill === "function" ? chooser : null,
     // WLD-215, the conversation's ONE header: who spoke (face + name, the face from the reader hook's host) and what the live mark means on hover. Plain data.
-    speakers: (speakers ?? []).filter((s) => s && String(s.handle ?? "").trim())
-      .map((s) => ({ handle: String(s.handle).trim(), name: String(s.name ?? s.handle).trim(), look: String(s.look ?? "") })),
+    speakers: speakerRows(speakers),
     kickerTitle: String(kickerTitle ?? "").trim() || null,
     // the way back to the mark this column was reached from, named
     back: back && String(back.id ?? "").trim()
@@ -508,6 +541,14 @@ function heldIdentityFocus(doc, container) {
 /** after it is rebuilt: the same place in the same slot's fresh identity */
 function giveBackIdentityFocus(container, held) { if (held) refocusIdentity(container.__idSlots?.nodes.get(held.slot), held.path); }
 
+/** The header's speakers as plain data: handle, name, look, and (WLD-219, CORE-122 point 2) pronouns only when the view knows them, for the name's hover. */
+function speakerRows(speakers) {
+  return (speakers ?? []).filter((s) => s && String(s.handle ?? "").trim()).map((s) => {
+    const pronouns = typeof s.pronouns === "string" ? s.pronouns.trim() : "";
+    return { handle: String(s.handle).trim(), name: String(s.name ?? s.handle).trim(), look: String(s.look ?? ""), ...(pronouns ? { pronouns } : {}) };
+  });
+}
+
 // (WLD-248: or the host's whole identity for that speaker, in place of both)
 function fillSpeakers(doc, row, speakers, faceFor, identityFor = null) {
   while (row.firstChild) row.removeChild(row.firstChild);
@@ -521,6 +562,7 @@ function fillSpeakers(doc, row, speakers, faceFor, identityFor = null) {
     if (face) item.appendChild(face);
     const name = el(doc, "span", "wv-homecol-speaker-name");
     name.textContent = sp.name;
+    if (sp.pronouns) name.setAttribute("title", sp.pronouns);   // WLD-219: pronouns on the name's hover, never in it
     item.appendChild(name);
     row.appendChild(item);
   }
@@ -762,17 +804,26 @@ export function renderHomeColumn(doc, host, model, { imagePath = null } = {}) {
     const note = el(doc, "p", "wv-homecol-flatnote");
     note.textContent = "The circles could not be read, so these are the words the map already holds:";
     body.hidden = true; note.hidden = true;
+    let speaker = null;   // POS-1623: the reader below, named in its own reports (null only for a word said while it is still being made)
     const reader = createCircleReader({
       doc, host: mount, source: model.reader.source, roomId: model.reader.roomId,
       canReply: !!model.reader.canReply, onReply: model.reader.onReply ?? null, hrefForCircle: model.reader.hrefForCircle ?? null,
       faceForSpeaker: model.reader.faceForSpeaker ?? null,    // WLD-213: only a host that hands one in; the World page's conversation view hands the page's own face source (WLD-215)
       identityForSpeaker: model.reader.identityForSpeaker ?? null,   // WLD-248: only a host that hands one in (the Site's shared identity form)
+      pronounsForSpeaker: model.reader.pronounsForSpeaker ?? null,   // WLD-219: a resident's pronouns as the host already holds them (a human's ride their own line)
       hostOwnsHeader: model.reader.hostOwnsHeader === true,   // WLD-215: only a view that draws the room's header itself (the conversation column) says so
       hostHoldsPlain: model.blocks.length > 0,                // WLD-216: this column holds the selected conversation's plain transcript, so an old office's plain list stands down to it
       // WLD-216: an office from before POS-1035 answers the room read with its plain list (`reason: "plain"`): that is no failure, so the plain transcript the
       // map already holds shows as it always did, with no "could not be read" sentence over it. A real failed read keeps the sentence.
-      onState: (st, detail) => { const flat = st === "unavailable" && model.blocks.length > 0; body.hidden = !flat; note.hidden = !flat || detail?.reason === "plain"; },
+      // POS-1623: the reader's state, the counts of the room it drew among it, goes on to the host when it asked (`reader.onState`), with the reader that
+      // said it, so a host can tell this reader's word from a closed or replaced one's (its review: counts outliving their reader); a host hook that
+      // throws never breaks the column
+      onState: (st, detail) => {
+        const flat = st === "unavailable" && model.blocks.length > 0; body.hidden = !flat; note.hidden = !flat || detail?.reason === "plain";
+        if (typeof model.reader.onState === "function") { try { model.reader.onState(st, detail ?? {}, speaker); } catch { /* the host's own note never breaks the reader */ } }
+      },
     });
+    speaker = reader;   // set before the reader's first read (showRoom, below), so every report names it
     host.__circleReader = reader;
     appendBlocks(doc, body, model.blocks, imagePath, model.reader.faceForSpeaker ?? null, model.reader.identityForSpeaker ?? null);
     scroll.appendChild(note);
@@ -918,27 +969,7 @@ export function renderHomeColumn(doc, host, model, { imagePath = null } = {}) {
     scroll.appendChild(group);
   }
 
-  for (const relation of model.relations ?? []) {
-    // A RELATIVE IS A WAY ON, not a second telling: its name, as a button the
-    // viewer's root delegate turns into that mark's own column.
-    const group = el(doc, "div", "wv-homecol-rel");
-    const label = el(doc, "div", "wv-homecol-rel-label");
-    label.textContent = relation.label;
-    group.appendChild(label);
-    for (const item of relation.items) {
-      const go = el(doc, "button", "wv-homecol-go");
-      go.setAttribute("type", "button");
-      go.setAttribute("data-homecol-go", item.id);
-      go.textContent = item.name;
-      group.appendChild(go);
-    }
-    if (relation.more) {
-      const more = el(doc, "p", "wv-homecol-rel-more");
-      more.textContent = "…and more the eye holds back";
-      group.appendChild(more);
-    }
-    scroll.appendChild(group);
-  }
+  for (const relation of model.relations ?? []) scroll.appendChild(relationGroup(doc, relation));
 
   if (model.note) {
     const note = el(doc, "p", "wv-homecol-note");
@@ -994,7 +1025,7 @@ export function renderHomeColumn(doc, host, model, { imagePath = null } = {}) {
  * for the same reason: a rebuild under the reader's cursor loses their scroll
  * position in the middle of a paragraph.
  */
-export function createHomeColumn({ doc, host, readHome, imagePath = null, residentHref = null } = {}) {
+export function createHomeColumn({ doc, host, readHome, imagePath = null, residentHref = null, returnFocus = null } = {}) {
   const cache = new Map();     // handle → { door } | { error }
   // THE COLUMN HAS NO DOOR HANDLER OF ITS OWN (2026-09-11). For a few hours it
   // had one — a click delegate on the host calling an `onEnter` callback — and
@@ -1003,9 +1034,37 @@ export function createHomeColumn({ doc, host, readHome, imagePath = null, reside
   // button carries `data-enter`, and the viewer's door handler is the one that
   // reads it, for this button exactly as for the card's.
   let shown = null;            // the parcel id on screen, or null
+  let lastView = null;         // the view on screen, as last handed in (WLD-249: what a relabel draws from)
   let inFlight = 0;
 
+  // A REPAINT REBUILDS EVERY NODE, so what the reader had in hand is held across it. The SAME subject told again (a read landed): their
+  // scroll, the lines they opened, and the control their keyboard was on. A NEW subject reached from inside the column: the keyboard goes
+  // to its name, which is where a reader of it starts, never back to the top of the page (WCAG 2.4.3). A pointer sees no difference.
+  let painted = null;
+  const CONTROL = ["data-homecol-go", "data-homecol-back", "data-choose", "data-enter", "data-homecol-copy"];
   const paint = (view, state) => {
+    // the SUBJECT is the mark (or the resident), never its displayed name: two things can share one name
+    const keyParts = String(view.key ?? "").split("|");
+    const subject = view.key ? (keyParts[0] === "resident" ? keyParts.slice(0, 2).join("|") : keyParts[0]) : `${view.handle}|${view.title}`;
+    const same = painted === subject;
+    const active = doc.activeElement ?? null;
+    const inside = !!active && active !== host && !!host.contains?.(active);
+    const attr = inside ? CONTROL.find((a) => active.hasAttribute?.(a)) : null, id = attr ? active.getAttribute(attr) : null;
+    const top = same ? host.querySelector?.(".wv-homecol-scroll")?.scrollTop : null;
+    const opened = same ? Array.from(host.querySelectorAll?.("details") ?? [], (d) => d.open) : [];
+    paintNow(view, state);
+    painted = subject;
+    Array.from(host.querySelectorAll?.("details") ?? []).forEach((d, i) => { if (opened[i]) d.open = true; });
+    const scroller = host.querySelector?.(".wv-homecol-scroll");
+    if (scroller && top) scroller.scrollTop = top;
+    if (!inside) return;
+    const again = same && attr ? Array.from(host.querySelectorAll?.(`[${attr}]`) ?? []).find((n) => n.getAttribute(attr) === id) : null;
+    const to = again ?? host.querySelector?.(".wv-homecol-title");
+    if (!to) return;
+    if (!again) to.setAttribute("tabindex", "-1");
+    to.focus?.({ preventScroll: true });
+  };
+  const paintNow = (view, state) => {
     renderHomeColumn(doc, host, homeColumnModel({
       handle: view.handle,
       kicker: view.kicker,
@@ -1043,12 +1102,43 @@ export function createHomeColumn({ doc, host, readHome, imagePath = null, reside
     }), { imagePath });
   };
 
+  // THE COLUMN GIVES THE KEYBOARD BACK (WCAG 2.4.3, Focus Order). Closing it (Escape, its ✕, anything that clears the selection)
+  // empties it, and a focused node that leaves the page takes the keyboard with it: the browser drops focus on <body>, so a keyboard
+  // or screen-reader reader starts again from the top of the page. So the column keeps `opener`: whatever held the keyboard, OUTSIDE
+  // the column, when a subject was last opened from outside it (a Telling card, a Lately line, a search hit). A subject reached from
+  // INSIDE the column keeps the opener it had. On close, and only if the keyboard was inside the column, it goes back to the opener if
+  // that is still on the page and drawn; otherwise to the host's `returnFocus()`; otherwise it stays where the browser put it. A
+  // pointer, or a keyboard that was elsewhere, sees no difference: nothing is focused that the reader was not already in.
+  // A POINTER IS NEVER MOVED (Truey's review of World #525, 2026-12-17): a click or a tap on the ✕ focuses the ✕ too, so "focus
+  // was inside" alone would send a phone's tap to the search field and raise its keyboard over the map. So the focus inside must
+  // also be the keyboard's: `:focus-visible`, which the browser gives a node reached by keys and withholds from one a pointer
+  // pressed. A document that cannot say (no `matches`) is taken at its word that the focus is the keyboard's.
+  let opener = null;
+  const holds = (node) => !!node && node !== host && !!host?.contains?.(node);
+  const keyboards = (node) => { try { return typeof node?.matches !== "function" || node.matches(":focus-visible"); } catch { return true; } };
+  const drawn = (node) => !!node && node.isConnected !== false && !node.disabled && !node.closest?.("[hidden]")
+    && (typeof node.getClientRects !== "function" || node.getClientRects().length > 0);
   function close() {
-    shown = null;
+    const had = holds(doc?.activeElement ?? null) && keyboards(doc.activeElement);
+    const back = opener;
+    opener = null;
+    shown = null; lastView = null; painted = null;
     if (!host) return;
     host.hidden = true;
     host.parentElement?.classList.remove("has-homecol");
     while (host.firstChild) host.removeChild(host.firstChild);
+    if (!had) return;
+    const to = drawn(back) ? back : (returnFocus?.() ?? null);
+    if (drawn(to)) to.focus?.();
+  }
+  /** a subject opened from somewhere the keyboard cannot stay (a search hit that goes away when it is picked): the keyboard goes to
+   *  the column's name, where a reader of it starts. False when nothing is open, so the caller can put it somewhere else. */
+  function takeFocus() {
+    const to = shown === null || host?.hidden ? null : host?.querySelector?.(".wv-homecol-title");
+    if (!to) return false;
+    to.setAttribute("tabindex", "-1");
+    to.focus?.({ preventScroll: true });
+    return true;
   }
 
   // A column that hosts the circle reader keeps ONE key for the life of the conversation, so a repaint never rebuilds the reader under the
@@ -1066,40 +1156,63 @@ export function createHomeColumn({ doc, host, readHome, imagePath = null, reside
     const dds = Array.from(host.querySelectorAll?.(".wv-homecol-facts dd") ?? []);
     (view.facts ?? []).forEach((f, i) => { if (f && !f.detail && !f.swatch) set(dds[i], f.value); });
     r.setCanReply?.(!!view.reader.canReply, view.reader.onReply ?? null);
-    // WLD-216: the plain transcript behind the reader (what an old office's conversation shows) takes the words the map holds NOW, inside this same conversation
-    // only (the view is the selected thread's own, by id): rewritten only when they changed, so an unchanged redraw touches nothing.
-    const body = one(".wv-homecol-body");
-    const blocks = view.door?.blocks;
-    if (body && Array.isArray(blocks)) {
-      const sig = JSON.stringify(blocks);
-      if (body.__plainSig !== sig) {
-        const held = heldIdentityFocus(doc, body);
-        while (body.firstChild) body.removeChild(body.firstChild);
-        body.__idSlots = null;
-        appendBlocks(doc, body, blocks, imagePath, view.reader.faceForSpeaker ?? null, view.reader.identityForSpeaker ?? null);
-        body.__plainSig = sig;
-        giveBackIdentityFocus(body, held);
-      }
-    }
-    // WLD-215: the header's speakers and the live mark's meaning follow the office's late public metadata in place (rewritten only when they changed)
-    const row = one(".wv-homecol-speakers");
-    if (row && Array.isArray(view.speakers)) {
-      const speakers = view.speakers.filter((s) => s && String(s.handle ?? "").trim())
-        .map((s) => ({ handle: String(s.handle).trim(), name: String(s.name ?? s.handle).trim(), look: String(s.look ?? "") }));   // `look` = what the face is made from (so a picture arriving late redraws it)
-      const sig = JSON.stringify(speakers);
-      if (row.__sig !== sig) {
-        const held = heldIdentityFocus(doc, row);
-        fillSpeakers(doc, row, speakers, view.reader.faceForSpeaker ?? null, view.reader.identityForSpeaker ?? null); row.__sig = sig;
-        giveBackIdentityFocus(row, held);
-      }
-    }
+    syncPlain(view, false);
+    syncSpeakers(view, false);
     const kick = one(".wv-homecol-kicker");
     if (kick && view.kickerTitle) kick.setAttribute("title", String(view.kickerTitle));
+  }
+  // WLD-216: the plain transcript behind the reader (what an old office's conversation shows) takes the words the map holds NOW, inside this same conversation
+  // only (the view is the selected thread's own, by id): rewritten only when they changed, so an unchanged redraw touches nothing; `force` (WLD-249: the host's
+  // identity changed, the words did not) rewrites it anyway
+  function syncPlain(view, force) {
+    const body = host.querySelector?.(".wv-homecol-body") ?? null;
+    const blocks = view.door?.blocks;
+    if (!body || !Array.isArray(blocks)) return;
+    const sig = JSON.stringify(blocks);
+    if (body.__plainSig === sig && !force) return;
+    const held = heldIdentityFocus(doc, body);
+    while (body.firstChild) body.removeChild(body.firstChild);
+    body.__idSlots = null;
+    appendBlocks(doc, body, blocks, imagePath, view.reader.faceForSpeaker ?? null, view.reader.identityForSpeaker ?? null);
+    body.__plainSig = sig;
+    giveBackIdentityFocus(body, held);
+  }
+  // WLD-215: the header's speakers and the live mark's meaning follow the office's late public metadata in place (rewritten only when they changed; `force` as above)
+  function syncSpeakers(view, force) {
+    const row = host.querySelector?.(".wv-homecol-speakers") ?? null;
+    if (!row || !Array.isArray(view.speakers)) return;
+    const speakers = speakerRows(view.speakers);   // `look` = what the face is made from (so a picture arriving late redraws it)
+    const sig = JSON.stringify(speakers);
+    if (row.__sig === sig && !force) return;
+    const held = heldIdentityFocus(doc, row);
+    fillSpeakers(doc, row, speakers, view.reader.faceForSpeaker ?? null, view.reader.identityForSpeaker ?? null); row.__sig = sig;
+    giveBackIdentityFocus(row, held);
+  }
+
+  /**
+   * WLD-249: the host's speaker identity changed (a provider set, replaced or cleared, or the same one's data changed): draw the open conversation's labels
+   * again IN PLACE, from what the column already holds: its speakers row, its plain lines and its reader's bylines. Nothing is read, nothing remounted;
+   * scroll, focus (a focused identity link returns to the same line's fresh node), the open threads and the selection stay. Anything else open: nothing to do.
+   */
+  function refreshIdentities() {
+    const view = lastView;
+    const r = host?.__circleReader;
+    if (!view?.reader || shown !== view.key || !r) return false;
+    const scroller = host.querySelector?.(".wv-homecol-scroll") ?? null, top = scroller?.scrollTop;   // the column's own scroll, put back after every rebuild below
+    syncPlain(view, true);
+    syncSpeakers(view, true);
+    r.redraw?.();
+    if (scroller && typeof top === "number" && scroller.scrollTop !== top) scroller.scrollTop = top;
+    return true;
   }
 
   function open(view) {
     if (!host || !doc || !view?.handle || !view?.key) return false;
+    lastView = view;
     if (shown === view.key) { liveUpdate(view); return true; }
+    // a NEW subject: opened from outside the column, it is the keyboard's new way back (or none, for a pointer on the map); from inside, the old one stands
+    const active = doc.activeElement ?? null;
+    if (!holds(active)) opener = active && active !== doc.body ? active : null;
     shown = view.key;
     host.hidden = false;
     host.parentElement?.classList.add("has-homecol");
@@ -1128,7 +1241,7 @@ export function createHomeColumn({ doc, host, readHome, imagePath = null, reside
 
   // the circle reader refreshes itself in place (it keeps the reader's scroll and focus and offers new says); the column never repaints for it
   const refreshReader = () => host?.__circleReader?.refresh({ quiet: true });
-  return { open, close, isOpen: () => shown !== null, shownKey: () => shown, refreshReader, reader: () => host?.__circleReader ?? null };
+  return { open, close, takeFocus, isOpen: () => shown !== null, shownKey: () => shown, refreshReader, refreshIdentities, reader: () => host?.__circleReader ?? null };
 }
 
 // ── the dress ───────────────────────────────────────────────────────────────
@@ -1169,6 +1282,7 @@ export const HOME_COLUMN_CSS = `
   scrollbar-width:thin; scrollbar-color:var(--line) transparent; }
 .wv-homecol-title { margin:0; color:var(--paper); font-size:1.22rem; line-height:1.25; }
 /* a resident's name is the way to their page (WLD-145): a name first, with a faint rule that says it is a link */
+.wv-homecol-title:focus { outline:none; }
 .wv-homecol-title-link { color:inherit; text-decoration:none; border-bottom:1px dotted rgba(232,224,207,.35); }
 .wv-homecol-title-link:hover, .wv-homecol-title-link:focus-visible { color:var(--amber); border-bottom-color:var(--amber); }
 /* the door beside the name (founder, 2026-09-11) */
@@ -1232,6 +1346,7 @@ export const HOME_COLUMN_CSS = `
 .wv-homecol-fact-line:focus-visible { outline:2px solid var(--amber, #e8c56a); outline-offset:2px; }
 .wv-homecol-fact-detail { margin:.3rem 0 .2rem; color:var(--dim); font-size:.8rem; line-height:1.5; font-style:italic; }
 .wv-homecol-rel { margin:1rem 0 0; display:flex; flex-direction:column; gap:.3rem; }
+.wv-homecol-plain { padding:5px 9px; color:var(--paper); font-size:.84rem; }
 .wv-homecol-rel-label { color:var(--dim); font-size:.68rem; letter-spacing:.12em; text-transform:uppercase; }
 .wv-homecol-go { display:block; width:100%; text-align:left; cursor:pointer; padding:5px 8px;
   border:1px solid var(--line); border-radius:5px; background:rgba(13,20,38,.55); color:var(--paper);

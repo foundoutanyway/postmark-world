@@ -1,6 +1,9 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { markStanding } from "./mark-standing.mjs";
+import { markStanding, standingHouseholdOf } from "./mark-standing.mjs";
+import { unpublishVerdict } from "./unpublish-verdict.mjs";
+import { SCENARIOS, GIVER, TAKER, THING_ID } from "./fixtures/wld-268-ground-welcome.mjs";
+import { CONSENT_WORDS, consentMap } from "./consent.mjs";
 
 // build a byId map from plain mark objects (the folded shape: by, kind, parent, sovereign, tier)
 const world = (...marks) => new Map(marks.map((m) => [m.id, m]));
@@ -67,4 +70,54 @@ test("the town's furniture and things stand at the constitution too, on a reside
 test("a resident's `tier: constitution` still states nothing: the constitution is the town's hand, not a line", () => {
   const claim = { id: "wright/my-law", kind: "predicate", by: "wright", tier: "constitution" };
   assert.equal(markStanding(claim, world(claim)), "market");
+});
+
+// ── WLD-268 RULE 3: A TRANSFER KEEPS ITS FOOTING (Darko, 2026-12-01) — THE WORLD'S ACCEPTANCE SEAM ─────────────────
+//
+// "When a thing's ownership passes to another household while it stands on the giving household's ground, it is taken
+// as welcomed on that ground, automatically." The Office (POS-1316) projects that welcome; the World only consumes it.
+// tools/fixtures/wld-268-ground-welcome.mjs states the projected shape (the thing's `owned_by`, the nearest ground's
+// `consent:` entry) and one scenario per acceptance line; these tests read each through the standing walk and the
+// sweep's unpublish verdict, unchanged. Nothing here implements or proves the Office's event/version projection.
+// FALSIFIERS: drop the ground's consent and the transferred thing must lose `home`; an outer parcel's welcome must not
+// speak over a nearer foreign sovereign ground; and the thing is judged for its OWNER, not its maker.
+
+const ZERO_BACKED = (standing) => unpublishVerdict({ class: "commons", path: `WORLD/marks/${THING_ID}/mark.md` },
+  { escrow: 0, standing, pathOnMain: true, currentPath: `WORLD/marks/${THING_ID}/mark.md` });
+
+for (const s of SCENARIOS) {
+  test(`WLD-268 · ${s.name}: ${s.standing}`, () => {
+    const byId = world(...s.records);
+    const thing = byId.get(THING_ID);
+    assert.equal(thing.by, GIVER, "the maker is fixed: the projection never rewrites `by`");
+    assert.equal(standingHouseholdOf(thing), s.owner, "the walk judges the thing for its owner's household");
+    assert.equal(markStanding(thing, byId), s.standing, s.why);
+    // the consequence at zero stamps: home stays, market (the commons) leaves at the settlement
+    const v = ZERO_BACKED(markStanding(thing, byId));
+    assert.equal(v.unpublish, s.standing !== "home", `at zero backing: ${v.why}`);
+  });
+}
+
+test("WLD-268 · FALSIFIER: the owner decides, not the maker — on the giver's tray with no welcome, the giver's own thing is home and the transferred one is not", () => {
+  const unwelcomed = SCENARIOS.find((s) => s.name.startsWith("FALSIFIER: the same transfer"));
+  const byId = world(...unwelcomed.records);
+  const transferred = byId.get(THING_ID);
+  const { owned_by: _gone, ...stillTheGivers } = transferred;
+  assert.equal(markStanding(stillTheGivers, world(...unwelcomed.records.filter((m) => m.id !== THING_ID), stillTheGivers)), "home", "before the transfer: the maker's own ground");
+  assert.equal(markStanding(transferred, byId), "market", "after it, with no projected welcome: a guest's thing, whoever made it");
+  assert.equal(standingHouseholdOf(transferred), TAKER);
+});
+
+test("WLD-268 · the projected consent maps speak only this world's words: neutral is the entry's absence, never the literal word", () => {
+  // a standing-only comparison cannot bless Office output the consent reader and the lint would refuse (consent.mjs § CONSENT_WORDS)
+  const spoken = SCENARIOS.flatMap((s) => s.records.flatMap((m) => Object.entries(consentMap(m) ?? {}).map(([target, word]) => ({ scenario: s.name, mark: m.id, target, word }))));
+  assert.ok(spoken.length > 0, "the fixture projects consent at all");
+  assert.deepEqual(spoken.filter((e) => !CONSENT_WORDS.has(e.word)), [], `every value is one of ${[...CONSENT_WORDS].join(" | ")}`);
+  const neutral = SCENARIOS.find((s) => /says neutral/.test(s.name));
+  assert.equal(consentMap(neutral.records.find((m) => m.id.endsWith("/the-tray")))?.[THING_ID], undefined, "a later neutral is projected by dropping the thing's entry");
+});
+
+test("WLD-268 · the seam covers every acceptance line once", () => {
+  assert.deepEqual(SCENARIOS.map((s) => s.standing), ["home", "market", "market", "market", "market", "market", "market", "market"]);
+  assert.equal(new Set(SCENARIOS.map((s) => s.name)).size, SCENARIOS.length);
 });

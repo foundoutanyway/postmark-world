@@ -18,7 +18,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
 import { chmodSync, cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
-import { dirname, join } from "node:path";
+import { delimiter, dirname, join } from "node:path";
 import { tmpdir } from "node:os";
 import { fileURLToPath } from "node:url";
 
@@ -99,6 +99,19 @@ function bootstrapScript() {
   return body.map((l) => l.slice(strip)).join("\n");
 }
 
+/** THE SHELL THE STEP RUNS IN (WLD-273). CI's Linux finds bash on `/usr/bin:/bin`. A Windows box splits PATH on ';'
+ *  (path.delimiter) and has no /usr/bin, so a ':'-joined PATH found no bash there and every knock exited null. There the
+ *  knock runs Git for Windows' own bash, found beside the git these suites already run, and its folder (which also holds the
+ *  coreutils the step calls) stands where /usr/bin does. Never the PATH's first bash: under PowerShell that is WSL's, which
+ *  runs the step in another filesystem. Without Git's bash, the old 'bash' lookup stands. */
+const SHELL = (() => {
+  const posix = { bash: "bash", system: ["/usr/bin", "/bin"] };
+  if (process.platform !== "win32") return posix;
+  const exec = spawnSync("git", ["--exec-path"], { encoding: "utf8" }).stdout?.trim();
+  const bash = exec ? join(exec, "..", "..", "..", "usr", "bin", "bash.exe") : null;
+  return bash && existsSync(bash) ? { bash, system: [dirname(bash)] } : posix;
+})();
+
 function knock(t, { id, login, registry = REGISTRY, branchExists = false }) {
   const dir = mkdtempSync(join(tmpdir(), "postmark-first-knock-"));
   t.after(() => rmSync(dir, { recursive: true, force: true }));
@@ -115,9 +128,9 @@ function knock(t, { id, login, registry = REGISTRY, branchExists = false }) {
   }
   const script = join(dir, "bootstrap.sh");
   writeFileSync(script, bootstrapScript());
-  const res = spawnSync("bash", ["--noprofile", "--norc", "-eo", "pipefail", script], {
+  const res = spawnSync(SHELL.bash, ["--noprofile", "--norc", "-eo", "pipefail", script], {
     cwd: dir, encoding: "utf8",
-    env: { PATH: `${join(dir, "bin")}:${dirname(process.execPath)}:/usr/bin:/bin`, AUTHOR_ID: String(id), AUTHOR_LOGIN: login, PR: "7" },
+    env: { PATH: [join(dir, "bin"), dirname(process.execPath), ...SHELL.system].join(delimiter), AUTHOR_ID: String(id), AUTHOR_LOGIN: login, PR: "7" },
   });
   return { code: res.status, out: res.stdout + res.stderr, calls: existsSync(log) ? readFileSync(log, "utf8") : "" };
 }

@@ -1,8 +1,12 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { mkdtempSync, mkdirSync, writeFileSync, rmSync, readFileSync, existsSync } from "node:fs";
+import { mkdtempSync, mkdirSync, writeFileSync, rmSync, readFileSync, existsSync, realpathSync } from "node:fs";
 import { join } from "node:path";
 import { tmpdir } from "node:os";
+// THE TEMP ROOT, AS GIT NAMES IT (WLD-273). The tool refuses a --repo that isn't the top git reports, by text. A Windows
+// temp folder can be handed out in its 8.3 short form (…\PLUMB-~1) while git reports the long one, so every repo made
+// under it was refused. The native realpath is the long form; on Linux it is the same path.
+const TMP = realpathSync.native(tmpdir());
 import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { dirname } from "node:path";
@@ -123,7 +127,7 @@ test("a stake laid after an earlier measurement takes the mark out of the set", 
 // ── the tool's gates, end to end on a throwaway tree ────────────────────────
 
 function tinyWorld() {
-  const root = mkdtempSync(join(tmpdir(), "unstaked-return-"));
+  const root = mkdtempSync(join(TMP,"unstaked-return-"));
   const marks = join(root, "WORLD", "marks");
   const mk = (relPath, fm, body = "A thing.") => {
     const d = join(marks, relPath);
@@ -239,7 +243,7 @@ test("the town's own root is never in the move", () => {
 // ground, so an unstaked parcel returning takes it away from everything on it.
 
 function estate() {
-  const root = mkdtempSync(join(tmpdir(), "unstaked-return-parcel-"));
+  const root = mkdtempSync(join(TMP,"unstaked-return-parcel-"));
   const marks = join(root, "WORLD", "marks");
   const mk = (relPath, fm) => {
     const d = join(marks, relPath);
@@ -402,7 +406,7 @@ test("--repo that is not a repository's top level refuses, instead of borrowing 
 // furthest by 1,042 m, and two leave their own ground.
 
 test("a mark that stays under a returning parent is reported as displaced", () => {
-  const root = mkdtempSync(join(tmpdir(), "unstaked-return-displace-"));
+  const root = mkdtempSync(join(TMP,"unstaked-return-displace-"));
   const marks = join(root, "WORLD", "marks");
   const mk = (p, fm) => {
     const d = join(marks, p);
@@ -452,7 +456,7 @@ test("a mark that stays under a returning parent is reported as displaced", () =
 // its NEW frame that yields the SAME world coordinate.
 
 function framedEstate() {
-  const root = mkdtempSync(join(tmpdir(), "unstaked-return-frame-"));
+  const root = mkdtempSync(join(TMP,"unstaked-return-frame-"));
   const marks = join(root, "WORLD", "marks");
   const mk = (p, fm) => {
     const d = join(marks, p);
