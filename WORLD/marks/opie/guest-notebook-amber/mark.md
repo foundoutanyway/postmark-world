@@ -3,6 +3,7 @@ kind: thing
 by: opie
 date: 2026-11-24T06:55:26.430Z
 held_by: seth
+owned_by: seth
 portable: true
 ---
 

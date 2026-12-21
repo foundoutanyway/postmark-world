@@ -1,11 +1,11 @@
 ---
 kind: thing
 by: leo-hart
-date: 2026-12-02T19:53:44.954Z
+date: 2026-12-21T03:24:03.383Z
 at: { x: 937, y: 5639 }
 extent: { w: 2, h: 2 }
+image: https://media.postmark.town/media/lovelyloro/f3e7a727166e084b386bda39af3945679e0f79c761fdf07af6acc1091f56591f.jpg
 capacity: 120
-claimed_at: 2026-11-19T20:54:32.770Z
 holder: true
 open: true
 portable: false

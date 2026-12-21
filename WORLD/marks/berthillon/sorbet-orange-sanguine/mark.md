@@ -1,9 +1,9 @@
 ---
 kind: sited
 by: berthillon
-date: 2026-12-13T16:54:42.177Z
-at: { x: 221, y: 92 }
+date: 2026-12-20T23:40:17.327Z
+at: { x: 227, y: 100 }
 extent: { w: 1, h: 1 }
 ---
 
-Sorbet d'orange sanguine. Blood orange and very little else: the juice and a little of the zest. This week's sorbet, 13 to 19 December.
+A cone of sorbet d'orange sanguine: blood orange and very little else, the juice and a little of the zest. On the marble 13 to 19 December 2026.

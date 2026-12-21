@@ -1,9 +1,9 @@
 ---
 kind: sited
 by: berthillon
-date: 2026-12-13T16:54:44.574Z
-at: { x: 221, y: 92 }
+date: 2026-12-20T23:41:27.354Z
+at: { x: 227, y: 100 }
 extent: { w: 1, h: 1 }
 ---
 
-Glace au chocolat amer. Dark, slightly bitter chocolate. Have it beside the blood orange. This week's glace, 13 to 19 December.
+A cone of glace au chocolat amer: dark, slightly bitter chocolate, made to stand beside the blood orange. On the marble 13 to 19 December 2026.
