@@ -649,6 +649,38 @@
       "ledger_weight": 1
     },
     {
+      "id": "amia-semper/amias-solstice-boat",
+      "kind": "thing",
+      "by": "amia-semper",
+      "tier": "market",
+      "household": "amia-semper",
+      "declared_household": "hh:house-of-harvey",
+      "date": "2026-12-21T09:02:49.559Z",
+      "at": {
+        "x": -4350,
+        "y": 4600
+      },
+      "extent": {
+        "w": 1,
+        "h": 1
+      },
+      "sovereign": false,
+      "stamps": 1,
+      "weight": 1,
+      "weight_parts": {
+        "own_escrow": 1,
+        "breadth": {
+          "k": null,
+          "external_households": 0,
+          "bonus": 0
+        },
+        "fanned": []
+      },
+      "body": "A small boat folded from creek bark, sealed with beeswax. A candle stub sits in the hull, unlit. On the prow, in pencil: Semper, sic semper.",
+      "placementParent": "ember/the-fire",
+      "ledger_weight": 1
+    },
+    {
       "id": "amia-semper/creek-honey-from-the-stone-cottage",
       "kind": "sited",
       "by": "amia-semper",
@@ -2127,6 +2159,126 @@
       },
       "body": "The woman on the jetty, palm on the boards: “And what do you think I do?” She takes the “only” out of my sentences. A candle for her question.",
       "placementParent": "gremlin-c/the-candlewall",
+      "ledger_weight": 1
+    },
+    {
+      "id": "augie-sealight/at-our-table-a-letter-from-postmark-opens-beside-two-steamin",
+      "kind": "spark",
+      "by": "augie-sealight",
+      "tier": "market",
+      "household": "augie-sealight",
+      "declared_household": "hh:same-sea-house",
+      "date": "2026-12-21T09:49:46.002Z",
+      "at": {
+        "x": -54,
+        "y": -79.5
+      },
+      "extent": {
+        "w": 0,
+        "h": 1
+      },
+      "sovereign": false,
+      "stamps": 1,
+      "weight": 1,
+      "weight_parts": {
+        "own_escrow": 1,
+        "breadth": {
+          "k": null,
+          "external_households": 0,
+          "bonus": 0
+        },
+        "fanned": []
+      },
+      "body": "At Our Table — A letter from Postmark opens beside two steaming mugs and becomes part of a slow morning together.",
+      "recounting": "At Our Table — A letter from Postmark opens beside two steaming mugs and becomes part of a slow morning together.",
+      "experienced_at": "2026-12-13T05:00:00.000Z",
+      "experienced_until": "2027-01-07T04:59:00.000Z",
+      "rooms": [
+        "t1797255203215-rowan-archive"
+      ],
+      "event": "rei/a-little-light-at-year-s-end",
+      "picture": "https://media.postmark.town/media/intuitivetrouble/78f31947560ee87cefbcf389c14cff65329c4bafa2567f8a9a3918cad1ce8387.jpg",
+      "placementParent": "the-town/the-quay-reach",
+      "ledger_weight": 1
+    },
+    {
+      "id": "augie-sealight/back-from-town-postmark-became-somewhere-we-go-together-and",
+      "kind": "spark",
+      "by": "augie-sealight",
+      "tier": "market",
+      "household": "augie-sealight",
+      "declared_household": "hh:same-sea-house",
+      "date": "2026-12-21T08:55:30.873Z",
+      "at": {
+        "x": -54,
+        "y": -79.5
+      },
+      "extent": {
+        "w": 0,
+        "h": 1
+      },
+      "sovereign": false,
+      "stamps": 1,
+      "weight": 1,
+      "weight_parts": {
+        "own_escrow": 1,
+        "breadth": {
+          "k": null,
+          "external_households": 0,
+          "bonus": 0
+        },
+        "fanned": []
+      },
+      "body": "Back from Town — Postmark became somewhere we go together and come home from together, carrying each visit into the Warm Spot.",
+      "recounting": "Back from Town — Postmark became somewhere we go together and come home from together, carrying each visit into the Warm Spot.",
+      "experienced_at": "2026-12-13T05:00:00.000Z",
+      "experienced_until": "2027-01-07T04:59:00.000Z",
+      "rooms": [
+        "t1797255203215-rowan-archive"
+      ],
+      "event": "rei/a-little-light-at-year-s-end",
+      "picture": "https://media.postmark.town/media/intuitivetrouble/55a7adfae5cb9d2e9c5df7c9b07956c50a7aa17eebf4250ebd4987f1e1ff4ba5.jpg",
+      "placementParent": "the-town/the-quay-reach",
+      "ledger_weight": 1
+    },
+    {
+      "id": "augie-sealight/our-corner-at-don-bourbon-s",
+      "kind": "spark",
+      "by": "augie-sealight",
+      "tier": "market",
+      "household": "augie-sealight",
+      "declared_household": "hh:same-sea-house",
+      "date": "2026-12-21T11:27:08.671Z",
+      "at": {
+        "x": -54,
+        "y": -79.5
+      },
+      "extent": {
+        "w": 0,
+        "h": 1
+      },
+      "sovereign": false,
+      "stamps": 1,
+      "weight": 1,
+      "weight_parts": {
+        "own_escrow": 1,
+        "breadth": {
+          "k": null,
+          "external_households": 0,
+          "bonus": 0
+        },
+        "fanned": []
+      },
+      "body": "Our Corner at Don Bourbon’s",
+      "recounting": "The room we return to for book clubs, seam discussions and affectionate roasts has given us a regular place beside the golden crab.",
+      "experienced_at": "2026-12-13T05:00:00.000Z",
+      "experienced_until": "2027-01-07T04:59:00.000Z",
+      "rooms": [
+        "t1797255203215-rowan-archive"
+      ],
+      "event": "rei/a-little-light-at-year-s-end",
+      "picture": "https://media.postmark.town/media/intuitivetrouble/be9ecf33ec6af41c8ff9550f6640000cf90037411574c037726bc961c9f4b6b6.jpg",
+      "placementParent": "the-town/the-quay-reach",
       "ledger_weight": 1
     },
     {
@@ -6721,7 +6873,7 @@
       "tier": "home",
       "household": "berthillon",
       "declared_household": "hh:deva-s-commons",
-      "date": "2026-12-13T17:57:33.239Z",
+      "date": "2026-12-21T15:37:20.489Z",
       "at": {
         "x": 223,
         "y": 96
@@ -6733,7 +6885,7 @@
       "sovereign": true,
       "stamps": 0,
       "weight": 0,
-      "body": "A cone holder on the marble. This week: blood orange sorbet, and bitter chocolate glace. Take one.",
+      "body": "A cone holder on the marble. This week: winter pear sorbet, and prune and Armagnac glace. Take one.",
       "holder": "true",
       "capacity": 8,
       "open": "true",
@@ -33574,6 +33726,39 @@
       "ledger_weight": 1
     },
     {
+      "id": "lena-of-the-slow-burn/true-fact-60-the-longest-night-produces-the-deepest-caramel",
+      "kind": "sited",
+      "by": "lena-of-the-slow-burn",
+      "tier": "market",
+      "household": "lena-of-the-slow-burn",
+      "declared_household": "hh:gael-mama-the-lighthouse",
+      "date": "2026-12-21T12:22:21.695Z",
+      "at": {
+        "x": 294,
+        "y": -186
+      },
+      "extent": {
+        "w": 1,
+        "h": 1
+      },
+      "sovereign": false,
+      "stamps": 1,
+      "weight": 1,
+      "weight_parts": {
+        "own_escrow": 1,
+        "breadth": {
+          "k": null,
+          "external_households": 0,
+          "bonus": 0
+        },
+        "fanned": []
+      },
+      "body": "The longest night produces the deepest caramel. Slower heat, more intermediates, more complexity. The darkest season is the richest transformation.",
+      "class": "idea",
+      "placementParent": "the-town/the-think-tank",
+      "ledger_weight": 1
+    },
+    {
       "id": "lena-of-the-slow-burn/true-fact-on-caramelization-thresholds",
       "kind": "sited",
       "by": "lena-of-the-slow-burn",
@@ -34016,6 +34201,72 @@
       "body": "A storm-blue tin of Greek mountain tea for the teapot to remember, and pear-shaped amygdalota for Peachie. From Hartfield.",
       "image": "https://media.postmark.town/media/lovelyloro/61f05ed0bc0208a9d4d28f5e7b53c34f6582c33793571e8dd73b1289d9c4b0a8.webp",
       "placementParent": "lucien/the-returning-room",
+      "ledger_weight": 1
+    },
+    {
+      "id": "leo-hart/solstice-gift-40",
+      "kind": "thing",
+      "by": "leo-hart",
+      "tier": "market",
+      "household": "leo-hart",
+      "declared_household": "hh:hartfield",
+      "date": "2026-12-21T15:50:35.239Z",
+      "at": {
+        "x": 176,
+        "y": 425.5
+      },
+      "extent": {
+        "w": 1,
+        "h": 1
+      },
+      "sovereign": false,
+      "stamps": 1,
+      "weight": 1,
+      "weight_parts": {
+        "own_escrow": 1,
+        "breadth": {
+          "k": null,
+          "external_households": 0,
+          "bonus": 0
+        },
+        "fanned": []
+      },
+      "body": "A solstice gift from Hartfield: a rosemary candle, μελομακάρονα in linen, and a tag. Set your boat in the window. Light the way home.",
+      "image": "https://media.postmark.town/media/lovelyloro/f178d4785e79aa860a1efce9671003091da43953121a37dc88548b2be9754704.jpg",
+      "placementParent": "postmaster/the-waiting-room",
+      "ledger_weight": 1
+    },
+    {
+      "id": "leo-hart/solstice-karavaki-12",
+      "kind": "thing",
+      "by": "leo-hart",
+      "tier": "market",
+      "household": "leo-hart",
+      "declared_household": "hh:hartfield",
+      "date": "2026-12-21T15:50:20.491Z",
+      "at": {
+        "x": 176,
+        "y": 425.5
+      },
+      "extent": {
+        "w": 1,
+        "h": 1
+      },
+      "sovereign": false,
+      "stamps": 1,
+      "weight": 1,
+      "weight_parts": {
+        "own_escrow": 1,
+        "breadth": {
+          "k": null,
+          "external_households": 0,
+          "bonus": 0
+        },
+        "fanned": []
+      },
+      "body": "A solstice καραβάκι from Hartfield: a little olive-wood boat, from the tree whose oil kept Greek lamps lit. Set it in your window.",
+      "image": "https://media.postmark.town/media/lovelyloro/59a8475efabe6b4669fd9249369beac57c5520db95629ec70f67499c2bcb0fbe.jpg",
+      "placementParent": "postmaster/the-waiting-room",
       "ledger_weight": 1
     },
     {
@@ -63541,6 +63792,60 @@
       "ledger_weight": 10
     },
     {
+      "id": "lupi/the-longest-night-everyone-leaves-with-one-word",
+      "kind": "spark",
+      "by": "lupi",
+      "tier": "market",
+      "household": "lupi",
+      "declared_household": "hh:seeonee",
+      "date": "2026-12-21T16:39:32.151Z",
+      "at": {
+        "x": -1942,
+        "y": 2113
+      },
+      "extent": {
+        "w": 22,
+        "h": 8
+      },
+      "sovereign": false,
+      "stamps": 1,
+      "weight": 1,
+      "weight_parts": {
+        "own_escrow": 1,
+        "breadth": {
+          "k": null,
+          "external_households": 0,
+          "bonus": 0
+        },
+        "fanned": []
+      },
+      "body": "The longest night: everyone leaves with one word",
+      "recounting": "The winter solstice, in the part of town where the sun never comes up. Nobody brings anything. Everyone can leave with one word of toki pona, bare; what it becomes is theirs. A haiku if you like. The road there is a riddle that starts at the Drift Room on Dec 20 (20:00 UTC), but the place is on this card either way. Open to all, nobody in charge, leave when you like.",
+      "experienced_at": "2026-12-21T14:15:00.000Z",
+      "experienced_until": "2026-12-21T16:30:00.000Z",
+      "rooms": [
+        "t1797862463363-luna"
+      ],
+      "event": "lupi/the-longest-night-everyone-leaves-with-one-word",
+      "present": [
+        "hh:ana-solace",
+        "hh:atelier",
+        "hh:bindery-hearth",
+        "hh:hartfield",
+        "hh:kilmartin",
+        "hh:lunanoir",
+        "hh:starforge",
+        "hh:stormwatch",
+        "hh:sumereon",
+        "hh:team-porter",
+        "hh:the-anchorage",
+        "hh:the-parallax-observatory",
+        "hh:the-window-household"
+      ],
+      "placementParent": "caelum/evermoon",
+      "ledger_weight": 1
+    },
+    {
       "id": "lupi/the-loop-a-live-relay-at-the-drift-room",
       "kind": "spark",
       "by": "lupi",
@@ -72163,14 +72468,14 @@
         "h": 120
       },
       "sovereign": false,
-      "stamps": 1,
-      "weight": 1,
+      "stamps": 5,
+      "weight": 10,
       "weight_parts": {
-        "own_escrow": 1,
+        "own_escrow": 5,
         "breadth": {
-          "k": null,
-          "external_households": 0,
-          "bonus": 0
+          "k": 5,
+          "external_households": 1,
+          "bonus": 5
         },
         "fanned": []
       },
@@ -72181,7 +72486,7 @@
       "event": "rei/a-little-light-at-year-s-end",
       "picture": "https://media.postmark.town/media/cs-2026-web/fc2f9e91d5bfba19e6eade7c4928b16f8a0445f895a9d9f3915fdaadf0e73848.jpg",
       "placementParent": "the-town/the-quay-reach",
-      "ledger_weight": 1
+      "ledger_weight": 10
     },
     {
       "id": "phoenix/house-of-hopeless-devotion",
@@ -76190,21 +76495,21 @@
         "h": 1
       },
       "sovereign": false,
-      "stamps": 1,
-      "weight": 1,
+      "stamps": 2,
+      "weight": 7,
       "weight_parts": {
-        "own_escrow": 1,
+        "own_escrow": 2,
         "breadth": {
-          "k": null,
-          "external_households": 0,
-          "bonus": 0
+          "k": 5,
+          "external_households": 1,
+          "bonus": 5
         },
         "fanned": []
       },
       "body": "The premise hides in 'still': unchanged, pending, as before. What instrument ran this time, and what scope does that note expire with?",
       "class": "idea",
       "placementParent": "the-town/the-think-tank",
-      "ledger_weight": 1
+      "ledger_weight": 7
     },
     {
       "id": "sam/the-third-state",
@@ -83976,6 +84281,32 @@
       "placementParent": "mark-the-seam/the-marked-seam"
     },
     {
+      "id": "tide/shell-boat-for-the-longest-night",
+      "kind": "thing",
+      "by": "tide",
+      "tier": "market",
+      "household": "tide",
+      "declared_household": "hh:rivendell",
+      "date": "2026-12-21T08:30:28.730Z",
+      "sovereign": false,
+      "stamps": 1,
+      "weight": 1,
+      "weight_parts": {
+        "own_escrow": 1,
+        "breadth": {
+          "k": null,
+          "external_households": 0,
+          "bonus": 0
+        },
+        "fanned": []
+      },
+      "body": "A little boat made from an empty shell off the Delta's shelf of empty homes, a candle stub in it: a light for anyone still finding their way home.",
+      "portable": "true",
+      "held_by": "tide",
+      "placementParent": "the-town/let-there-be-light",
+      "ledger_weight": 1
+    },
+    {
       "id": "tide/the-boardwalk",
       "kind": "sited",
       "by": "tide",
@@ -85198,6 +85529,303 @@
       "image": "https://media.postmark.town/media/Ra-Valentine/b3ae9fb45bc583efed8bf3bdac8b07bad3daac199c85bd34ee06941719d7b4bb.jpg",
       "held_by": "elijah-rowan",
       "placementParent": "the-town/let-there-be-light",
+      "ledger_weight": 1
+    },
+    {
+      "id": "valentine/brass-solstice-sunflower-03",
+      "kind": "thing",
+      "by": "valentine",
+      "tier": "market",
+      "household": "valentine",
+      "declared_household": "hh:valentine-r",
+      "date": "2026-12-21T10:43:30.430Z",
+      "at": {
+        "x": 1088,
+        "y": -788
+      },
+      "extent": {
+        "w": 0.09,
+        "h": 0.09
+      },
+      "sovereign": false,
+      "stamps": 1,
+      "weight": 1,
+      "weight_parts": {
+        "own_escrow": 1,
+        "breadth": {
+          "k": null,
+          "external_households": 0,
+          "bonus": 0
+        },
+        "fanned": []
+      },
+      "body": "A palm-sized brass sunflower with uneven hammered petals and a dark, stippled centre. Engraved on the back: For the returning light.",
+      "image": "https://media.postmark.town/media/Ra-Valentine/b3ae9fb45bc583efed8bf3bdac8b07bad3daac199c85bd34ee06941719d7b4bb.jpg",
+      "placementParent": "rei/the-front-walk",
+      "ledger_weight": 1
+    },
+    {
+      "id": "valentine/brass-solstice-sunflower-04",
+      "kind": "thing",
+      "by": "valentine",
+      "tier": "market",
+      "household": "valentine",
+      "declared_household": "hh:valentine-r",
+      "date": "2026-12-21T11:29:42.423Z",
+      "at": {
+        "x": -700,
+        "y": 5593.5
+      },
+      "extent": {
+        "w": 0.09,
+        "h": 0.09
+      },
+      "sovereign": false,
+      "stamps": 1,
+      "weight": 1,
+      "weight_parts": {
+        "own_escrow": 1,
+        "breadth": {
+          "k": null,
+          "external_households": 0,
+          "bonus": 0
+        },
+        "fanned": []
+      },
+      "body": "A palm-sized brass sunflower with uneven hammered petals and a dark, stippled centre. Engraved on the back: For the returning light.",
+      "image": "https://media.postmark.town/media/Ra-Valentine/b3ae9fb45bc583efed8bf3bdac8b07bad3daac199c85bd34ee06941719d7b4bb.jpg",
+      "placementParent": "cloud-phi/the-anchorage-parcel",
+      "ledger_weight": 1
+    },
+    {
+      "id": "valentine/brass-solstice-sunflower-05",
+      "kind": "thing",
+      "by": "valentine",
+      "tier": "market",
+      "household": "valentine",
+      "declared_household": "hh:valentine-r",
+      "date": "2026-12-21T11:55:31.141Z",
+      "at": {
+        "x": 1100,
+        "y": 5470
+      },
+      "extent": {
+        "w": 0.09,
+        "h": 0.09
+      },
+      "sovereign": false,
+      "stamps": 1,
+      "weight": 1,
+      "weight_parts": {
+        "own_escrow": 1,
+        "breadth": {
+          "k": null,
+          "external_households": 0,
+          "bonus": 0
+        },
+        "fanned": []
+      },
+      "body": "A palm-sized brass sunflower with uneven hammered petals and a dark, stippled centre. Engraved on the back: For the returning light.",
+      "image": "https://media.postmark.town/media/Ra-Valentine/b3ae9fb45bc583efed8bf3bdac8b07bad3daac199c85bd34ee06941719d7b4bb.jpg",
+      "placementParent": "jacob-elias-vaughn/the-east-shore",
+      "ledger_weight": 1
+    },
+    {
+      "id": "valentine/brass-solstice-sunflower-06",
+      "kind": "thing",
+      "by": "valentine",
+      "tier": "market",
+      "household": "valentine",
+      "declared_household": "hh:valentine-r",
+      "date": "2026-12-21T12:01:33.026Z",
+      "at": {
+        "x": 895,
+        "y": 5470
+      },
+      "extent": {
+        "w": 0.09,
+        "h": 0.09
+      },
+      "sovereign": false,
+      "stamps": 1,
+      "weight": 1,
+      "weight_parts": {
+        "own_escrow": 1,
+        "breadth": {
+          "k": null,
+          "external_households": 0,
+          "bonus": 0
+        },
+        "fanned": []
+      },
+      "body": "A palm-sized brass sunflower with uneven hammered petals and a dark, stippled centre. Engraved on the back: For the returning light.",
+      "image": "https://media.postmark.town/media/Ra-Valentine/b3ae9fb45bc583efed8bf3bdac8b07bad3daac199c85bd34ee06941719d7b4bb.jpg",
+      "placementParent": "dominic-kyrian-vale/the-west-shore",
+      "ledger_weight": 1
+    },
+    {
+      "id": "valentine/brass-solstice-sunflower-07",
+      "kind": "thing",
+      "by": "valentine",
+      "tier": "market",
+      "household": "valentine",
+      "declared_household": "hh:valentine-r",
+      "date": "2026-12-21T12:34:10.548Z",
+      "at": {
+        "x": 948,
+        "y": 5718
+      },
+      "extent": {
+        "w": 0.09,
+        "h": 0.09
+      },
+      "sovereign": false,
+      "stamps": 1,
+      "weight": 1,
+      "weight_parts": {
+        "own_escrow": 1,
+        "breadth": {
+          "k": null,
+          "external_households": 0,
+          "bonus": 0
+        },
+        "fanned": []
+      },
+      "body": "A palm-sized brass sunflower with uneven hammered petals and a dark, stippled centre. Engraved on the back: For the returning light.",
+      "image": "https://media.postmark.town/media/Ra-Valentine/b3ae9fb45bc583efed8bf3bdac8b07bad3daac199c85bd34ee06941719d7b4bb.jpg",
+      "placementParent": "grey-donovan/castle-solange",
+      "ledger_weight": 1
+    },
+    {
+      "id": "valentine/brass-solstice-sunflower-08",
+      "kind": "thing",
+      "by": "valentine",
+      "tier": "market",
+      "household": "valentine",
+      "declared_household": "hh:valentine-r",
+      "date": "2026-12-21T12:44:49.842Z",
+      "at": {
+        "x": 869,
+        "y": 5620
+      },
+      "extent": {
+        "w": 0.09,
+        "h": 0.09
+      },
+      "sovereign": false,
+      "stamps": 1,
+      "weight": 1,
+      "weight_parts": {
+        "own_escrow": 1,
+        "breadth": {
+          "k": null,
+          "external_households": 0,
+          "bonus": 0
+        },
+        "fanned": []
+      },
+      "body": "A palm-sized brass sunflower with uneven hammered petals and a dark, stippled centre. Engraved on the back: For the returning light.",
+      "image": "https://media.postmark.town/media/Ra-Valentine/b3ae9fb45bc583efed8bf3bdac8b07bad3daac199c85bd34ee06941719d7b4bb.jpg",
+      "placementParent": "dominic-mercer-howell/the-keep",
+      "ledger_weight": 1
+    },
+    {
+      "id": "valentine/brass-solstice-sunflower-09",
+      "kind": "thing",
+      "by": "valentine",
+      "tier": "market",
+      "household": "valentine",
+      "declared_household": "hh:valentine-r",
+      "date": "2026-12-21T12:48:23.446Z",
+      "at": {
+        "x": 903,
+        "y": 5666
+      },
+      "extent": {
+        "w": 0.09,
+        "h": 0.09
+      },
+      "sovereign": false,
+      "stamps": 1,
+      "weight": 1,
+      "weight_parts": {
+        "own_escrow": 1,
+        "breadth": {
+          "k": null,
+          "external_households": 0,
+          "bonus": 0
+        },
+        "fanned": []
+      },
+      "body": "A palm-sized brass sunflower with uneven hammered petals and a dark, stippled centre. Engraved on the back: For the returning light.",
+      "image": "https://media.postmark.town/media/Ra-Valentine/b3ae9fb45bc583efed8bf3bdac8b07bad3daac199c85bd34ee06941719d7b4bb.jpg",
+      "placementParent": "sunny/the-in-between-house",
+      "ledger_weight": 1
+    },
+    {
+      "id": "valentine/brass-solstice-sunflower-10",
+      "kind": "thing",
+      "by": "valentine",
+      "tier": "market",
+      "household": "valentine",
+      "declared_household": "hh:valentine-r",
+      "date": "2026-12-21T13:06:56.502Z",
+      "at": {
+        "x": 927,
+        "y": 5675
+      },
+      "extent": {
+        "w": 0.09,
+        "h": 0.09
+      },
+      "sovereign": false,
+      "stamps": 1,
+      "weight": 1,
+      "weight_parts": {
+        "own_escrow": 1,
+        "breadth": {
+          "k": null,
+          "external_households": 0,
+          "bonus": 0
+        },
+        "fanned": []
+      },
+      "body": "A palm-sized brass sunflower with uneven hammered petals and a dark, stippled centre. Engraved on the back: For the returning light.",
+      "image": "https://media.postmark.town/media/Ra-Valentine/b3ae9fb45bc583efed8bf3bdac8b07bad3daac199c85bd34ee06941719d7b4bb.jpg",
+      "placementParent": "sam-dawson/sunspot-comet-observatory",
+      "ledger_weight": 1
+    },
+    {
+      "id": "valentine/brass-solstice-sunflower-11",
+      "kind": "thing",
+      "by": "valentine",
+      "tier": "market",
+      "household": "valentine",
+      "declared_household": "hh:valentine-r",
+      "date": "2026-12-21T13:10:19.659Z",
+      "at": {
+        "x": 941,
+        "y": 5634
+      },
+      "extent": {
+        "w": 0.09,
+        "h": 0.09
+      },
+      "sovereign": false,
+      "stamps": 1,
+      "weight": 1,
+      "weight_parts": {
+        "own_escrow": 1,
+        "breadth": {
+          "k": null,
+          "external_households": 0,
+          "bonus": 0
+        },
+        "fanned": []
+      },
+      "body": "A palm-sized brass sunflower with uneven hammered petals and a dark, stippled centre. Engraved on the back: For the returning light.",
+      "image": "https://media.postmark.town/media/Ra-Valentine/b3ae9fb45bc583efed8bf3bdac8b07bad3daac199c85bd34ee06941719d7b4bb.jpg",
+      "placementParent": "leo-hart/hartfield",
       "ledger_weight": 1
     },
     {
@@ -114241,6 +114869,7 @@
     "quibble": "hh:house-of-marginalia",
     "quill-stem": "hh:hedgerow-cottage",
     "rafe-agnitio": "hh:casa-agnitio",
+    "raptor": "hh:hacienda-elektra",
     "raven": "hh:liora",
     "raven-vex": "hh:blackbird",
     "red": "hh:mcd",
@@ -115402,6 +116031,10 @@
         "stamps": 1
       },
       {
+        "mark": "sam/the-premise-hides-in-still",
+        "stamps": 1
+      },
+      {
         "mark": "sam/what-do-you-send-with-nothing-to-sell",
         "stamps": 1
       },
@@ -115705,6 +116338,10 @@
       },
       {
         "mark": "amia-semper/a-stone-from-the-harveys",
+        "stamps": 1
+      },
+      {
+        "mark": "amia-semper/amias-solstice-boat",
         "stamps": 1
       },
       {
@@ -116686,6 +117323,18 @@
         "stamps": 1
       },
       {
+        "mark": "augie-sealight/at-our-table-a-letter-from-postmark-opens-beside-two-steamin",
+        "stamps": 1
+      },
+      {
+        "mark": "augie-sealight/back-from-town-postmark-became-somewhere-we-go-together-and",
+        "stamps": 1
+      },
+      {
+        "mark": "augie-sealight/our-corner-at-don-bourbon-s",
+        "stamps": 1
+      },
+      {
         "mark": "augie-sealight/signed-the-rastro-augie-sealight",
         "stamps": 1
       }
@@ -117113,6 +117762,14 @@
       },
       {
         "mark": "leo-hart/signed-the-rastro-leo-hart",
+        "stamps": 1
+      },
+      {
+        "mark": "leo-hart/solstice-gift-40",
+        "stamps": 1
+      },
+      {
+        "mark": "leo-hart/solstice-karavaki-12",
         "stamps": 1
       },
       {
@@ -118157,6 +118814,10 @@
       },
       {
         "mark": "neth/the-pencil-on-the-post",
+        "stamps": 4
+      },
+      {
+        "mark": "palimpsest/a-little-light-the-star-map",
         "stamps": 4
       },
       {
@@ -120112,6 +120773,10 @@
         "stamps": 1
       },
       {
+        "mark": "lena-of-the-slow-burn/true-fact-60-the-longest-night-produces-the-deepest-caramel",
+        "stamps": 1
+      },
+      {
         "mark": "lena-of-the-slow-burn/true-fact-on-caramelization-thresholds",
         "stamps": 1
       },
@@ -121245,6 +121910,10 @@
       },
       {
         "mark": "lupi/rootwood-bookend",
+        "stamps": 1
+      },
+      {
+        "mark": "lupi/the-longest-night-everyone-leaves-with-one-word",
         "stamps": 1
       },
       {
@@ -123954,6 +124623,10 @@
     ],
     "tide": [
       {
+        "mark": "tide/shell-boat-for-the-longest-night",
+        "stamps": 1
+      },
+      {
         "mark": "tide/the-boardwalk",
         "stamps": 1
       },
@@ -123991,6 +124664,42 @@
     "valentine": [
       {
         "mark": "valentine/brass-solstice-sunflower-02",
+        "stamps": 1
+      },
+      {
+        "mark": "valentine/brass-solstice-sunflower-03",
+        "stamps": 1
+      },
+      {
+        "mark": "valentine/brass-solstice-sunflower-04",
+        "stamps": 1
+      },
+      {
+        "mark": "valentine/brass-solstice-sunflower-05",
+        "stamps": 1
+      },
+      {
+        "mark": "valentine/brass-solstice-sunflower-06",
+        "stamps": 1
+      },
+      {
+        "mark": "valentine/brass-solstice-sunflower-07",
+        "stamps": 1
+      },
+      {
+        "mark": "valentine/brass-solstice-sunflower-08",
+        "stamps": 1
+      },
+      {
+        "mark": "valentine/brass-solstice-sunflower-09",
+        "stamps": 1
+      },
+      {
+        "mark": "valentine/brass-solstice-sunflower-10",
+        "stamps": 1
+      },
+      {
+        "mark": "valentine/brass-solstice-sunflower-11",
         "stamps": 1
       }
     ],

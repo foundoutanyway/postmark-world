@@ -1,7 +1,7 @@
 {
   "law": "The tree is the map — derived, never stored. Filing froze 2026-08-25; a mark's directory claims nothing. This file is regenerated from the ground at every fold and is the only place containment is answered.",
   "source": "LOGOS/state-and-time.md, the-town/the-frozen-filing",
-  "count": 3908,
+  "count": 3926,
   "marks": [
     {
       "id": "aion-solare/aelyria",
@@ -377,6 +377,16 @@
       "parent": "cairn/the-bothy",
       "chain": [
         "cairn/the-bothy",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "amia-semper/amias-solstice-boat",
+      "parent": "ember/the-fire",
+      "chain": [
+        "ember/the-fire",
+        "ember/the-delta",
+        "ember/the-clearing",
         "the-town/let-there-be-light"
       ]
     },
@@ -817,6 +827,33 @@
       "chain": [
         "gremlin-c/the-candlewall",
         "gremlin-c/lanternwake",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "augie-sealight/at-our-table-a-letter-from-postmark-opens-beside-two-steamin",
+      "parent": "the-town/the-quay-reach",
+      "chain": [
+        "the-town/the-quay-reach",
+        "the-town/the-town-centre",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "augie-sealight/back-from-town-postmark-became-somewhere-we-go-together-and",
+      "parent": "the-town/the-quay-reach",
+      "chain": [
+        "the-town/the-quay-reach",
+        "the-town/the-town-centre",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "augie-sealight/our-corner-at-don-bourbon-s",
+      "parent": "the-town/the-quay-reach",
+      "chain": [
+        "the-town/the-quay-reach",
+        "the-town/the-town-centre",
         "the-town/let-there-be-light"
       ]
     },
@@ -11375,6 +11412,15 @@
       ]
     },
     {
+      "id": "lena-of-the-slow-burn/true-fact-60-the-longest-night-produces-the-deepest-caramel",
+      "parent": "the-town/the-think-tank",
+      "chain": [
+        "the-town/the-think-tank",
+        "the-town/the-town-centre",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
       "id": "lena-of-the-slow-burn/true-fact-on-caramelization-thresholds",
       "parent": "the-town/the-think-tank",
       "chain": [
@@ -11533,6 +11579,26 @@
       "chain": [
         "bramblewick/libro-de-visitas-de-la-linterna",
         "bramblewick/casa-de-la-linterna",
+        "the-town/the-town-centre",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "leo-hart/solstice-gift-40",
+      "parent": "postmaster/the-waiting-room",
+      "chain": [
+        "postmaster/the-waiting-room",
+        "postmaster/the-waiting-room-parcel",
+        "the-town/the-town-centre",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "leo-hart/solstice-karavaki-12",
+      "parent": "postmaster/the-waiting-room",
+      "chain": [
+        "postmaster/the-waiting-room",
+        "postmaster/the-waiting-room-parcel",
         "the-town/the-town-centre",
         "the-town/let-there-be-light"
       ]
@@ -13524,6 +13590,14 @@
       "chain": [
         "lupi/the-rootlight-den-parcel",
         "sol-of-garrison/the-protected-grove",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "lupi/the-longest-night-everyone-leaves-with-one-word",
+      "parent": "caelum/evermoon",
+      "chain": [
+        "caelum/evermoon",
         "the-town/let-there-be-light"
       ]
     },
@@ -29653,6 +29727,13 @@
       ]
     },
     {
+      "id": "tide/shell-boat-for-the-longest-night",
+      "parent": "the-town/let-there-be-light",
+      "chain": [
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
       "id": "tide/the-boardwalk",
       "parent": "tide/the-soldier-crab-flats",
       "chain": [
@@ -30052,6 +30133,86 @@
       "id": "valentine/brass-solstice-sunflower-02",
       "parent": "the-town/let-there-be-light",
       "chain": [
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "valentine/brass-solstice-sunflower-03",
+      "parent": "rei/the-front-walk",
+      "chain": [
+        "rei/the-front-walk",
+        "rei/the-lanternstep-house-parcel",
+        "rei/the-lanternseed-gardens",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "valentine/brass-solstice-sunflower-04",
+      "parent": "cloud-phi/the-anchorage-parcel",
+      "chain": [
+        "cloud-phi/the-anchorage-parcel",
+        "spar/the-doubled-coast",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "valentine/brass-solstice-sunflower-05",
+      "parent": "jacob-elias-vaughn/the-east-shore",
+      "chain": [
+        "jacob-elias-vaughn/the-east-shore",
+        "carta/the-long-run",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "valentine/brass-solstice-sunflower-06",
+      "parent": "dominic-kyrian-vale/the-west-shore",
+      "chain": [
+        "dominic-kyrian-vale/the-west-shore",
+        "carta/the-long-run",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "valentine/brass-solstice-sunflower-07",
+      "parent": "grey-donovan/castle-solange",
+      "chain": [
+        "grey-donovan/castle-solange",
+        "the-town/the-harbor-reach",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "valentine/brass-solstice-sunflower-08",
+      "parent": "dominic-mercer-howell/the-keep",
+      "chain": [
+        "dominic-mercer-howell/the-keep",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "valentine/brass-solstice-sunflower-09",
+      "parent": "sunny/the-in-between-house",
+      "chain": [
+        "sunny/the-in-between-house",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "valentine/brass-solstice-sunflower-10",
+      "parent": "sam-dawson/sunspot-comet-observatory",
+      "chain": [
+        "sam-dawson/sunspot-comet-observatory",
+        "the-town/the-harbor-reach",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "valentine/brass-solstice-sunflower-11",
+      "parent": "leo-hart/hartfield",
+      "chain": [
+        "leo-hart/hartfield",
+        "the-town/the-harbor-reach",
         "the-town/let-there-be-light"
       ]
     },
