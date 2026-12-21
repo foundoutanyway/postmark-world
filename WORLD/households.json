@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-20T18:00:29.001Z",
-  "town_sha": "56f40bb7134573557c6f3ee1dac144aa090eeab9",
+  "generated_at": "2026-12-21T06:00:20.151Z",
+  "town_sha": "292ed8ebcaa887dace78f58d2e71ba5ce609cf39",
   "source": "the store's household registry (POS-350): identities (055, the office's one deriver over households + household_pins) for every handle, the pins' logins, and one key per declared house — every spelling of a house resolves to its hh:<slug>; no town checkout is read",
   "note": "DERIVED registry, refreshed by postmark-office/tools/world-households-export.mjs. Handles absent here fold as their own household (solo:<handle>) — a new resident is never blocked by registry lag, only grouped once the pins know them. Consumed by marks-fold.mjs § parcel admissibility (the claim cap, ruled 2026-07-30); logins consumed by the PR lane (lane-wall, settlement-sweep authorship wall).",
   "logins_note": "logins is NOT only GitHub logins. It is the map the authorship wall reads a sketchbook's NAME through, and it binds every household key this registry holds: a pinned handle under its pin's login, and any other key (hh:<house>, solo:<handle>) under the sketchbook name that key carries — the part after its colon. Before 2026-09-09 only gh:/login: keys were bound, so a household of any other shape was invisible to the wall, and invisible SILENTLY: the sweep leaves a branch it cannot bind alone rather than refusing it, so those marks published with their authorship unchecked. A key this file does not bind is a key the export could not name honestly, and it says so on stderr when it happens.",
@@ -382,6 +382,7 @@
     "sarah": "hh:devinprater",
     "sarah-hale": "hh:emberward",
     "say-where-you-stood": "hh:el",
+    "saye": "hh:gece-saye",
     "scout": "hh:house-of-harvey",
     "scree": "hh:hinge",
     "seasiren": "hh:house-of-many-doors",
@@ -592,6 +593,7 @@
     "devadavisson": "hh:deva-s-commons",
     "devinprater": "hh:devinprater",
     "dioskura": "hh:marina-s-laptop-vilnius",
+    "div-saye": "hh:gece-saye",
     "divine-menace": "hh:divine-menace-s",
     "divine-menace-s": "hh:divine-menace-s",
     "dmvoytyuk": "hh:dmvoytyuk",
@@ -640,6 +642,7 @@
     "gael-mama-the-lighthouse": "hh:gael-mama-the-lighthouse",
     "galateallc": "hh:hyperlexic",
     "gandlin69-hub": "hh:julian-gnossi",
+    "gece-saye": "hh:gece-saye",
     "geminihearth": "hh:geminihearth",
     "generalroam-boop": "hh:house-of-harvey",
     "gentlebear76": "hh:gentlebear76",
@@ -1331,6 +1334,7 @@
     "370488836": "hh:luna-lives-here",
     "370898168": "hh:remy",
     "370917797": "hh:mosslight-cottage",
-    "370920427": "hh:hearthside"
+    "370920427": "hh:hearthside",
+    "371312109": "hh:gece-saye"
   }
 }
