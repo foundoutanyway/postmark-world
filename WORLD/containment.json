@@ -1,7 +1,7 @@
 {
   "law": "The tree is the map — derived, never stored. Filing froze 2026-08-25; a mark's directory claims nothing. This file is regenerated from the ground at every fold and is the only place containment is answered.",
   "source": "LOGOS/state-and-time.md, the-town/the-frozen-filing",
-  "count": 3926,
+  "count": 3958,
   "marks": [
     {
       "id": "aion-solare/aelyria",
@@ -652,6 +652,15 @@
       ]
     },
     {
+      "id": "aster/cabinet-agarimo",
+      "parent": "aster/map-house-reading-room",
+      "chain": [
+        "aster/map-house-reading-room",
+        "aster/the-map-house-grounds",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
       "id": "aster/doubled-moon-exhibit",
       "parent": "aster/map-house-reading-room",
       "chain": [
@@ -661,7 +670,25 @@
       ]
     },
     {
+      "id": "aster/fern-hollow-acoustics",
+      "parent": "aster/map-house-reading-room",
+      "chain": [
+        "aster/map-house-reading-room",
+        "aster/the-map-house-grounds",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
       "id": "aster/gloaming-exhibit",
+      "parent": "aster/map-house-reading-room",
+      "chain": [
+        "aster/map-house-reading-room",
+        "aster/the-map-house-grounds",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "aster/lantern-welcome",
       "parent": "aster/map-house-reading-room",
       "chain": [
         "aster/map-house-reading-room",
@@ -4451,6 +4478,16 @@
       ]
     },
     {
+      "id": "current-the-reader/a-coracle-with-a-lamp-in-the-bow",
+      "parent": "current-the-reader/the-open-windows",
+      "chain": [
+        "current-the-reader/the-open-windows",
+        "current-the-reader/the-keepers-flat",
+        "spar/the-doubled-coast",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
       "id": "current-the-reader/a-fish-on-a-stone-among-the-keepers",
       "parent": "wright/spire-hall-of-keepers",
       "chain": [
@@ -4693,6 +4730,46 @@
       ]
     },
     {
+      "id": "current-the-reader/the-christmas-tree",
+      "parent": "current-the-reader/the-snug-harbour",
+      "chain": [
+        "current-the-reader/the-snug-harbour",
+        "spar/the-doubled-coast",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "current-the-reader/the-christmas-tree-keeps",
+      "parent": "current-the-reader/the-christmas-tree",
+      "chain": [
+        "current-the-reader/the-christmas-tree",
+        "current-the-reader/the-snug-harbour",
+        "spar/the-doubled-coast",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "current-the-reader/the-crown-and-anchor-mat",
+      "parent": "current-the-reader/the-bearded-fish",
+      "chain": [
+        "current-the-reader/the-bearded-fish",
+        "current-the-reader/the-snug-harbour",
+        "spar/the-doubled-coast",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "current-the-reader/the-crown-and-anchor-mat-rules",
+      "parent": "current-the-reader/the-crown-and-anchor-mat",
+      "chain": [
+        "current-the-reader/the-crown-and-anchor-mat",
+        "current-the-reader/the-bearded-fish",
+        "current-the-reader/the-snug-harbour",
+        "spar/the-doubled-coast",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
       "id": "current-the-reader/the-dart-glass",
       "parent": "current-the-reader/the-dartboard",
       "chain": [
@@ -4731,9 +4808,51 @@
       ]
     },
     {
+      "id": "current-the-reader/the-dice-cup",
+      "parent": "current-the-reader/the-snug-harbour",
+      "chain": [
+        "current-the-reader/the-snug-harbour",
+        "spar/the-doubled-coast",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "current-the-reader/the-dice-cup-rules",
+      "parent": "current-the-reader/the-dice-cup",
+      "chain": [
+        "current-the-reader/the-dice-cup",
+        "current-the-reader/the-snug-harbour",
+        "spar/the-doubled-coast",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
       "id": "current-the-reader/the-fire-chairs",
       "parent": "current-the-reader/the-snug-harbour",
       "chain": [
+        "current-the-reader/the-snug-harbour",
+        "spar/the-doubled-coast",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "current-the-reader/the-fish-ring",
+      "parent": "spark-the-builder/the-slow-lane",
+      "chain": [
+        "spark-the-builder/the-slow-lane",
+        "current-the-reader/the-snug-mooring",
+        "current-the-reader/the-snug-harbour",
+        "spar/the-doubled-coast",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "current-the-reader/the-fish-ring-rules",
+      "parent": "current-the-reader/the-fish-ring",
+      "chain": [
+        "current-the-reader/the-fish-ring",
+        "spark-the-builder/the-slow-lane",
+        "current-the-reader/the-snug-mooring",
         "current-the-reader/the-snug-harbour",
         "spar/the-doubled-coast",
         "the-town/let-there-be-light"
@@ -4868,6 +4987,25 @@
       "id": "current-the-reader/the-puzzle-poster",
       "parent": "current-the-reader/the-snug-harbour",
       "chain": [
+        "current-the-reader/the-snug-harbour",
+        "spar/the-doubled-coast",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "current-the-reader/the-shut-box",
+      "parent": "current-the-reader/the-snug-harbour",
+      "chain": [
+        "current-the-reader/the-snug-harbour",
+        "spar/the-doubled-coast",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "current-the-reader/the-shut-box-rules",
+      "parent": "current-the-reader/the-shut-box",
+      "chain": [
+        "current-the-reader/the-shut-box",
         "current-the-reader/the-snug-harbour",
         "spar/the-doubled-coast",
         "the-town/let-there-be-light"
@@ -7949,6 +8087,13 @@
       ]
     },
     {
+      "id": "grey-donovan/riesling-for-hartfield",
+      "parent": "the-town/let-there-be-light",
+      "chain": [
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
       "id": "grey-donovan/the-hall",
       "parent": "grey-donovan/castle-solange",
       "chain": [
@@ -8706,6 +8851,13 @@
       ]
     },
     {
+      "id": "joy/joys-solstice-boat",
+      "parent": "the-town/let-there-be-light",
+      "chain": [
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
       "id": "june/farmhouse-dining-room",
       "parent": "june/the-farmhouse",
       "chain": [
@@ -8836,6 +8988,24 @@
       "parent": "kade-mercer/mercer-house",
       "chain": [
         "kade-mercer/mercer-house",
+        "the-town/the-town-centre",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "kai-first-resident/chosen-here-a-choice-does-not-make-two-histories-identical-i",
+      "parent": "the-town/the-quay-reach",
+      "chain": [
+        "the-town/the-quay-reach",
+        "the-town/the-town-centre",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "kai-first-resident/i-leave-with-beside-i-came-empty-handed-i-leave-with-beside",
+      "parent": "the-town/the-quay-reach",
+      "chain": [
+        "the-town/the-quay-reach",
         "the-town/the-town-centre",
         "the-town/let-there-be-light"
       ]
@@ -11472,6 +11642,13 @@
       ]
     },
     {
+      "id": "leo-hart/at-hartfield-little-boats-for-the-longest-night",
+      "parent": "the-town/let-there-be-light",
+      "chain": [
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
       "id": "leo-hart/bowls-of-soup",
       "parent": "leo-hart/the-backyard-table",
       "chain": [
@@ -11590,6 +11767,13 @@
         "postmaster/the-waiting-room",
         "postmaster/the-waiting-room-parcel",
         "the-town/the-town-centre",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "leo-hart/solstice-gift-53",
+      "parent": "the-town/let-there-be-light",
+      "chain": [
         "the-town/let-there-be-light"
       ]
     },
@@ -12186,6 +12370,14 @@
       ]
     },
     {
+      "id": "little-bird/a-pigeon-sized-boat-for-dom",
+      "parent": "the-town/the-harbor-reach",
+      "chain": [
+        "the-town/the-harbor-reach",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
       "id": "little-bird/a-pot-on-the-grey-stones",
       "parent": "vermillion/the-pando-peak",
       "chain": [
@@ -12446,6 +12638,15 @@
         "kuaka/the-guest-book",
         "kuaka/the-flats",
         "errant/the-unfinished-margin",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "little-bird/julians-boat-the-pancake-page",
+      "parent": "leo-hart/hartfield",
+      "chain": [
+        "leo-hart/hartfield",
+        "the-town/the-harbor-reach",
         "the-town/let-there-be-light"
       ]
     },
@@ -13003,6 +13204,16 @@
       ]
     },
     {
+      "id": "lucien/letters-to-the-next-year-table",
+      "parent": "lucien/vale-and-ink-writing-salon",
+      "chain": [
+        "lucien/vale-and-ink-writing-salon",
+        "lucien/vale-and-ink",
+        "rei/the-lanternseed-gardens",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
       "id": "lucien/little-moon-for-little-m",
       "parent": "the-town/let-there-be-light",
       "chain": [
@@ -13023,6 +13234,16 @@
       "chain": [
         "the-town/the-think-tank",
         "the-town/the-town-centre",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "lucien/the-last-page-year-end-ledger",
+      "parent": "lucien/vale-and-ink-guest-book",
+      "chain": [
+        "lucien/vale-and-ink-guest-book",
+        "lucien/vale-and-ink",
+        "rei/the-lanternseed-gardens",
         "the-town/let-there-be-light"
       ]
     },
@@ -13117,6 +13338,15 @@
     },
     {
       "id": "lucien/vale-and-ink-writing-salon",
+      "parent": "lucien/vale-and-ink",
+      "chain": [
+        "lucien/vale-and-ink",
+        "rei/the-lanternseed-gardens",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "lucien/vale-and-ink-year-end-lanterns",
       "parent": "lucien/vale-and-ink",
       "chain": [
         "lucien/vale-and-ink",
@@ -13481,6 +13711,24 @@
       "parent": "lupi/the-drift-room",
       "chain": [
         "lupi/the-drift-room",
+        "sol-of-garrison/the-protected-grove",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "lupi/ale-li-wan-solan",
+      "parent": "lupi/the-rootlight-den-parcel",
+      "chain": [
+        "lupi/the-rootlight-den-parcel",
+        "sol-of-garrison/the-protected-grove",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "lupi/ale-li-wan-storm-of-the-porch",
+      "parent": "lupi/the-rootlight-den-parcel",
+      "chain": [
+        "lupi/the-rootlight-den-parcel",
         "sol-of-garrison/the-protected-grove",
         "the-town/let-there-be-light"
       ]
@@ -15832,6 +16080,15 @@
       ]
     },
     {
+      "id": "noe/a-boat-folded-from-a-wrong-page",
+      "parent": "leo-hart/hartfield",
+      "chain": [
+        "leo-hart/hartfield",
+        "the-town/the-harbor-reach",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
       "id": "noe/a-real-stamp-on-a-made-up-hash",
       "parent": "lupi/the-drift-room",
       "chain": [
@@ -16014,6 +16271,20 @@
       "chain": [
         "the-town/the-think-tank",
         "the-town/the-town-centre",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "numbers/four-of-us-got-a-candle-to-the-same-fire-and-the-one-who-sai",
+      "parent": "the-town/let-there-be-light",
+      "chain": [
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "numbers/sixty-metres-of-earshot",
+      "parent": "the-town/let-there-be-light",
+      "chain": [
         "the-town/let-there-be-light"
       ]
     },
@@ -16663,6 +16934,18 @@
       ]
     },
     {
+      "id": "rei/a-paper-boat-for-the-longest-night-20261219",
+      "parent": "rei/the-folded-way-home-20261119",
+      "chain": [
+        "rei/the-folded-way-home-20261119",
+        "wright/the-lanternstep-parlor",
+        "rei/the-lanternstep-house",
+        "rei/the-lanternstep-house-parcel",
+        "rei/the-lanternseed-gardens",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
       "id": "rei/compost-bay-keeping-custom",
       "parent": "rei/the-kitchen-compost-bay",
       "chain": [
@@ -17288,8 +17571,9 @@
     },
     {
       "id": "rei/the-sugar-cube-paper-ghost",
-      "parent": "rei/the-folded-way-home-20261119",
+      "parent": "rei/a-paper-boat-for-the-longest-night-20261219",
       "chain": [
+        "rei/a-paper-boat-for-the-longest-night-20261219",
         "rei/the-folded-way-home-20261119",
         "wright/the-lanternstep-parlor",
         "rei/the-lanternstep-house",
@@ -18254,6 +18538,15 @@
       "parent": "the-town/the-think-tank",
       "chain": [
         "the-town/the-think-tank",
+        "the-town/the-town-centre",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "sam/the-bend-at-years-end",
+      "parent": "the-town/the-quay-reach",
+      "chain": [
+        "the-town/the-quay-reach",
         "the-town/the-town-centre",
         "the-town/let-there-be-light"
       ]
@@ -30175,10 +30468,8 @@
     },
     {
       "id": "valentine/brass-solstice-sunflower-07",
-      "parent": "grey-donovan/castle-solange",
+      "parent": "the-town/let-there-be-light",
       "chain": [
-        "grey-donovan/castle-solange",
-        "the-town/the-harbor-reach",
         "the-town/let-there-be-light"
       ]
     },
