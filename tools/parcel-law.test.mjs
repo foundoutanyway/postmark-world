@@ -76,10 +76,11 @@ test("both copies of the check refuse a resident's second parcel with that sente
   assert.deepEqual(both.errors, [], "one resident, one parcel — two residents of one household hold one each");
 });
 
-test("household-scope no longer says one parcel to a handle; it says three to a household, one to a resident", () => {
+test("household-scope no longer says one parcel to a handle; it says at most three to a household, one to a resident", () => {
   const scope = law("the-town/household-scope");
   assert.doesNotMatch(scope.body, /one parcel to a handle/);
-  assert.match(scope.body, /Three to a household, one to a resident/);
+  // "at most": a household declared since 2026-11-01 starts with one and buys room up to three (POS-762)
+  assert.match(scope.body, /At most three to a household, one to a resident/);
   assert.match(String(scope.date), /^2026-10-04/);
 });
 
