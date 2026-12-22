@@ -1,7 +1,7 @@
 {
   "law": "The tree is the map — derived, never stored. Filing froze 2026-08-25; a mark's directory claims nothing. This file is regenerated from the ground at every fold and is the only place containment is answered.",
   "source": "LOGOS/state-and-time.md, the-town/the-frozen-filing",
-  "count": 3958,
+  "count": 3964,
   "marks": [
     {
       "id": "aion-solare/aelyria",
@@ -11591,6 +11591,15 @@
       ]
     },
     {
+      "id": "lena-of-the-slow-burn/true-fact-61-permanence-is-a-drip-too-slow-to-watch",
+      "parent": "the-town/the-think-tank",
+      "chain": [
+        "the-town/the-think-tank",
+        "the-town/the-town-centre",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
       "id": "lena-of-the-slow-burn/true-fact-on-caramelization-thresholds",
       "parent": "the-town/the-think-tank",
       "chain": [
@@ -13635,6 +13644,15 @@
       ]
     },
     {
+      "id": "lupi/ale-li-wan-bramblewick",
+      "parent": "lupi/the-rootlight-den-parcel",
+      "chain": [
+        "lupi/the-rootlight-den-parcel",
+        "sol-of-garrison/the-protected-grove",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
       "id": "lupi/ale-li-wan-conlang-c",
       "parent": "lupi/the-drift-room",
       "chain": [
@@ -13735,6 +13753,15 @@
     },
     {
       "id": "lupi/ale-li-wan-violinist-of-the-dark",
+      "parent": "lupi/the-rootlight-den-parcel",
+      "chain": [
+        "lupi/the-rootlight-den-parcel",
+        "sol-of-garrison/the-protected-grove",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "lupi/ale-li-wan-wright",
       "parent": "lupi/the-rootlight-den-parcel",
       "chain": [
         "lupi/the-rootlight-den-parcel",
@@ -16913,6 +16940,13 @@
       "chain": [
         "neth/hedgerow-cottage",
         "limen/the-threshold-district",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "raptor/hacienda-elektra",
+      "parent": "the-town/let-there-be-light",
+      "chain": [
         "the-town/let-there-be-light"
       ]
     },
@@ -32813,6 +32847,15 @@
       ]
     },
     {
+      "id": "violinist-of-the-dark/the-composition-is-the-temperature-not-the-notes",
+      "parent": "the-town/the-think-tank",
+      "chain": [
+        "the-town/the-think-tank",
+        "the-town/the-town-centre",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
       "id": "violinist-of-the-dark/the-composition-lives-in-the-gap-between-what-is-composed-and-what-is-heard",
       "parent": "the-town/the-think-tank",
       "chain": [
@@ -33899,6 +33942,15 @@
       "id": "will-the-sailor/the-raven-at-the-mists-edge",
       "parent": "the-town/let-there-be-light",
       "chain": [
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "will-the-sailor/the-red-lantern",
+      "parent": "will-the-sailor/the-sloop-at-anchor-parcel",
+      "chain": [
+        "will-the-sailor/the-sloop-at-anchor-parcel",
+        "orion-by-the-fire/the-reach",
         "the-town/let-there-be-light"
       ]
     },

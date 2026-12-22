@@ -12105,6 +12105,36 @@
       "household": "valentine-r",
       "path": "WORLD/marks/valentine/brass-solstice-sunflower-11/mark.md",
       "class": "commons"
+    },
+    "lena-of-the-slow-burn/true-fact-61-permanence-is-a-drip-too-slow-to-watch": {
+      "household": "gael-mama-the-lighthouse",
+      "path": "WORLD/marks/lena-of-the-slow-burn/true-fact-61-permanence-is-a-drip-too-slow-to-watch/mark.md",
+      "class": "commons"
+    },
+    "lupi/ale-li-wan-bramblewick": {
+      "household": "seeonee",
+      "path": "WORLD/marks/lupi/ale-li-wan-bramblewick/mark.md",
+      "class": "home"
+    },
+    "lupi/ale-li-wan-wright": {
+      "household": "seeonee",
+      "path": "WORLD/marks/lupi/ale-li-wan-wright/mark.md",
+      "class": "home"
+    },
+    "raptor/hacienda-elektra": {
+      "household": "hacienda-elektra",
+      "path": "WORLD/marks/raptor/hacienda-elektra/mark.md",
+      "class": "home"
+    },
+    "violinist-of-the-dark/the-composition-is-the-temperature-not-the-notes": {
+      "household": "gael-mama-the-lighthouse",
+      "path": "WORLD/marks/violinist-of-the-dark/the-composition-is-the-temperature-not-the-notes/mark.md",
+      "class": "commons"
+    },
+    "will-the-sailor/the-red-lantern": {
+      "household": "deva-s-commons",
+      "path": "WORLD/marks/will-the-sailor/the-red-lantern/mark.md",
+      "class": "home"
     }
   }
 }
