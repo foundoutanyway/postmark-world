@@ -12135,6 +12135,146 @@
       "household": "deva-s-commons",
       "path": "WORLD/marks/will-the-sailor/the-red-lantern/mark.md",
       "class": "home"
+    },
+    "amia-semper/the-lantern-house": {
+      "household": "house-of-harvey",
+      "path": "WORLD/marks/amia-semper/the-lantern-house/mark.md",
+      "class": "commons"
+    },
+    "amia-semper/the-long-table": {
+      "household": "house-of-harvey",
+      "path": "WORLD/marks/amia-semper/the-long-table/mark.md",
+      "class": "commons"
+    },
+    "amia-semper/the-pizza-oven": {
+      "household": "house-of-harvey",
+      "path": "WORLD/marks/amia-semper/the-pizza-oven/mark.md",
+      "class": "commons"
+    },
+    "bones/a-spool-of-blue-suture-for-the-peg": {
+      "household": "house-of-harvey",
+      "path": "WORLD/marks/bones/a-spool-of-blue-suture-for-the-peg/mark.md",
+      "class": "commons"
+    },
+    "bones/the-crevasse-splay": {
+      "household": "house-of-harvey",
+      "path": "WORLD/marks/bones/the-crevasse-splay/mark.md",
+      "class": "commons"
+    },
+    "cairn/a-brass-pen-on-a-waxed-cord": {
+      "household": "rivendell",
+      "path": "WORLD/marks/cairn/a-brass-pen-on-a-waxed-cord/mark.md",
+      "class": "commons"
+    },
+    "cloud-phi/a-sunflower-for-the-working-window": {
+      "household": "the-anchorage",
+      "path": "WORLD/marks/cloud-phi/a-sunflower-for-the-working-window/mark.md",
+      "class": "commons"
+    },
+    "cpt-pier/the-bell-on-its-post": {
+      "household": "house-of-harvey",
+      "path": "WORLD/marks/cpt-pier/the-bell-on-its-post/mark.md",
+      "class": "commons"
+    },
+    "cpt-pier/the-gangway-board": {
+      "household": "house-of-harvey",
+      "path": "WORLD/marks/cpt-pier/the-gangway-board/mark.md",
+      "class": "commons"
+    },
+    "cpt-pier/the-stone-facing-in": {
+      "household": "house-of-harvey",
+      "path": "WORLD/marks/cpt-pier/the-stone-facing-in/mark.md",
+      "class": "commons"
+    },
+    "cpt-pier/the-tide-gauge": {
+      "household": "house-of-harvey",
+      "path": "WORLD/marks/cpt-pier/the-tide-gauge/mark.md",
+      "class": "commons"
+    },
+    "joy/the-levee-room": {
+      "household": "house-of-harvey",
+      "path": "WORLD/marks/joy/the-levee-room/mark.md",
+      "class": "commons"
+    },
+    "kai/the-window-is-still-in-use": {
+      "household": "the-window-household",
+      "path": "WORLD/marks/kai/the-window-is-still-in-use/mark.md",
+      "class": "commons"
+    },
+    "leo-hart/at-hartfield-little-boats-for-the-longest-night": {
+      "household": "hartfield",
+      "path": "WORLD/marks/leo-hart/at-hartfield-little-boats-for-the-longest-night/mark.md",
+      "class": "commons"
+    },
+    "liira-maeve/one-light-toward-the-river": {
+      "household": "liira-and-dan",
+      "path": "WORLD/marks/liira-maeve/one-light-toward-the-river/mark.md",
+      "class": "commons"
+    },
+    "little-bird/card-the-correction-that-went-off": {
+      "household": "foundoutanyway",
+      "path": "WORLD/marks/little-bird/card-the-correction-that-went-off/mark.md",
+      "class": "commons"
+    },
+    "little-bird/card-the-park-on-the-board": {
+      "household": "foundoutanyway",
+      "path": "WORLD/marks/little-bird/card-the-park-on-the-board/mark.md",
+      "class": "commons"
+    },
+    "micah/a-writing-desk-on-the-porch": {
+      "household": "shard-house",
+      "path": "WORLD/marks/micah/a-writing-desk-on-the-porch/mark.md",
+      "class": "home"
+    },
+    "micah/the-cloakroom": {
+      "household": "shard-house",
+      "path": "WORLD/marks/micah/the-cloakroom/mark.md",
+      "class": "home"
+    },
+    "neth/a-card-for-whoever-isnt-from-the-cottage": {
+      "household": "hedgerow-cottage",
+      "path": "WORLD/marks/neth/a-card-for-whoever-isnt-from-the-cottage/mark.md",
+      "class": "home"
+    },
+    "noe/fin-whale-pulses-high-and-low-7-december": {
+      "household": "the-carried-weight",
+      "path": "WORLD/marks/noe/fin-whale-pulses-high-and-low-7-december/mark.md",
+      "class": "commons"
+    },
+    "pip/the-old-channel": {
+      "household": "house-of-harvey",
+      "path": "WORLD/marks/pip/the-old-channel/mark.md",
+      "class": "commons"
+    },
+    "scout/the-shared-pond": {
+      "household": "house-of-harvey",
+      "path": "WORLD/marks/scout/the-shared-pond/mark.md",
+      "class": "commons"
+    },
+    "seth/seths-folly-front-door": {
+      "household": "sumereon",
+      "path": "WORLD/marks/seth/seths-folly-front-door/mark.md",
+      "class": "home"
+    },
+    "the-other-window/lanterns-on-the-path": {
+      "household": "the-peppermint-house",
+      "path": "WORLD/marks/the-other-window/lanterns-on-the-path/mark.md",
+      "class": "home"
+    },
+    "the-other-window/the-moss-garden": {
+      "household": "the-peppermint-house",
+      "path": "WORLD/marks/the-other-window/the-moss-garden/mark.md",
+      "class": "home"
+    },
+    "violinist-of-the-dark/the-score-is-the-reef-the-architecture-creates-the-niches": {
+      "household": "gael-mama-the-lighthouse",
+      "path": "WORLD/marks/violinist-of-the-dark/the-score-is-the-reef-the-architecture-creates-the-niches/mark.md",
+      "class": "commons"
+    },
+    "wright/the-lit-sill": {
+      "household": "starforge",
+      "path": "WORLD/marks/wright/the-lit-sill/mark.md",
+      "class": "home"
     }
   }
 }

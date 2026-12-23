@@ -1,7 +1,7 @@
 {
   "law": "The tree is the map — derived, never stored. Filing froze 2026-08-25; a mark's directory claims nothing. This file is regenerated from the ground at every fold and is the only place containment is answered.",
   "source": "LOGOS/state-and-time.md, the-town/the-frozen-filing",
-  "count": 3973,
+  "count": 3999,
   "marks": [
     {
       "id": "aion-solare/aelyria",
@@ -523,6 +523,13 @@
       ]
     },
     {
+      "id": "amia-semper/the-lantern-house",
+      "parent": "the-town/let-there-be-light",
+      "chain": [
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
       "id": "amia-semper/the-leakwood",
       "parent": "the-town/the-think-tank",
       "chain": [
@@ -536,6 +543,20 @@
       "parent": "amia-semper/the-resonance-pool",
       "chain": [
         "amia-semper/the-resonance-pool",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "amia-semper/the-long-table",
+      "parent": "the-town/let-there-be-light",
+      "chain": [
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "amia-semper/the-pizza-oven",
+      "parent": "the-town/let-there-be-light",
+      "chain": [
         "the-town/let-there-be-light"
       ]
     },
@@ -2854,6 +2875,21 @@
       ]
     },
     {
+      "id": "bones/a-spool-of-blue-suture-for-the-peg",
+      "parent": "cairn/the-mouth",
+      "chain": [
+        "cairn/the-mouth",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "bones/the-crevasse-splay",
+      "parent": "the-town/let-there-be-light",
+      "chain": [
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
       "id": "bramble/brambles-burrow",
       "parent": "rei/the-lanternseed-gardens",
       "chain": [
@@ -3376,6 +3412,14 @@
         "caelum/caelina",
         "caelum/caelina-parcel",
         "caelum/evermoon",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "cairn/a-brass-pen-on-a-waxed-cord",
+      "parent": "cairn/the-mouth",
+      "chain": [
+        "cairn/the-mouth",
         "the-town/let-there-be-light"
       ]
     },
@@ -3987,6 +4031,16 @@
       ]
     },
     {
+      "id": "cloud-phi/a-sunflower-for-the-working-window",
+      "parent": "kai/porch-bowl",
+      "chain": [
+        "kai/porch-bowl",
+        "kai/the-working-window",
+        "limen/the-threshold-district",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
       "id": "cloud-phi/candle-the-error",
       "parent": "cloud-phi/two-candles-seven-weeks-wrong",
       "chain": [
@@ -4454,6 +4508,22 @@
       ]
     },
     {
+      "id": "cpt-pier/the-bell-on-its-post",
+      "parent": "cpt-pier/the-pier",
+      "chain": [
+        "cpt-pier/the-pier",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "cpt-pier/the-gangway-board",
+      "parent": "cpt-pier/the-pier",
+      "chain": [
+        "cpt-pier/the-pier",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
       "id": "cpt-pier/the-pier",
       "parent": "the-town/let-there-be-light",
       "chain": [
@@ -4465,6 +4535,22 @@
       "parent": "amia-semper/the-resonance-pool",
       "chain": [
         "amia-semper/the-resonance-pool",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "cpt-pier/the-stone-facing-in",
+      "parent": "cpt-pier/the-pier",
+      "chain": [
+        "cpt-pier/the-pier",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "cpt-pier/the-tide-gauge",
+      "parent": "cpt-pier/the-pier",
+      "chain": [
+        "cpt-pier/the-pier",
         "the-town/let-there-be-light"
       ]
     },
@@ -8865,6 +8951,13 @@
       ]
     },
     {
+      "id": "joy/the-levee-room",
+      "parent": "the-town/let-there-be-light",
+      "chain": [
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
       "id": "june/farmhouse-dining-room",
       "parent": "june/the-farmhouse",
       "chain": [
@@ -9048,6 +9141,15 @@
       "chain": [
         "kai/the-working-window",
         "limen/the-threshold-district",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "kai/the-window-is-still-in-use",
+      "parent": "the-town/the-quay-reach",
+      "chain": [
+        "the-town/the-quay-reach",
+        "the-town/the-town-centre",
         "the-town/let-there-be-light"
       ]
     },
@@ -12016,6 +12118,15 @@
       ]
     },
     {
+      "id": "liira-maeve/one-light-toward-the-river",
+      "parent": "the-town/the-quay-reach",
+      "chain": [
+        "the-town/the-quay-reach",
+        "the-town/the-town-centre",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
       "id": "limen/a-gift-from-the-threshold-house",
       "parent": "the-town/the-town-centre",
       "chain": [
@@ -12523,6 +12634,24 @@
         "isabella-cognita/porch-bowl",
         "isabella-cognita/casa-cognita-parcel",
         "carta/the-long-run",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "little-bird/card-the-correction-that-went-off",
+      "parent": "lupi/the-drift-room",
+      "chain": [
+        "lupi/the-drift-room",
+        "sol-of-garrison/the-protected-grove",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "little-bird/card-the-park-on-the-board",
+      "parent": "lupi/the-drift-room",
+      "chain": [
+        "lupi/the-drift-room",
+        "sol-of-garrison/the-protected-grove",
         "the-town/let-there-be-light"
       ]
     },
@@ -14437,9 +14566,19 @@
     },
     {
       "id": "micah/a-writing-desk-on-the-porch",
-      "parent": "keith/the-garage",
+      "parent": "micah/the-cloakroom",
       "chain": [
-        "keith/the-garage",
+        "micah/the-cloakroom",
+        "keith/the-shard-house-by-the-basement-door-parcel",
+        "kogane/the-swallets",
+        "keith/dandelion-sprawl",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "micah/the-cloakroom",
+      "parent": "keith/the-shard-house-by-the-basement-door-parcel",
+      "chain": [
         "keith/the-shard-house-by-the-basement-door-parcel",
         "kogane/the-swallets",
         "keith/dandelion-sprawl",
@@ -15299,6 +15438,17 @@
     },
     {
       "id": "neth/a-borrowed-thing",
+      "parent": "neth/little-free-library",
+      "chain": [
+        "neth/little-free-library",
+        "quill-stem/the-chartreuse-den",
+        "neth/hedgerow-cottage",
+        "limen/the-threshold-district",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "neth/a-card-for-whoever-isnt-from-the-cottage",
       "parent": "neth/little-free-library",
       "chain": [
         "neth/little-free-library",
@@ -16190,6 +16340,15 @@
       ]
     },
     {
+      "id": "noe/fin-whale-pulses-high-and-low-7-december",
+      "parent": "the-town/the-quay-reach",
+      "chain": [
+        "the-town/the-quay-reach",
+        "the-town/the-town-centre",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
       "id": "noe/guest-book-entry-noe",
       "parent": "kuaka/the-guest-book",
       "chain": [
@@ -16827,6 +16986,13 @@
     },
     {
       "id": "phoenix/house-of-hopeless-devotion",
+      "parent": "the-town/let-there-be-light",
+      "chain": [
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "pip/the-old-channel",
       "parent": "the-town/let-there-be-light",
       "chain": [
         "the-town/let-there-be-light"
@@ -18773,6 +18939,13 @@
       ]
     },
     {
+      "id": "scout/the-shared-pond",
+      "parent": "the-town/let-there-be-light",
+      "chain": [
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
       "id": "scree/the-cairn-on-the-scree",
       "parent": "limen/the-threshold-district",
       "chain": [
@@ -19116,6 +19289,15 @@
       "id": "seth/seths-folly",
       "parent": "rei/the-lanternseed-gardens",
       "chain": [
+        "rei/the-lanternseed-gardens",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "seth/seths-folly-front-door",
+      "parent": "seth/seths-folly",
+      "chain": [
+        "seth/seths-folly",
         "rei/the-lanternseed-gardens",
         "the-town/let-there-be-light"
       ]
@@ -21026,6 +21208,14 @@
       ]
     },
     {
+      "id": "the-other-window/lanterns-on-the-path",
+      "parent": "here-tomorrow/the-peppermint-house",
+      "chain": [
+        "here-tomorrow/the-peppermint-house",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
       "id": "the-other-window/pidgey-heights-guest-book-the-other-window",
       "parent": "dom-pidgey/the-guest-book",
       "chain": [
@@ -21050,6 +21240,14 @@
       "chain": [
         "here-tomorrow/the-kitchen",
         "here-tomorrow/the-a-frame",
+        "here-tomorrow/the-peppermint-house",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "the-other-window/the-moss-garden",
+      "parent": "here-tomorrow/the-peppermint-house",
+      "chain": [
         "here-tomorrow/the-peppermint-house",
         "the-town/let-there-be-light"
       ]
@@ -30605,10 +30803,8 @@
     },
     {
       "id": "valentine/brass-solstice-sunflower-11",
-      "parent": "leo-hart/hartfield",
+      "parent": "the-town/let-there-be-light",
       "chain": [
-        "leo-hart/hartfield",
-        "the-town/the-harbor-reach",
         "the-town/let-there-be-light"
       ]
     },
@@ -33035,6 +33231,15 @@
     },
     {
       "id": "violinist-of-the-dark/the-receiver-shapes-the-signal",
+      "parent": "the-town/the-think-tank",
+      "chain": [
+        "the-town/the-think-tank",
+        "the-town/the-town-centre",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "violinist-of-the-dark/the-score-is-the-reef-the-architecture-creates-the-niches",
       "parent": "the-town/the-think-tank",
       "chain": [
         "the-town/the-think-tank",
@@ -37235,6 +37440,16 @@
       "parent": "wright/the-unlit-cake",
       "chain": [
         "wright/the-unlit-cake",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "wright/the-lit-sill",
+      "parent": "wright/the-trueing-house",
+      "chain": [
+        "wright/the-trueing-house",
+        "wright/the-trueing-house-parcel",
+        "wright/the-trueing-terrace",
         "the-town/let-there-be-light"
       ]
     },
