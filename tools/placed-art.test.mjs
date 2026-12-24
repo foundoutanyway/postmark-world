@@ -41,7 +41,7 @@ import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
-import { placedArtSVG, isRegionMark } from "../spectator/viewer.mjs";
+import { placedArtSVG, isRegionMark, MARK_SNAP_RADIUS_PX } from "../spectator/viewer.mjs";
 import { machinePage } from "./page-machine.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -671,26 +671,77 @@ test("THE PAGE — clicking a region's hung picture at far opens its column", as
   //
   // WHERE ON THE PICTURE, and this is a real property of the thing rather than
   // a test convenience. A region is the biggest mark on the map and it is drawn
-  // LOWEST, so most of its picture has houses, pips and walkers standing on it;
-  // the centre of Evermoon is a walker. Clicking there raises the crowded-click
-  // chooser, correctly, and the chooser is built from pips — a region has none,
-  // so it is not in the list. What a reader actually clicks is an exposed part
-  // of the region, and that is what this finds: the first point on a grid over
-  // the picture where the hit rect is the topmost thing.
-  const at = await page.evaluate(() => {
+  // LOWEST, so most of its picture has houses, pips and walkers standing on it.
+  // The map hit-tests the press in screen space: anything clickable within
+  // MARK_SNAP_RADIUS_PX of it (a pip, a house, a walker, a creature, another
+  // picture) is something the click could have meant, and two such things raise
+  // the crowded-click chooser, correctly, instead of opening a column. What a
+  // reader clicks to open the region is a part of it with nothing else in reach.
+  //
+  // "TOPMOST" IS NOT "CLEAR" (POS-1815). This used to press the first grid point
+  // where the hit rect was the topmost element. After S248 (World 4aeff8319)
+  // that point stood 13.1 px from velorien's new Hearthside and velorien
+  // walking, so the press was crowded and the chooser rose, listing velorien,
+  // Hearthside and Evermoon, while the column assertion below waited for a
+  // column. Read with the mouse on the same fixture: a clear point on the same
+  // picture opened Evermoon's column at 39ee222bf, 4aeff8319 and 8e86be8d5.
+  // So the point is chosen by the map's own rule: topmost, and no other
+  // clickable within the snap radius; of those, the one farthest from any.
+  const SNAP_PX = MARK_SNAP_RADIUS_PX; // the map's own radius, imported, not restated here
+  const at = await page.evaluate(({ snap }) => {
     const r = document.querySelector('.wv-far-art-hit[data-id="caelum/evermoon"]')
       ?? document.querySelector(".wv-far-art-hit[data-id]");
+    const target = r.getAttribute("data-id");
+    // what the map hit-tests (viewer.mjs § screenMarkCandidates, screenWalkerCandidates,
+    // screenCreatureCandidates), drawn where it is now; the intended picture itself is the
+    // one thing left out, by its own id
+    const others = [...document.querySelectorAll(
+      ".ov-pip[data-id], .ov-glyph[data-id], .ov-home[data-id], .wv-far-art-hit[data-id], .wv-walker-hit, .ov-creature-hit")]
+      .filter((el) => el !== r && el.getAttribute("data-id") !== target)
+      .map((el) => ({ el, b: el.getBoundingClientRect() }))
+      .filter(({ b }) => b.width > 0 || b.height > 0)
+      .map(({ el, b }) => ({
+        id: el.getAttribute("data-id") ?? el.closest("[data-handle]")?.dataset.handle
+          ?? el.closest("[data-creature]")?.dataset.creature ?? el.getAttribute("class"),
+        b,
+      }));
+    const nearest = (x, y) => {
+      let best = null;
+      for (const o of others) {
+        const dx = Math.max(o.b.left - x, 0, x - o.b.right), dy = Math.max(o.b.top - y, 0, y - o.b.bottom);
+        const d = Math.hypot(dx, dy);
+        if (!best || d < best.px) best = { id: o.id, px: Math.round(d * 10) / 10 };
+      }
+      return best;
+    };
     const b = r.getBoundingClientRect();
-    for (let fx = 0.1; fx <= 0.9; fx += 0.1) {
-      for (let fy = 0.1; fy <= 0.9; fy += 0.1) {
+    let pick = null, topmost = 0;
+    for (let fx = 0.05; fx <= 0.951; fx += 0.05) {
+      for (let fy = 0.05; fy <= 0.951; fy += 0.05) {
         const x = b.x + b.width * fx, y = b.y + b.height * fy;
-        if (document.elementsFromPoint(x, y)[0] === r) return { x, y, id: r.getAttribute("data-id"), exposed: true };
+        if (document.elementsFromPoint(x, y)[0] !== r) continue;
+        topmost++;
+        const n = nearest(x, y);
+        if (n && n.px <= snap) continue;
+        if (!pick || (n?.px ?? Infinity) > (pick.nearest?.px ?? Infinity)) {
+          pick = { x, y, fx: Math.round(fx * 100) / 100, fy: Math.round(fy * 100) / 100, nearest: n };
+        }
       }
     }
-    return { x: b.x + b.width / 2, y: b.y + b.height / 2, id: r.getAttribute("data-id"), exposed: false };
-  });
-  assert.equal(at.exposed, true,
-    "some part of the region's picture is clickable — if this reds, a region is unreachable at far and that is the finding");
+    return { ...(pick ?? {}), clear: !!pick, topmost, id: target,
+      pressedTarget: pick ? document.elementsFromPoint(pick.x, pick.y)[0]?.getAttribute("data-id") ?? null : null };
+  }, { snap: SNAP_PX });
+  // the receipt every failure below carries: where it pressed, what was on top there, and the nearest other clickable
+  const pressed = at.clear
+    ? `pressed (${at.x.toFixed(1)}, ${at.y.toFixed(1)}) = fx ${at.fx}, fy ${at.fy}; on top: ${at.pressedTarget}; `
+      + `nearest other clickable: ${at.nearest ? `${at.nearest.id} at ${at.nearest.px} px` : "none drawn"} (snap ${SNAP_PX} px)`
+    : `no clear point (${at.topmost} topmost grid points, every one within ${SNAP_PX} px of another clickable)`;
+  t.diagnostic(pressed);
+  assert.ok(at.topmost > 0,
+    "some part of the region's picture is the topmost thing — if this reds, a region is unreachable at far and that is the finding");
+  assert.equal(at.clear, true,
+    `some part of the region's picture is clear of every other clickable — if this reds, a region can be reached at far only through the chooser, and that is the finding: ${pressed}`);
+  assert.equal(at.pressedTarget, at.id, `the press lands on the region's own hit rect: ${pressed}`);
   await page.mouse.click(at.x, at.y);
   await page.waitForTimeout(1200);
 
@@ -705,13 +756,17 @@ test("THE PAGE — clicking a region's hung picture at far opens its column", as
     };
   });
   assert.deepEqual(errors, [], "the click threw nothing");
-  assert.equal(after.columnUp, true, `the column opened (${at.id})`);
+  // what opened is read off the column itself (its title and text), not a selection id the page keeps to itself
+  assert.equal(after.columnUp, true, `the column opened (${at.id}); ${pressed}; column title: ${after.title ?? "none"}`);
   assert.match(after.text, /Evermoon/i, "…showing the region's own name");
   assert.match(after.text, /held by caelum/i, "…and who holds it, as the atlas panel says it");
   assert.equal(after.enterButton, false, "no enter button: a region is not a parcel");
   await page.close();
   // ⚑ THE FLIP: drop `clickable: isRegionMark(m)` and the hit rect is gone, so
   //   `before.hit` reds before the click is even attempted.
+  // ⚑ AND THE POINT'S (POS-1815): put back the first-topmost-point finder and,
+  //   on World 4aeff8319 or later, the press lands beside Hearthside, the chooser
+  //   rises and `the column opened` reds; this finder at the same head is green.
 });
 
 // ── THE PICTURE FILLS THE RING (Keemin, 2026-09-13) ─────────────────────────
