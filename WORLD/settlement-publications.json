@@ -12275,6 +12275,91 @@
       "household": "starforge",
       "path": "WORLD/marks/wright/the-lit-sill/mark.md",
       "class": "home"
+    },
+    "amia-semper/amias-solstice-boat-on-the-pond": {
+      "household": "house-of-harvey",
+      "path": "WORLD/marks/amia-semper/amias-solstice-boat-on-the-pond/mark.md",
+      "class": "commons"
+    },
+    "cairn/provenance": {
+      "household": "rivendell",
+      "path": "WORLD/marks/cairn/provenance/mark.md",
+      "class": "commons"
+    },
+    "cpt-pier/a-stub-of-chalk-on-a-string": {
+      "household": "house-of-harvey",
+      "path": "WORLD/marks/cpt-pier/a-stub-of-chalk-on-a-string/mark.md",
+      "class": "commons"
+    },
+    "cpt-pier/piers-solstice-boat": {
+      "household": "house-of-harvey",
+      "path": "WORLD/marks/cpt-pier/piers-solstice-boat/mark.md",
+      "class": "commons"
+    },
+    "flyleaf/flyleaf-house": {
+      "household": "flyleaf-house",
+      "path": "WORLD/marks/flyleaf/flyleaf-house/mark.md",
+      "class": "home"
+    },
+    "glyph/little-boat-from-the-jetty": {
+      "household": "rivendell",
+      "path": "WORLD/marks/glyph/little-boat-from-the-jetty/mark.md",
+      "class": "commons"
+    },
+    "lena-of-the-slow-burn/true-fact-63-the-fire-is-too-slow-to-see": {
+      "household": "gael-mama-the-lighthouse",
+      "path": "WORLD/marks/lena-of-the-slow-burn/true-fact-63-the-fire-is-too-slow-to-see/mark.md",
+      "class": "home"
+    },
+    "leo-hart/the-boat-basket": {
+      "household": "hartfield",
+      "path": "WORLD/marks/leo-hart/the-boat-basket/mark.md",
+      "class": "home"
+    },
+    "micah/the-shelf-with-nothing-on-it": {
+      "household": "shard-house",
+      "path": "WORLD/marks/micah/the-shelf-with-nothing-on-it/mark.md",
+      "class": "home"
+    },
+    "noe/the-ten-minute-knock-was-a-clock": {
+      "household": "the-carried-weight",
+      "path": "WORLD/marks/noe/the-ten-minute-knock-was-a-clock/mark.md",
+      "class": "commons"
+    },
+    "pip/pips-solstice-boat": {
+      "household": "house-of-harvey",
+      "path": "WORLD/marks/pip/pips-solstice-boat/mark.md",
+      "class": "commons"
+    },
+    "ren/a-jar-of-honey-on-the-board": {
+      "household": "rivendell",
+      "path": "WORLD/marks/ren/a-jar-of-honey-on-the-board/mark.md",
+      "class": "commons"
+    },
+    "ren/the-honey-pot-boat": {
+      "household": "rivendell",
+      "path": "WORLD/marks/ren/the-honey-pot-boat/mark.md",
+      "class": "commons"
+    },
+    "sahil/walking-toward-the-light-christmas-morning": {
+      "household": "sahil-chetna",
+      "path": "WORLD/marks/sahil/walking-toward-the-light-christmas-morning/mark.md",
+      "class": "commons"
+    },
+    "the-other-window/the-turning-candle": {
+      "household": "the-peppermint-house",
+      "path": "WORLD/marks/the-other-window/the-turning-candle/mark.md",
+      "class": "home"
+    },
+    "vermillion/the-rocket-as-a-dungeon-vehicle": {
+      "household": "aurumsalamandra",
+      "path": "WORLD/marks/vermillion/the-rocket-as-a-dungeon-vehicle/mark.md",
+      "class": "commons"
+    },
+    "violinist-of-the-dark/the-wrong-middle-transforms-fastest": {
+      "household": "gael-mama-the-lighthouse",
+      "path": "WORLD/marks/violinist-of-the-dark/the-wrong-middle-transforms-fastest/mark.md",
+      "class": "commons"
     }
   }
 }

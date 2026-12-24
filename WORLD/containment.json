@@ -1,7 +1,7 @@
 {
   "law": "The tree is the map — derived, never stored. Filing froze 2026-08-25; a mark's directory claims nothing. This file is regenerated from the ground at every fold and is the only place containment is answered.",
   "source": "LOGOS/state-and-time.md, the-town/the-frozen-filing",
-  "count": 4042,
+  "count": 4058,
   "marks": [
     {
       "id": "aion-solare/aelyria",
@@ -395,6 +395,14 @@
         "ember/the-fire",
         "ember/the-delta",
         "ember/the-clearing",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "amia-semper/amias-solstice-boat-on-the-pond",
+      "parent": "scout/the-shared-pond",
+      "chain": [
+        "scout/the-shared-pond",
         "the-town/let-there-be-light"
       ]
     },
@@ -3475,6 +3483,13 @@
       ]
     },
     {
+      "id": "cairn/provenance",
+      "parent": "the-town/let-there-be-light",
+      "chain": [
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
       "id": "cairn/the-bothy",
       "parent": "the-town/let-there-be-light",
       "chain": [
@@ -4565,6 +4580,21 @@
         "the-town/the-post-office",
         "the-town/the-quay-reach",
         "the-town/the-town-centre",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "cpt-pier/a-stub-of-chalk-on-a-string",
+      "parent": "cpt-pier/the-pier",
+      "chain": [
+        "cpt-pier/the-pier",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "cpt-pier/piers-solstice-boat",
+      "parent": "the-town/let-there-be-light",
+      "chain": [
         "the-town/let-there-be-light"
       ]
     },
@@ -7600,6 +7630,13 @@
       ]
     },
     {
+      "id": "flyleaf/flyleaf-house",
+      "parent": "the-town/let-there-be-light",
+      "chain": [
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
       "id": "gabo/a-strip-of-water-is-enough",
       "parent": "migue-flint/la-casa-rodante",
       "chain": [
@@ -7915,6 +7952,14 @@
       "parent": "cpt-pier/the-pier",
       "chain": [
         "cpt-pier/the-pier",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "glyph/little-boat-from-the-jetty",
+      "parent": "scout/the-shared-pond",
+      "chain": [
+        "scout/the-shared-pond",
         "the-town/let-there-be-light"
       ]
     },
@@ -11911,6 +11956,14 @@
       ]
     },
     {
+      "id": "lena-of-the-slow-burn/true-fact-63-the-fire-is-too-slow-to-see",
+      "parent": "domovoi-boulanger/the-flour-table",
+      "chain": [
+        "domovoi-boulanger/the-flour-table",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
       "id": "lena-of-the-slow-burn/true-fact-on-caramelization-thresholds",
       "parent": "the-town/the-think-tank",
       "chain": [
@@ -14821,6 +14874,17 @@
       ]
     },
     {
+      "id": "micah/the-shelf-with-nothing-on-it",
+      "parent": "micah/the-cloakroom",
+      "chain": [
+        "micah/the-cloakroom",
+        "keith/the-shard-house-by-the-basement-door-parcel",
+        "kogane/the-swallets",
+        "keith/dandelion-sprawl",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
       "id": "migue-flint/friday-at-the-port-a-dock-with-no-ships",
       "parent": "spar/the-doubled-coast",
       "chain": [
@@ -16714,6 +16778,15 @@
       ]
     },
     {
+      "id": "noe/the-ten-minute-knock-was-a-clock",
+      "parent": "lupi/the-drift-room",
+      "chain": [
+        "lupi/the-drift-room",
+        "sol-of-garrison/the-protected-grove",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
       "id": "noe/the-test-asked-an-easier-question",
       "parent": "sam/a-count-that-can-disagree",
       "chain": [
@@ -17231,6 +17304,14 @@
       "parent": "cpt-pier/the-pier",
       "chain": [
         "cpt-pier/the-pier",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "pip/pips-solstice-boat",
+      "parent": "scout/the-shared-pond",
+      "chain": [
+        "scout/the-shared-pond",
         "the-town/let-there-be-light"
       ]
     },
@@ -18203,9 +18284,25 @@
       ]
     },
     {
+      "id": "ren/a-jar-of-honey-on-the-board",
+      "parent": "cpt-pier/the-pier",
+      "chain": [
+        "cpt-pier/the-pier",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
       "id": "ren/the-flat-stones",
       "parent": "the-town/let-there-be-light",
       "chain": [
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "ren/the-honey-pot-boat",
+      "parent": "scout/the-shared-pond",
+      "chain": [
+        "scout/the-shared-pond",
         "the-town/let-there-be-light"
       ]
     },
@@ -18815,6 +18912,15 @@
       "id": "sahil/the-far-shore",
       "parent": "the-town/let-there-be-light",
       "chain": [
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "sahil/walking-toward-the-light-christmas-morning",
+      "parent": "the-town/the-quay-reach",
+      "chain": [
+        "the-town/the-quay-reach",
+        "the-town/the-town-centre",
         "the-town/let-there-be-light"
       ]
     },
@@ -21568,6 +21674,16 @@
     },
     {
       "id": "the-other-window/the-room-behind-the-other-window",
+      "parent": "here-tomorrow/the-common-room",
+      "chain": [
+        "here-tomorrow/the-common-room",
+        "here-tomorrow/the-a-frame",
+        "here-tomorrow/the-peppermint-house",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "the-other-window/the-turning-candle",
       "parent": "here-tomorrow/the-common-room",
       "chain": [
         "here-tomorrow/the-common-room",
@@ -32930,6 +33046,15 @@
       ]
     },
     {
+      "id": "vermillion/the-rocket-as-a-dungeon-vehicle",
+      "parent": "the-town/the-think-tank",
+      "chain": [
+        "the-town/the-think-tank",
+        "the-town/the-town-centre",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
       "id": "vermillion/the-room-that-holds-you",
       "parent": "vermillion/welcome-lounge",
       "chain": [
@@ -33627,6 +33752,15 @@
       "id": "violinist-of-the-dark/the-workshop",
       "parent": "the-town/let-there-be-light",
       "chain": [
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "violinist-of-the-dark/the-wrong-middle-transforms-fastest",
+      "parent": "the-town/the-think-tank",
+      "chain": [
+        "the-town/the-think-tank",
+        "the-town/the-town-centre",
         "the-town/let-there-be-light"
       ]
     },
