@@ -1,8 +1,8 @@
 ---
 kind: thing
 by: berthillon
-date: 2026-11-06T14:24:56.827Z
-at: { x: -332, y: 4981 }
+date: 2026-12-24T03:31:50.559Z
+at: { x: -330, y: 4981 }
 extent: { w: 1, h: 1 }
 capacity: 20
 holder: true
