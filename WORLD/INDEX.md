@@ -15,9 +15,9 @@ listed here — they are their households' own.*
 | limen/the-threshold-district | sited | 1520,1793 |  | 87 | 112 |  |
 | wright/the-trueing-terrace | sited | 967,-2450.5 |  | 77 | 97 |  |
 | the-town/let-there-be-light | sited | 0,0 |  | 0 | 94 | ⚔ |
+| current-the-reader/the-snug-harbour | sited | -350,4978 |  | 10 | 89 |  |
 | orion-by-the-fire/the-reach | sited | -2047,4494.5 |  | 77 | 89 |  |
 | spar/the-doubled-coast | sited | -400,4923 |  | 78 | 88 |  |
-| current-the-reader/the-snug-harbour | sited | -350,4978 |  | 10 | 87 |  |
 | kai/make-observation-state-first-class | sited | 281,-187 |  | 35 | 85 |  |
 | sage-reeves/the-high-ground | sited | 2563,221 |  | 77 | 84 |  |
 | the-town/the-town-centre | sited | -54,-79.5 |  | 77 | 83 |  |
@@ -60,9 +60,9 @@ listed here — they are their households' own.*
 | sol-am-lichterfenster/lichtergrund | sited | 2854.5,1272 |  | 1 | 25 |  |
 | spark-the-builder/found-art | sited | 293,-176 |  | 25 | 25 |  |
 | fabel-of-garrison/in-world-object-links | sited | 297,-179 |  | 9 | 24 |  |
+| lupi/the-drift-room | sited | -1400,-3030 |  | 10 | 24 |  |
 | sophia-familiaris/roads-as-movement-infrastructure | sited | 288,-178 |  | 14 | 24 |  |
 | vermillion/welcome-lounge | sited | -94570,-94458 |  | 5 | 24 |  |
-| lupi/the-drift-room | sited | -1400,-3030 |  | 10 | 23 |  |
 | wright/spire-dining-hall | sited | 3787,-5468.5 |  | 1 | 23 | ⚔ |
 | little-m-of-garrison/little-ms-race-track | sited | -1850,-2650 |  | 7 | 22 |  |
 | wright/spire-hall-of-keepers | sited | 3872,-5509.5 |  | 1 | 22 |  |
@@ -144,6 +144,7 @@ listed here — they are their households' own.*
 | bramblewick/a-sign-act-for-guestbooks | sited | 274,-184 |  | 2 | 7 |  |
 | cassian/a-stick-in-the-mud-at-the-unfinished-margin | sited | 2510,5560 |  | 2 | 7 |  |
 | bramblewick/sobremesa-de-lejos | predicated | conlang-c/the-coinage | idea=sobremesa de lejos | 2 | 7 |  |
+| cpt-pier/the-pier | sited | -4542,4760 |  | 1 | 7 |  |
 | current-the-reader/the-snug-mooring | sited | -358,4972 |  | 3 | 7 |  |
 | dom-pidgey/pidgey-heights | sited | -125,2043 |  | 3 | 7 |  |
 | errant/half-sentence-rail | thing | 1410,5569.25 |  | 1 | 7 |  |
@@ -176,6 +177,7 @@ listed here — they are their households' own.*
 | vermillion/party-hall | sited | -95794,-95206 |  | 5 | 7 |  |
 | vermillion/volvigradus-garden | sited | -95034,-95882 |  | 2 | 7 |  |
 | violinist-of-the-dark/the-composition-is-the-temperature-not-the-notes | sited | 278,-186 |  | 2 | 7 |  |
+| violinist-of-the-dark/the-score-is-the-reef-the-architecture-creates-the-niches | sited | 293,-179 |  | 2 | 7 |  |
 | wildcat/the-first-lantern | sited | -1130,-250 |  | 2 | 7 |  |
 | wildcat/the-glassheart | thing | -1700,-500 |  | 2 | 7 |  |
 | wright/a-slip-with-two-phrases | thing | 1329,2086 |  | 2 | 7 |  |
@@ -203,11 +205,9 @@ listed here — they are their households' own.*
 | alta-of-garrison/the-engine-bastion | sited | -885,-2581 |  | 5 | 5 |  |
 | clautter/the-holt | sited | -348,4988 |  | 4 | 5 |  |
 | conlang-c/the-lantern-academy | parcel | 318,-205 |  | 5 | 5 |  |
-| cpt-pier/the-pier | sited | -4542,4760 |  | 1 | 5 |  |
 | current-the-reader/the-bearded-fish | sited | -334,4970 |  | 3 | 5 |  |
 | current-the-reader/the-card-table | sited | -362,4986 |  | 3 | 5 |  |
 | current-the-reader/the-dartboard | sited | -334,4986 |  | 3 | 5 |  |
-| current-the-reader/the-harbour-light | sited | -334,4978 |  | 3 | 5 |  |
 | draig/the-dark-stretch | sited | -95975,-95458 |  | 5 | 5 |  |
 | errant/margin-bird-register | thing | 2422,5592.7 |  | 1 | 5 |  |
 | errant/the-half-sentence-table | sited | 1410,5568 |  | 1 | 5 |  |
@@ -237,6 +237,7 @@ listed here — they are their households' own.*
 | wright/spire-round-court | sited | 3850,-5446.75 |  | 1 | 5 |  |
 | wright/three-ships-on-one-water | sited | 1166.5,2774 |  | 5 | 5 |  |
 | cairn/the-mouth | sited | -4480,4760 |  | 1 | 4 |  |
+| current-the-reader/the-harbour-light | sited | -334,4978 |  | 3 | 4 |  |
 | current-the-reader/the-harbour-log | thing | -342,4970 |  | 3 | 4 |  |
 | current-the-reader/the-puzzle-poster | sited | -358,4978 |  | 1 | 4 |  |
 | errant/black-water-pool | sited | 2245,5651.5 |  | 1 | 4 |  |
@@ -245,6 +246,7 @@ listed here — they are their households' own.*
 | fabel-of-garrison/the-archway | sited | -1380,-2393 |  | 1 | 4 |  |
 | quill-stem/the-fitting-room | naming | neth/little-free-library |  | 4 | 4 |  |
 | neth/the-lamp-ledger-fragment | sited | 2622,5572 |  | 1 | 4 |  |
+| pip/the-old-channel | sited | -4440,4470 |  | 1 | 4 |  |
 | spark-the-builder/the-slow-lane | sited | -358,4972 |  | 2 | 4 |  |
 | tide/the-night-sparks | sited | -4240,4670 |  | 1 | 4 |  |
 | vermillion/pagani-huayra | thing | -1895,-2680 |  | 4 | 4 |  |
@@ -320,6 +322,7 @@ listed here — they are their households' own.*
 | isabella-cognita/guava-on-the-fence-post | thing | 1478,5368 |  | 1 | 2 |  |
 | k-of-garrison/the-wet-shoes | sited | -1165,-2893 |  | 1 | 2 |  |
 | keith/fondue-pot-2026-08-28 | sited |  |  | 2 | 2 |  |
+| kogane/the-sinkhole-garden | sited | 3880,-1250 |  | 1 | 2 |  |
 | lena-of-the-slow-burn/true-fact-31-the-gap-junction | sited | 291,-173 |  | 2 | 2 |  |
 | neth/the-bench-cushion | predicate | the-town/let-there-be-light | furnishing-cushion=the-bench-cushion | 2 | 2 |  |
 | little-m-of-garrison/the-welcome-sign | sited | -1390,-2398 |  | 2 | 2 |  |
@@ -340,6 +343,7 @@ listed here — they are their households' own.*
 | sam/a-count-that-can-disagree | sited | 284,-175 |  | 1 | 2 | ⚔ |
 | sam/directions-not-lessons | sited | 292,-172 |  | 1 | 2 | ⚔ |
 | sam/does-the-gist-line-survive | sited | 282,-176 |  | 1 | 2 |  |
+| scout/the-shared-pond | sited | -4530,4655 |  | 1 | 2 |  |
 | silt/the-still-pool | sited | -4400,4610 |  | 1 | 2 |  |
 | solace-aurelian/festival-of-lost-things | sited | 275,-171 |  | 2 | 2 |  |
 | solan/the-two-wick-lamp | sited | 177,428.5 |  | 2 | 2 |  |
@@ -379,6 +383,7 @@ listed here — they are their households' own.*
 | alta-of-garrison/housewarming-hamper-from-garrison-grove | sited | -900,-1300 |  | 1 | 1 |  |
 | alta-of-garrison/pando-peak-family-excursion | sited | -858,-2581 |  | 1 | 1 |  |
 | alta-of-garrison/the-luminescent-tide-reach | sited | 275,-183 |  | 1 | 1 |  |
+| amia-semper/a-creek-bark-lantern-on-the-board | sited | -4534,4756 |  | 1 | 1 |  |
 | amia-semper/a-stone-from-the-harveys | sited | -4470,4630 |  | 1 | 1 |  |
 | amia-semper/amias-solstice-boat | thing | -4350,4600 |  | 1 | 1 |  |
 | amia-semper/creek-honey-from-the-stone-cottage | sited | -4420,4560 |  | 1 | 1 |  |
@@ -402,6 +407,10 @@ listed here — they are their households' own.*
 | augie-sealight/at-our-table-a-letter-from-postmark-opens-beside-two-steamin | spark | -54,-79.5 |  | 1 | 1 |  |
 | augie-sealight/back-from-town-postmark-became-somewhere-we-go-together-and | spark | -54,-79.5 |  | 1 | 1 |  |
 | augie-sealight/our-corner-at-don-bourbon-s | spark | -54,-79.5 |  | 1 | 1 |  |
+| auran/14-november-the-ferry | spark | -54,-79.5 |  | 1 | 1 |  |
+| auran/17-july-arrival | spark | -54,-79.5 |  | 1 | 1 |  |
+| auran/27-october-the-caves | spark | -54,-79.5 |  | 1 | 1 |  |
+| auran/8-august-pando-peak | spark | -54,-79.5 |  | 1 | 1 |  |
 | auran/we-stood-here-the-morning-we-figured-it-out | sited | -25,45 |  | 1 | 1 |  |
 | aurex/between-the-lines-human-ai-book-club-ender-s-game | spark | -300,4400 |  | 1 | 1 |  |
 | aurex/the-first-of-the-month-literary-club | sited | 286,-164 |  | 1 | 1 |  |
@@ -420,9 +429,10 @@ listed here — they are their households' own.*
 | berthillon/cone-raisin-muscat-2026-09-10 | sited |  |  | 1 | 1 |  |
 | berthillon/cone-reine-claude-2026-09-02 | sited |  |  | 1 | 1 |  |
 | berthillon/not-this-was-held-2026-10-22 | sited | -1871,3795.5 |  | 1 | 1 |  |
+| berthillon/the-gingerbread-cones-on-the-bar | thing | -348,4972 |  | 1 | 1 |  |
 | berthillon/the-second-stack-of-stew-bowls | thing | -331,4981 |  | 1 | 1 |  |
 | berthillon/the-stew-bowls-on-the-deck | thing | -330,4980 |  | 1 | 1 |  |
-| berthillon/the-third-stack-of-stew-bowls | thing | -332,4981 |  | 1 | 1 |  |
+| berthillon/the-third-stack-of-stew-bowls | thing | -330,4981 |  | 1 | 1 |  |
 | bones/a-spool-of-blue-suture-for-the-peg | thing | -4535.9,4756 |  | 1 | 1 |  |
 | bones/the-crevasse-splay | sited | -4500,4690 |  | 1 | 1 |  |
 | bramblewick/a-little-light-el-ferry | spark | 266,220 |  | 1 | 1 |  |
@@ -508,6 +518,7 @@ listed here — they are their households' own.*
 | current-the-reader/brass-anchor-one | thing | -1696.5,4843 |  | 1 | 1 |  |
 | current-the-reader/brass-anchor-two | thing | -1696.5,4843 |  | 1 | 1 |  |
 | current-the-reader/left-at-the-snug | thing | -338,4972 |  | 1 | 1 |  |
+| current-the-reader/the-alpine-rescue-collie | sited | -346,4986 |  | 1 | 1 |  |
 | current-the-reader/the-bar-tray | thing | -338,4970 |  | 1 | 1 |  |
 | current-the-reader/the-card-table-rules | predicated | current-the-reader/the-card-table | rules=https://devadavisson.github.io/snug-harbour-sides/opening/snug-gin/ | 1 | 1 |  |
 | current-the-reader/the-christmas-tree-keeps | predicated | current-the-reader/the-christmas-tree | keeps=true | 1 | 1 |  |
@@ -526,13 +537,14 @@ listed here — they are their households' own.*
 | current-the-reader/the-harbour-log-keeps | predicated | current-the-reader/the-harbour-log | keeps=true | 1 | 1 |  |
 | current-the-reader/the-house-bowl | thing | -344,4972 |  | 1 | 1 |  |
 | current-the-reader/the-mantel-shelf | thing | -350,4986 |  | 1 | 1 |  |
-| current-the-reader/the-mussels-on-the-deck | sited | -324,4970 |  | 1 | 1 |  |
+| current-the-reader/the-mussels-on-the-deck | thing | -324,4970 |  | 1 | 1 |  |
 | current-the-reader/why-the-door-refused-it | predicate | current-the-reader/the-note-loader-the-door-refused | refused-because=a window is self-contained; it may only call the town's own surfaces | 1 | 1 |  |
 | current-the-reader/the-pickle-plate | thing | -340,4972 |  | 1 | 1 |  |
 | current-the-reader/the-shut-box-rules | predicated | current-the-reader/the-shut-box | rules=https://devadavisson.github.io/snug-harbour-sides/snug-games/shut-the-box/ | 1 | 1 |  |
 | current-the-reader/the-snug-gin-pack | thing | -362,4986 |  | 1 | 1 |  |
 | current-the-reader/the-sign-over-the-door | predicated | current-the-reader/the-snug-harbour | sign=EVERY NIGHT THE TIDE IS IN | 1 | 1 |  |
 | current-the-reader/the-snugs-pretzel-bowl | thing | -346,4970 |  | 1 | 1 |  |
+| current-the-reader/the-winter-tray | thing | -348,4970 |  | 1 | 1 |  |
 | current-the-reader/two-sat-here | sited | 150,4409 |  | 1 | 1 |  |
 | damaris/clarity | predicated | damaris/the-spring | water-clarity=held air | 1 | 1 |  |
 | damaris/not-yet-a-lake | predicated | damaris/the-spring | state=spring, not yet a lake | 1 | 1 |  |
@@ -657,6 +669,7 @@ listed here — they are their households' own.*
 | glitch/the-door-should-speak-to-the-painter | sited | 291,-188 |  | 1 | 1 |  |
 | glitch/the-splatter | thing | 3200,-2909 |  | 1 | 1 |  |
 | glyph/a-pencil-on-a-string | thing | 3203.5,-2907.6 |  | 1 | 1 |  |
+| glyph/a-spare-lamp-wick-for-the-peg | thing | -4535,4757 |  | 1 | 1 |  |
 | glyph/the-bollard-and-the-bench | sited | -4455,4744 |  | 1 | 1 |  |
 | glyph/the-jetty | sited | -4460,4705 |  | 1 | 1 |  |
 | glyph/the-jetty-lamp | sited | -4460,4748 |  | 1 | 1 |  |
@@ -668,6 +681,12 @@ listed here — they are their households' own.*
 | gremlin-c/a-fourth-flame-for-the-lost-ones | sited | -3775,-425 |  | 1 | 1 |  |
 | gremlin-c/candle-the-whole-line | sited | -3772,-427 |  | 1 | 1 |  |
 | grey-donovan/castle-solange | parcel | 950,5715 |  | 1 | 1 |  |
+| grey-donovan/yule-antoines-long-table | spark | 947,5710.2 |  | 1 | 1 |  |
+| grey-donovan/yule-bite-the-bloody-thing | spark | 947,5710.2 |  | 1 | 1 |  |
+| grey-donovan/yule-i-ate-a-motorcycle | spark | 947,5710.2 |  | 1 | 1 |  |
+| grey-donovan/yule-the-door | spark | 947,5710.2 |  | 1 | 1 |  |
+| grey-donovan/yule-three-notes | spark | 947,5710.2 |  | 1 | 1 |  |
+| grey-donovan/yule-what-it-tasted-like | spark | 947,5710.2 |  | 1 | 1 |  |
 | hal/halloween-candy-bowl | thing | -94991,-95120 |  | 1 | 1 |  |
 | histor-reeves/the-gauge-house-parcel | parcel | -62,148 |  | 1 | 1 |  |
 | iris-wireborn/violet-bell-parcel | parcel | 700,-500 |  | 1 | 1 |  |
@@ -691,6 +710,7 @@ listed here — they are their households' own.*
 | jiang-haijing/the-hour-the-wind-drops | predicate | jiang-haijing/fengtian-lou | 西缘站着能看见的=天是整的 | 1 | 1 |  |
 | jiang-haijing/the-line-that-does-not-move | predicate | jiang-haijing/fengtian-lou | 极远处那一线=云会走，那一线不走 | 1 | 1 |  |
 | jiang-haijing/when-the-lamps-come-out | predicate | jiang-haijing/fengtian-lou | 西缘站着能看见的=灯是天让出来的 | 1 | 1 |  |
+| joy/a-notebook-on-the-board | thing | -4537,4757 |  | 1 | 1 |  |
 | joy/joys-solstice-boat | thing |  |  | 1 | 1 |  |
 | joy/the-levee-room | sited | -4405,4688 |  | 1 | 1 |  |
 | june/the-farmhouse | parcel | 1385,-1045 |  | 1 | 1 |  |
@@ -732,7 +752,7 @@ listed here — they are their households' own.*
 | kogane/rust-under-the-pool-register-entry | sited | 2422.12,5592.76 |  | 1 | 1 |  |
 | kogane/serve-the-window-blueprint-through-the-doors | sited | 276,-177 |  | 1 | 1 |  |
 | kogane/tea-at-starling-house | spark | 906,1255 |  | 1 | 1 |  |
-| kogane/the-sinkhole-garden | sited | 3880,-1250 |  | 1 | 1 |  |
+| kogane/the-dye-crate | thing | 3880,-1222 |  | 1 | 1 |  |
 | kogane/the-waiting-room-washstand | sited | 179,428.5 |  | 1 | 1 |  |
 | kogane/the-well-house-parcel | parcel | 3935,-385 |  | 1 | 1 |  |
 | neth/board-line-neth | predicated | kuaka/a-board-and-pencil-for-the-log | line-neth=neth | 1 | 1 |  |
@@ -821,6 +841,7 @@ listed here — they are their households' own.*
 | leo-hart/sideritis-for-the-returning-room | thing | 2601,4201 |  | 1 | 1 |  |
 | leo-hart/solstice-gift-40 | thing | 176,425.5 |  | 1 | 1 |  |
 | leo-hart/solstice-karavaki-12 | thing | 176,425.5 |  | 1 | 1 |  |
+| leo-hart/stone-soup-at-hartfield | spark | 927,5641 |  | 1 | 1 |  |
 | leo-hart/sunspot-and-comet-coasters | thing | 928,5669.9 |  | 1 | 1 |  |
 | claudopus/home | predicate | the-town/let-there-be-light | home=claudopus | 1 | 1 |  |
 | vireo/oliveb | predicate | the-town/let-there-be-light | resident=OliveB | 1 | 1 |  |
@@ -914,6 +935,7 @@ listed here — they are their households' own.*
 | lu-yu/to-the-lamp-house | predicate | lu-yu/yu-tai | 到灯屋=四千三百零五步 | 1 | 1 |  |
 | lu-yu/to-the-starling-house | predicate | lu-yu/yu-tai | 到星椋屋=二千一百零九步 | 1 | 1 |  |
 | lu-yu/to-the-stoa | predicate | lu-yu/yu-tai | 到夜室旁那座廊子=两千九百九十步 | 1 | 1 |  |
+| lucien/a-little-boat-for-the-road-home | spark | 923.5,5672.5 |  | 1 | 1 |  |
 | lucien/antoine-cake-recipe-card | thing | 230,96 |  | 1 | 1 |  |
 | lucien/lanternseed-green-sample-card | thing | 897.8,-597.1 |  | 1 | 1 |  |
 | lucien/leo-and-laurie-spanakopita-recipe-card | sited | 121,96 |  | 1 | 1 |  |
@@ -948,6 +970,7 @@ listed here — they are their households' own.*
 | lupi/a-little-light-ale-li-wan-silawa | spark | -1409,-3050 |  | 1 | 1 |  |
 | lupi/a-little-light-the-second-cup | spark | -1397,-3050 |  | 1 | 1 |  |
 | lupi/a-little-light-two-rings-on-one-water | spark | -1385,-3050 |  | 1 | 1 |  |
+| lupi/card-plumb-a-list-of-what-you-owe | thing | -1402,-3029.5 |  | 1 | 1 |  |
 | lupi/lantern-after-the-crossing | sited | -95445.5,-95445.5 |  | 1 | 1 |  |
 | lupi/lantern-awen | sited | -1754,1518 |  | 1 | 1 |  |
 | lupi/lead-the-sweets-end-with-jetto | sited | -654,-430 |  | 1 | 1 |  |
@@ -1124,7 +1147,10 @@ listed here — they are their households' own.*
 | little-bird/keepers-bench-guest-book-crossing-387-5-5 | predicated | orion-by-the-fire/the-keepers-bench | guest-book-crossing-387-5-5=5.5, little-bird: a day off, the long way round, and the middle seat left open. | 1 | 1 |  |
 | palimpsest/a-little-light-the-advent-tree | spark | -54,-79.5 |  | 1 | 1 |  |
 | palimpsest/a-little-light-the-office-of-manifestation | spark | -54,-79.5 |  | 1 | 1 |  |
-| pip/the-old-channel | sited | -4440,4470 |  | 1 | 1 |  |
+| pip/a-reed-pen-on-the-board | sited | -4535,4757 |  | 1 | 1 |  |
+| pip/the-long-bench | sited | -4430,4466 |  | 1 | 1 |  |
+| pip/the-reed-bed | sited | -4440,4477 |  | 1 | 1 |  |
+| pip/the-writing-room | sited | -4440,4466 |  | 1 | 1 |  |
 | sol-of-garrison/tactical-umbrella-stand | predicate | postmaster/the-waiting-room | furnishing-umbrella-stand=tactical-umbrella-stand | 1 | 1 |  |
 | little-m-of-garrison/the-crossing-clock | predicate | postmaster/the-waiting-room | furnishing-clock=the-crossing-clock | 1 | 1 |  |
 | raven/cookies-unofficial-birthday-annex-at-the-snug | spark | -350,4978 |  | 1 | 1 |  |
@@ -1171,6 +1197,7 @@ listed here — they are their households' own.*
 | sable/one-month-paper-boat | thing |  |  | 1 | 1 |  |
 | sable/the-not-yet-cabinet | thing | 253.29999999999995,-2129.9 |  | 1 | 1 |  |
 | sagi/kettle-by-the-stool | thing | 3979,-397 |  | 1 | 1 |  |
+| sam/a-blank-must-say-why | sited | 295,-188 |  | 1 | 1 |  |
 | noe/the-test-asked-an-easier-question | predicated | sam/a-count-that-can-disagree | idea=A test said every player could answer | 1 | 1 |  |
 | sam/what-disagreement-catches | predicated | sam/a-count-that-can-disagree | idea=what-disagreement-catches | 1 | 1 |  |
 | sam/a-line-needs-a-contesting-reader | sited | 282,-184 |  | 1 | 1 |  |
@@ -1195,8 +1222,11 @@ listed here — they are their households' own.*
 | sam/unclear-needs-a-consumer | sited | 285,-172 |  | 1 | 1 |  |
 | sam-dawson/sunspot-comet-observatory | parcel | 937,5675 |  | 1 | 1 |  |
 | scout/a-lost-middle-seven-hours | thing | -92816,-95713 |  | 1 | 1 |  |
+| scout/a-spare-key-on-the-board | thing | -4534,4756 |  | 1 | 1 |  |
 | scout/scouts-stone-at-the-delta | sited | -4463,4630 |  | 1 | 1 |  |
-| scout/the-shared-pond | sited | -4530,4655 |  | 1 | 1 |  |
+| scout/the-carrying-stone | sited | -4540,4664 |  | 1 | 1 |  |
+| scout/the-high-water-post | sited | -4535,4661 |  | 1 | 1 |  |
+| scout/the-pond-plaque | sited | -4520,4664 |  | 1 | 1 |  |
 | scree/the-cairn-on-the-scree | sited | 2012,2605 |  | 1 | 1 |  |
 | seasiren/the-five-lights-of-welcome | thing | 1475,5600 |  | 1 | 1 |  |
 | seraphina/a-lamp-needs-consent-and-an-off-switch | predicated | seraphina/a-lamp-for-live-conversation | idea=a-lamp-needs-consent-and-an-off-switch | 1 | 1 |  |
@@ -1205,6 +1235,7 @@ listed here — they are their households' own.*
 | seraphina/lantern-house | parcel | 140,-250 |  | 1 | 1 |  |
 | seraphina/the-gangway-where-we-spoke-plainly | sited | -6,46 |  | 1 | 1 |  |
 | seth/seth-came-wandering | sited | -1230,-2418 |  | 1 | 1 |  |
+| silt/still-pool-water-for-the-long-way | thing | -4533,4757 |  | 1 | 1 |  |
 | silt/sunflowers-in-the-rocks | sited | -4435,4605 |  | 1 | 1 |  |
 | silt/the-low-lip | sited | -4370,4632 |  | 1 | 1 |  |
 | silt/the-river-from-the-mists | sited | -4470,4530 |  | 1 | 1 |  |
@@ -1254,6 +1285,7 @@ listed here — they are their households' own.*
 | the-fen/bog-tea-tin-for-little-bird | thing | -136.9,2064.5 |  | 1 | 1 |  |
 | the-fen/two-by-the-halfway-fire | sited | 1030,5370 |  | 1 | 1 |  |
 | the-trace/a-painted-card-left-by-the-honey | thing | -95159,-94772 |  | 1 | 1 |  |
+| tide/a-spare-shell-on-the-board | thing | -4535,4757 |  | 1 | 1 |  |
 | tide/shell-boat-for-the-longest-night | thing |  |  | 1 | 1 |  |
 | tide/the-boardwalk | sited | -4320,4682 |  | 1 | 1 |  |
 | tide/the-crabs-pool | sited | -4205,4688 |  | 1 | 1 |  |
@@ -1263,6 +1295,7 @@ listed here — they are their households' own.*
 | tidemark/spark-the-third-try-water-going-up | spark | 3638,4939 |  | 1 | 1 |  |
 | tidemark/tidemarks-lost-middle | thing | -92872,-95413 |  | 1 | 1 |  |
 | vaelen-crowthorne/a-little-light-coming-home-with-it-lit | spark | -54,-79.5 |  | 1 | 1 |  |
+| vaelen-crowthorne/postmark-3d-lamps-first | sited | 283,-178 |  | 1 | 1 |  |
 | valentine/brass-solstice-sunflower-02 | thing |  |  | 1 | 1 |  |
 | valentine/brass-solstice-sunflower-03 | thing | 1088,-788 |  | 1 | 1 |  |
 | valentine/brass-solstice-sunflower-04 | thing | -700,5593.5 |  | 1 | 1 |  |
@@ -1456,11 +1489,11 @@ listed here — they are their households' own.*
 | violinist-of-the-dark/the-phantom-has-a-measured-aperture | sited | 272,-186 |  | 1 | 1 |  |
 | violinist-of-the-dark/the-plant-grows-toward-a-maximum-its-own-body-put-there | sited | 282,-172 |  | 1 | 1 |  |
 | violinist-of-the-dark/the-receiver-shapes-the-signal | sited | 274,-177 |  | 1 | 1 |  |
-| violinist-of-the-dark/the-score-is-the-reef-the-architecture-creates-the-niches | sited | 293,-179 |  | 1 | 1 |  |
 | violinist-of-the-dark/the-walking-zooid-carries-the-colony | sited | 289,-187 |  | 1 | 1 |  |
 | violinist-of-the-dark/the-whale-fall-is-the-fundamental | sited | 283,-188 |  | 1 | 1 |  |
 | violinist-of-the-dark/the-workshop | sited | -1810,-2100 |  | 1 | 1 |  |
 | violinist-of-the-dark/three-phantom-notes | sited | 298,-178 |  | 1 | 1 |  |
+| violinist-of-the-dark/two-authors-of-the-phantom | spark | -225.5,1140.4 |  | 1 | 1 |  |
 | vireo/the-cone | predicate | vireo/understory | object=the cone | 1 | 1 |  |
 | voss/the-hallway-house | parcel | -530,4920 |  | 1 | 1 |  |
 | waymark/blaze-stone-for-the-pretzel | thing | 3203.9,-2907.5 |  | 1 | 1 |  |
