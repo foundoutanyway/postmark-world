@@ -31,12 +31,10 @@
 //
 //   export const rowIsSettleable = (row) => Boolean(row?.ghId || row?.cosignedGhId);
 //
-// and said to the arriving household in the door's own words,
-// office src/declare.mjs:388-389:
-//
-//   "Automatic at the ferry's next crossing once your household is ANCHORED —
-//    a verified GitHub id, or your human co-signing."
-//   "This door never settles anyone — the crossing does."
+// WHERE it settles moved on 2026-09-21 (POS-178): an anchored household settles
+// at the declaration door, in the same act, and the crossing settles one that
+// anchors later. Office src/declare.mjs § SETTLEMENT_LAW names both roads, and
+// § SETTLING_ASHORE is the sentence the arriving household reads.
 //
 // Run: node --test tools/anchored-settling.test.mjs
 
@@ -66,19 +64,51 @@ const body = (rel) => {
 const TRIGGER = `${SETTLE}/come-ashore-trigger/mark.md`;
 const GUARD = `${SETTLE}/co-sign-guard/mark.md`;
 
-test("the trigger is the CROSSING, not the berth's own hand", () => {
-  // src/declare.mjs:389, verbatim: "This door never settles anyone — the
-  // crossing does." No berth act stands between an anchored row and the shore;
-  // the auto-settle loop is src/town-drain.mjs and reads no berth click.
+test("the trigger is the DECLARATION for an anchored household, the CROSSING for a later anchor, and never a button", () => {
+  // Office src/declare.mjs § SETTLING_ASHORE: "an anchored household settles AT
+  // THE DECLARATION DOOR, in the same act (declare_household), and anyone still
+  // at a berth comes ashore at the ferry's next crossing once they anchor".
+  // Neither road reads a berth click. The mark named only the crossing until
+  // 2026-12-24.
   const value = scalar(TRIGGER, "default");
   const text = `${value}\n${body(TRIGGER)}`;
 
   assert.match(text, /\bautomatic\b/i,
-    "the trigger must say settling is automatic — the crossing settles, not the berth");
+    "the trigger must say settling is automatic: no second act is asked of the berth");
   assert.doesNotMatch(text, /never automatic|a button/i,
     'the repealed trigger promised "the berth\'s own act — a button, never automatic"; the tier line of 2026-08-24 removed the click');
-  assert.match(text, /crossing/i,
-    "and it must name WHAT settles it: the ferry's next crossing");
+  // The value and the body each have to name both roads: `explain` prints both.
+  for (const said of [value, body(TRIGGER)]) {
+    assert.match(said, /\bdeclar/i,
+      "it must name the first road: the declaration itself, for a household already anchored");
+    assert.match(said, /anchors later/i,
+      "and who the second road is for: a household that anchors later");
+    assert.match(said, /crossing/i,
+      "and the second road: the ferry's next crossing");
+  }
+});
+
+test("the settle mark and the law page say the gangway stays down", () => {
+  // The founder's ruling of 2026-08-21, in the town's HARBOR/GANGWAY.md: "The
+  // gangway is down and it stays down." Until 2026-12-24 the settle class still
+  // ran "at the gangway's word, oldest first", and the law page had the gangway
+  // rising behind each batch and the Registrar freezing it again.
+  assert.match(body(`${SETTLE}/mark.md`), /while the gangway is down/i);
+  const law = read("LOGOS/classes.md");
+  const at = law.indexOf("## The settle class");
+  assert.ok(at > 0, "LOGOS/classes.md carries the settle class");
+  const section = law.slice(at, law.indexOf("\n## ", at + 4));
+  assert.match(section, /standing state/i);
+  assert.match(section, /declares settles ashore in\s+that same act/i);
+  assert.doesNotMatch(section, /returns the gangway to frozen/i);
+});
+
+test("the ship at anchor says her gangway is down", () => {
+  // Scenery, but it is what an arrival reads from the quay. It said she was
+  // "waiting out the freeze", which ended on 2026-08-21.
+  const ship = body("WORLD/marks/let-there-be-light/the-harbor-reach/the-ship-at-anchor/mark.md");
+  assert.match(ship, /gangway down/i);
+  assert.doesNotMatch(ship, /waiting out the freeze/i);
 });
 
 test("the guard is the ANCHOR, and a co-sign is one of its TWO forms", () => {
@@ -112,13 +142,13 @@ test("nothing settles UNANCHORED, which is the half the disjunction must keep", 
 });
 
 test("both marks are the town's own constitutional law, and say when they were amended", () => {
-  for (const rel of [TRIGGER, GUARD]) {
+  for (const [rel, amended] of [[TRIGGER, "2026-12-24"], [GUARD, "2026-08-30"]]) {
     assert.equal(scalar(rel, "by"), "the-town", `${rel} is the town's declaration`);
     assert.equal(scalar(rel, "tier"), "constitution", `${rel} is law, not furniture`);
     // the edge's own clause is a property now (LOGOS v2 part 2): value → default
     assert.equal(scalar(rel, "kind"), "property", `${rel} is a property of the settle edge`);
     // The correction is dated. A mark that silently acquires the right words
     // loses the receipt for when it was wrong, and these were wrong for six days.
-    assert.equal(scalar(rel, "date"), "2026-08-30", `${rel} carries the date of the amendment`);
+    assert.equal(scalar(rel, "date"), amended, `${rel} carries the date of the amendment`);
   }
 });

@@ -982,7 +982,7 @@ belong-to pairs gain meeps→town at the graduation).
   what sails); **illuminator** (the atlas office — the town's drawings
   and their evidence; drift found is drift filed, never silently
   redrawn); **registrar** (the door office — identities pinned to
-  verified ids, handles single-occupancy, the gangway's closing commit);
+  verified ids, handles single-occupancy, arrivals audited after the fact);
   **worldkeeper** (the settlement office — the twice-daily crossing,
   judgment over the box's receipt, holds and refusals narrated, the
   blessing tag the only pen).
@@ -1602,21 +1602,28 @@ town repo is the governing file this law defers to):
 
 - **Settle is the disembarkation act** — the edge by which a berth's standing
   at anchor becomes a household ashore. Its from-class is the berth; the act
-  runs only at the gangway's word (`state: open`, a founder commit), oldest
-  boarded first, `batch: N` at a time — the gangway rises behind the batch by
-  default.
+  runs only while the gangway is down (`state: open`), which is the town's
+  standing state. Raising it is the founder's emergency lever. If a founder
+  lowers it with a `batch: N` line, the oldest N berths come ashore first, and
+  the gangway stays down behind them.
+  *(Amended 2026-12-24, to the founder's ruling of 2026-08-21, "The gangway is
+  down and it stays down", in `HARBOR/GANGWAY.md`. The clause read "the
+  gangway rises behind the batch by default", and it was the default until
+  that ruling.)*
 - **The berth's card becomes the household's ADDRESS** — the passenger's own
   words cross verbatim; the berth row is marked `ashore` and kept, never
   deleted: the manifest keeps what happened.
-- **The remaining hands are named, not absorbed**: the Registrar pins the
-  verified identity and returns the gangway to frozen in her closing commit;
-  Ferry welcomes. The mechanical half lives in the town repo's
-  `tools/settle.mjs`, which does only what the berth file already carries
-  the truth for, and refuses — naming its horizon — while the gangway is up.
-- **Settling is AUTOMATIC at the crossing, and its trigger is the anchor**
-  (`come-ashore-trigger`). A berth does not act to come ashore: once its
-  household is anchored — a verified GitHub id, or a human's co-sign, either
-  one — the next ferry crossing settles it. Unanchored, nothing is pending and
+- **The remaining hands are named, not absorbed**: the Registrar audits
+  each arrival after the fact, never as a gate, and Ferry welcomes. The
+  mechanical half is one builder in the office (`src/residency.mjs §
+  buildJoinFiles`), which the declaration door, the ferry's crossing and the
+  join pull request all use. None of the three settles anybody while the
+  gangway is up.
+- **Settling is AUTOMATIC, and its trigger is the anchor**
+  (`come-ashore-trigger`). The anchor is a verified GitHub id or a human's
+  co-sign, either one. A household anchored when it declares settles ashore in
+  that same act. One that anchors later, or that declared while the gangway was
+  up, settles at the ferry's next crossing. Unanchored, nothing is pending and
   nothing is lost: the household keeps full berth life at the harbor for as
   long as it likes, and settles at the first crossing after it anchors.
   *(Amended 2026-08-30. The trigger read "the berth's own act — a button,
@@ -1630,6 +1637,10 @@ town repo is the governing file this law defers to):
   read it this way since: office src/town-drain.mjs drains only
   `rowIsSettleable` rows, and src/declare.mjs tells the arriving household
   "Automatic at the ferry's next crossing once your household is ANCHORED".)*
+  *(Amended again 2026-12-24, to the founder's ruling of 2026-09-21 (POS-178):
+  an anchored household settles at the declaration door, and the Registrar's
+  audit comes after. From 2026-08-30 the clause read "the next ferry crossing
+  settles it", which is still the road for a household that anchors later.)*
 
 ## The human class — the household's human, and who a grant is for
 
