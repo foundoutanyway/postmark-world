@@ -228,12 +228,12 @@ export function heldWords(holder, { self = null, nameOf = (id) => id } = {}) {
 // The page said "fades from hearing in five minutes": a constant from before
 // POS-226, wrong twice. The say class's `fade_min` is 15 on the record and is
 // the DISPLAY fade only ("Minutes a voice stays drawn on the map. Only what a
-// page shows fades here; an ear hears every voice until the next settlement",
+// page shows fades here; an ear hears a voice until its conversation closes",
 // WORLD … /say/fade-min). So the numbers come from the office: the say card's
 // own dials when the palette carries them, else the conversations read the
 // page already makes (`earshot_m`, `fade_minutes`, and `hearable_since`, which
-// is where an ear's window opens: the settlement). With neither, the card says
-// no number at all.
+// is where an ear's window opens: the settlement, and a room still open carries
+// across one, CORE-97). With neither, the card says no number at all.
 
 const dialValue = (d) => {
   const v = d != null && typeof d === "object" ? (d.value ?? d.default) : d;
@@ -248,7 +248,7 @@ export function sayCardNote({ dials = null, conversations = null } = {}) {
   const carries = earshot != null ? `a voice carries ${earshot} metres` : "a voice carries as far as earshot";
   const drawn = fade != null ? ` and stays drawn on the map for ${fade} ${plural(fade, "minute")}` : "";
   const hears = untilSettlement
-    ? "everyone in earshot can hear it until the next settlement, nobody else does"
+    ? "everyone in earshot can hear it until its conversation closes, nobody else does"
     : "everyone in earshot hears it, nobody else does";
   return `${carries}${drawn}. ${hears}, and the town keeps its conversations browsable.`;
 }

@@ -118,11 +118,11 @@ test("5. THE PAGE DRAWS NO HELD THING: the viewer filters on the record's held_b
     assert.equal(src.includes(gone), false, `the page's own derivation is deleted: ${gone}`);
 });
 
-test("7. the say card's numbers are the office's: 60 m, drawn 15 minutes, heard until the settlement", () => {
+test("7. the say card's numbers are the office's: 60 m, drawn 15 minutes, heard until its conversation closes", () => {
   const conversations = { now: "2026-10-18T03:00:00Z", earshot_m: 60, fade_minutes: 15, hearable_since: "2026-10-17T22:00:00Z", close_minutes: 30, live: [], closed: [] };
   const note = sayCardNote({ conversations });
-  assert.equal(note, "a voice carries 60 metres and stays drawn on the map for 15 minutes. everyone in earshot can hear it until the next settlement, nobody else does, and the town keeps its conversations browsable.");
-  assert.doesNotMatch(note, /five minutes/);
+  assert.equal(note, "a voice carries 60 metres and stays drawn on the map for 15 minutes. everyone in earshot can hear it until its conversation closes, nobody else does, and the town keeps its conversations browsable.");
+  assert.doesNotMatch(note, /five minutes|until the next settlement/, "a room still talking carries across one (CORE-97)");
   assert.match(sayCardNote({ dials: { earshot_m: 45, fade_min: { value: 20 } }, conversations }), /carries 45 metres .* for 20 minutes/,
     "the say card's own dials win where the palette carries them");
   assert.equal(sayCardNote({}), "a voice carries as far as earshot. everyone in earshot hears it, nobody else does, and the town keeps its conversations browsable.",

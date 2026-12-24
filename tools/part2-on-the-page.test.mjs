@@ -375,7 +375,7 @@ test("5. the say card says the office's numbers", async (t) => {
   await page.click('[data-action-verb="say"]');
   await page.waitForFunction(() => /20 minutes/.test(document.querySelector(".wv-say-note")?.textContent ?? ""), null, { timeout: 20_000 }).catch(() => {});
   const note = await page.evaluate(() => document.querySelector(".wv-say-note")?.textContent ?? "");
-  assert.equal(note, "a voice carries 45 metres and stays drawn on the map for 20 minutes. everyone in earshot can hear it until the next settlement, nobody else does, and the town keeps its conversations browsable.");
+  assert.equal(note, "a voice carries 45 metres and stays drawn on the map for 20 minutes. everyone in earshot can hear it until its conversation closes, nobody else does, and the town keeps its conversations browsable.");
   assert.doesNotMatch(note, /five minutes|60 metres|15 minutes/, "the office's numbers, never the page's");
 });
 
