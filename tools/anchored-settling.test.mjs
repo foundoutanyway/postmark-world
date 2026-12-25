@@ -109,6 +109,9 @@ test("the ship at anchor says her gangway is down", () => {
   const ship = body("WORLD/marks/let-there-be-light/the-harbor-reach/the-ship-at-anchor/mark.md");
   assert.match(ship, /gangway down/i);
   assert.doesNotMatch(ship, /waiting out the freeze/i);
+  // Only an anchored household settles as it declares. The line is read on its
+  // own, so it says so itself (Bevel's read of #580, 2026-12-25).
+  assert.match(ship, /anchored households settle ashore as they declare/i);
 });
 
 test("the guard is the ANCHOR, and a co-sign is one of its TWO forms", () => {
