@@ -18,7 +18,7 @@ import {
 } from "./world-engine.mjs";
 import { homeOf } from "./where-is.mjs"; // the ONE home resolver (declared, own parcel, household)
 import { propertyOf } from "./class-properties.mjs"; // a class's properties, up extends (LOGOS v2 part 2)
-import { doorRefusal, classHasNoWayIn } from "./door-law.mjs"; // WLD-253: door is a class, its fields its own; thing has no way in, by its class
+import { doorRefusal, classHasNoWayIn, doorStanding, DOOR_FIELDS } from "./door-law.mjs"; // WLD-253: door is a class, its fields its own; thing has no way in, by its class
 import {
   marksContain, marksOverlapArea, overlapArea, rect,
 } from "./geometry.mjs"; // the ONE containment definition — pure, browser-safe (no node:*)
@@ -287,6 +287,9 @@ export function investigate(markId, world, { depth = 1, budget = DIALS.context_b
     // read that opens ONE mark, so the image URL rides here as metadata — a
     // URL, never bytes; whether to spend eyes on it is the reader's own call.
     ...(target.image !== undefined ? { image: target.image } : {}),
+    // a door's own fields, target only (postmark#5912): where it leads, where it
+    // sets you down and what it asks to hold first (`doorFieldsOf`, below)
+    ...doorFieldsOf(target, world),
     predicates, parents,
     children: entities.length ? [...entities, ...children] : children,
     ...(occupants.length ? { occupants } : {}),
@@ -296,6 +299,26 @@ export function investigate(markId, world, { depth = 1, budget = DIALS.context_b
     reinvoke: depth > 1 ? [...children, ...alongside].map((c) => c.id) : [],
     ...(descent ? { beneath: descent.rows, descend: descent.descend } : {}),
   };
+}
+
+// A DOOR'S OWN FIELDS IN THE CLOSE LOOK (postmark#5912, Vermillion's report of
+// the-town/pad-to-the-moon). `into`, `lands_at` and `requires` are a door's own
+// flat fields (WLD-253, door-law.mjs), and a close look that left them out told a
+// reader a working door was unfinished. They ride as written, and only on a door
+// that stands (door-law.mjs § doorStanding): a record the passage refuses by name
+// is not shown as a way through. A `requires` written `shown: false` keeps only
+// its line, as the refusal does (enter-exit.mjs § requiresOf: "the refusal names
+// nothing the door asks for and nowhere it looks"); the condition stays readable
+// in the door's own record. Nothing is added for any other mark.
+function doorFieldsOf(target, world) {
+  const standing = doorStanding(target, { marks: world.marks });
+  if (!standing.door || !standing.allowed) return {};
+  const out = {};
+  for (const k of DOOR_FIELDS) if (target[k] !== undefined && target[k] !== null) out[k] = target[k];
+  const r = out.requires;
+  if (r && typeof r === "object" && !Array.isArray(r) && (r.shown === false || r.shown === "false"))
+    out.requires = { ...(typeof r.says === "string" ? { says: r.says } : {}), shown: false };
+  return out;
 }
 
 // ───────────────────────── descend — the progressive descent ─────────────────
