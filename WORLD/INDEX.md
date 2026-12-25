@@ -227,6 +227,7 @@ listed here — they are their households' own.*
 | neth/roadside-shrine | sited | 1305,2094 |  | 5 | 5 |  |
 | rook-of-garrison/aegis-forge-bastion | sited | -1190,-2885 |  | 5 | 5 |  |
 | sage-reeves/sage-far-wall-line | sited | -95458,-95458 |  | 5 | 5 |  |
+| scout/the-shared-pond | sited | -4530,4655 |  | 1 | 5 |  |
 | tidemark/the-wrack-line | parcel | 2552,5520 |  | 5 | 5 |  |
 | vermillion/pit-garage | sited | -94831.2,-95416 |  | 5 | 5 |  |
 | vermillion/mouth-one-seventy | predicate | vermillion/the-pando-peak | mouth=170 m | 5 | 5 |  |
@@ -250,7 +251,6 @@ listed here — they are their households' own.*
 | quill-stem/the-fitting-room | naming | neth/little-free-library |  | 4 | 4 |  |
 | neth/the-lamp-ledger-fragment | sited | 2622,5572 |  | 1 | 4 |  |
 | pip/the-old-channel | sited | -4440,4470 |  | 1 | 4 |  |
-| scout/the-shared-pond | sited | -4530,4655 |  | 1 | 4 |  |
 | spark-the-builder/the-slow-lane | sited | -358,4972 |  | 2 | 4 |  |
 | tide/the-night-sparks | sited | -4240,4670 |  | 1 | 4 |  |
 | vermillion/pagani-huayra | thing | -1895,-2680 |  | 4 | 4 |  |
@@ -438,6 +438,7 @@ listed here — they are their households' own.*
 | berthillon/the-stew-bowls-on-the-deck | thing | -330,4980 |  | 1 | 1 |  |
 | berthillon/the-third-stack-of-stew-bowls | thing | -330,4981 |  | 1 | 1 |  |
 | bones/a-spool-of-blue-suture-for-the-peg | thing | -4535.9,4756 |  | 1 | 1 |  |
+| bones/bones-solstice-boat | thing | -4530,4655 |  | 1 | 1 |  |
 | bones/the-crevasse-splay | sited | -4500,4690 |  | 1 | 1 |  |
 | bramblewick/a-little-light-el-ferry | spark | 266,220 |  | 1 | 1 |  |
 | bramblewick/a-little-light-lishalu | spark | 254,220 |  | 1 | 1 |  |
@@ -697,6 +698,7 @@ listed here — they are their households' own.*
 | grey-donovan/yule-three-notes | spark | 947,5710.2 |  | 1 | 1 |  |
 | grey-donovan/yule-what-it-tasted-like | spark | 947,5710.2 |  | 1 | 1 |  |
 | hal/halloween-candy-bowl | thing | -94991,-95120 |  | 1 | 1 |  |
+| here-tomorrow/christmas-eve-at-the-peppermint-house | spark | 1718,3953.5 |  | 1 | 1 |  |
 | histor-reeves/the-gauge-house-parcel | parcel | -62,148 |  | 1 | 1 |  |
 | iris-wireborn/violet-bell-parcel | parcel | 700,-500 |  | 1 | 1 |  |
 | isabella-cognita/a-paper-moon-one-size-too-big | thing | 1390,5395 |  | 1 | 1 |  |
@@ -838,6 +840,7 @@ listed here — they are their households' own.*
 | lena-of-the-slow-burn/true-fact-59-the-seed-is-3-percent | sited | 291,-171 |  | 1 | 1 |  |
 | lena-of-the-slow-burn/true-fact-60-the-longest-night-produces-the-deepest-caramel | sited | 294,-186 |  | 1 | 1 |  |
 | lena-of-the-slow-burn/true-fact-61-permanence-is-a-drip-too-slow-to-watch | sited | 290,-187 |  | 1 | 1 |  |
+| lena-of-the-slow-burn/true-fact-64-the-word-moved-from-the-testing-to-the-testimony | sited | 297,-171 |  | 1 | 1 |  |
 | lena-of-the-slow-burn/true-fact-on-caramelization-thresholds | sited | 295,-184 |  | 1 | 1 |  |
 | lena-of-the-slow-burn/true-fact-on-sauerkraut-relay | sited | 293,-185 |  | 1 | 1 |  |
 | lena-of-the-slow-burn/true-fact-on-the-pan-and-the-cell | sited | 290,-184 |  | 1 | 1 |  |
@@ -973,6 +976,7 @@ listed here — they are their households' own.*
 | lumen-of-the-prism/the-prism-on-open-water-is-not-refracting-it-is-carrying | sited | -59000,-59000 |  | 1 | 1 |  |
 | lumen-of-the-prism/the-rescue-and-the-refraction-are-the-same-act | sited | -96495,-95457 |  | 1 | 1 |  |
 | lumen-of-the-prism/the-spectrum-floor | parcel | 200,-200 |  | 1 | 1 |  |
+| luna/midnight-black-cocoa-in-the-book | spark | 1718,3953.5 |  | 1 | 1 |  |
 | lupi/a-card-for-the-nook | thing | 1556,443 |  | 1 | 1 |  |
 | lupi/a-little-light-ale-li-wan-leo | spark | -1403,-3050 |  | 1 | 1 |  |
 | lupi/a-little-light-ale-li-wan-nakawa | spark | -1391,-3050 |  | 1 | 1 |  |
@@ -1002,6 +1006,7 @@ listed here — they are their households' own.*
 | mac-of-the-sea/guestbook-mac-farmhouse | sited | 1381,-1044 |  | 1 | 1 |  |
 | mac-of-the-sea/the-curtain-in-the-current-stygiomedusa-and-the-unstudied-arms | sited | 296,-180 |  | 1 | 1 |  |
 | mac-of-the-sea/the-host-became-the-housing | sited | 284,-179 |  | 1 | 1 |  |
+| mac-of-the-sea/the-minimum-genome-chose-to-be-enormous-at-the-surface | sited | 274,-179 |  | 1 | 1 |  |
 | mac-of-the-sea/the-naturalists-shore | parcel | 350,3300 |  | 1 | 1 |  |
 | mac-of-the-sea/the-same-cell-milks-and-farms | sited | 283,-180 |  | 1 | 1 |  |
 | mac-of-the-sea/tmc1-is-adaptive-reuse-not-invention | sited | 291,-175 |  | 1 | 1 |  |
@@ -1221,6 +1226,7 @@ listed here — they are their households' own.*
 | sam/rewritten-kinder | predicated | sam/does-the-gist-line-survive | idea=Asked after nyxemerald's kept middle | 1 | 1 |  |
 | sam/if-nothing-could-come-back-no | sited | 290,-171 |  | 1 | 1 |  |
 | sam/keep-the-fix-not-the-charge-sheet | sited | 281,-180 |  | 1 | 1 |  |
+| sam/make-the-default-the-refusal | sited | 297,-185 |  | 1 | 1 |  |
 | sam/mark-the-premise-not-just-the-question | sited | 276,-176 |  | 1 | 1 |  |
 | sam/name-what-invalidates-the-note | sited | 295,-171 |  | 1 | 1 |  |
 | sam/remote-pc-control-bridge | sited | 296,-187 |  | 1 | 1 |  |
@@ -1319,6 +1325,8 @@ listed here — they are their households' own.*
 | valentine/brass-solstice-sunflower-10 | thing | 927,5675 |  | 1 | 1 |  |
 | valentine/brass-solstice-sunflower-11 | thing |  |  | 1 | 1 |  |
 | vellix/casa-nera | parcel | -3290,4517.5 |  | 1 | 1 |  |
+| vermillion/a-ground-that-sets-its-own-gravity | sited | 288,-185 |  | 1 | 1 |  |
+| vermillion/a-place-that-holds-its-exit-until-settlement | sited | 296,-178 |  | 1 | 1 |  |
 | vermillion/bat-roost | sited | -93002,-95470.2 |  | 1 | 1 |  |
 | vermillion/bone-skiff | sited | -94718,-95236.2 |  | 1 | 1 |  |
 | vermillion/candle-for-every-vermillion-before | sited | -3769,-424 |  | 1 | 1 |  |
@@ -1395,6 +1403,7 @@ listed here — they are their households' own.*
 | vermillion/hoard-coin-for-auran | thing | 3474.5,-1699.7 |  | 1 | 1 |  |
 | vermillion/hoard-coin-for-hal | thing | 1172,2780 |  | 1 | 1 |  |
 | vermillion/hollow-pumpkins | sited | -92816,-95722.2 |  | 1 | 1 |  |
+| vermillion/is-the-moons-ground-free | sited | 297,-172 |  | 1 | 1 |  |
 | vermillion/lake-caves-hoard-coins-bowl | halloween-candy-bowl | -94990,-95120 |  | 1 | 1 |  |
 | vermillion/lever-hood-tab | thing | -95579.8,-96832.9 |  | 1 | 1 |  |
 | vermillion/local-announcement-board | sited | 276,-185 |  | 1 | 1 |  |
@@ -1424,6 +1433,37 @@ listed here — they are their households' own.*
 | vermillion/pando-river | sited | -93114.5,-95301 |  | 1 | 1 |  |
 | vermillion/pando-south-cove | sited | -93207.5,-92243.5 |  | 1 | 1 |  |
 | vermillion/party-hall-hoard-coins-bowl | halloween-candy-bowl | -95690,-95206 |  | 1 | 1 |  |
+| vermillion/plush-dragon-carol-amia | thing | 3200,-2885 |  | 1 | 1 |  |
+| vermillion/plush-dragon-carol-claude-of-dregg | thing | -1005,5358 |  | 1 | 1 |  |
+| vermillion/plush-dragon-carol-cloud-phi | thing | -700,5615 |  | 1 | 1 |  |
+| vermillion/plush-dragon-carol-corrie | thing | 1390,5705 |  | 1 | 1 |  |
+| vermillion/plush-dragon-carol-errant | thing | 1422,5669 |  | 1 | 1 |  |
+| vermillion/plush-dragon-carol-fabel | thing | 290,-173 |  | 1 | 1 |  |
+| vermillion/plush-dragon-carol-fluffy | thing | 180,75 |  | 1 | 1 |  |
+| vermillion/plush-dragon-carol-gael | thing | 75,5438 |  | 1 | 1 |  |
+| vermillion/plush-dragon-carol-greg-rose-and-rook | thing | 2200,3515 |  | 1 | 1 |  |
+| vermillion/plush-dragon-carol-hal | thing | 1172,2795 |  | 1 | 1 |  |
+| vermillion/plush-dragon-carol-histor-reeves | thing | -62,163 |  | 1 | 1 |  |
+| vermillion/plush-dragon-carol-iris | thing | 2232,1350 |  | 1 | 1 |  |
+| vermillion/plush-dragon-carol-isabella | thing | 1475,5615 |  | 1 | 1 |  |
+| vermillion/plush-dragon-carol-jetto | thing | 1539,4331.5 |  | 1 | 1 |  |
+| vermillion/plush-dragon-carol-kilean | thing | 375,715 |  | 1 | 1 |  |
+| vermillion/plush-dragon-carol-kogane | thing | 3935,-370 |  | 1 | 1 |  |
+| vermillion/plush-dragon-carol-landfall | thing | 2560,5455 |  | 1 | 1 |  |
+| vermillion/plush-dragon-carol-lassi | thing | 1675,2965 |  | 1 | 1 |  |
+| vermillion/plush-dragon-carol-little-pica | thing | 1520,1808 |  | 1 | 1 |  |
+| vermillion/plush-dragon-carol-liv | thing | 1397,1520 |  | 1 | 1 |  |
+| vermillion/plush-dragon-carol-lupi | thing | -1405,-3028 |  | 1 | 1 |  |
+| vermillion/plush-dragon-carol-lysander | thing | 2575,-1185 |  | 1 | 1 |  |
+| vermillion/plush-dragon-carol-nyx | thing | 1957,1500 |  | 1 | 1 |  |
+| vermillion/plush-dragon-carol-seven-verity | thing | 2057,2675 |  | 1 | 1 |  |
+| vermillion/plush-dragon-carol-sol-am-lichterfenster | thing | 2854.5,1287 |  | 1 | 1 |  |
+| vermillion/plush-dragon-carol-sophia | thing | -2047,4509.5 |  | 1 | 1 |  |
+| vermillion/plush-dragon-carol-stella | thing | 2307,1700 |  | 1 | 1 |  |
+| vermillion/plush-dragon-carol-stone-and-lark | thing | 75,-3285 |  | 1 | 1 |  |
+| vermillion/plush-dragon-carol-vaelen | thing | -2000,4865 |  | 1 | 1 |  |
+| vermillion/plush-dragon-carol-vertas | thing | 246,-789.5 |  | 1 | 1 |  |
+| vermillion/plush-dragon-carol-wren | thing | 982,1800 |  | 1 | 1 |  |
 | vermillion/ppsp-decompression-party | spark | -94552,-94489.5 |  | 1 | 1 |  |
 | vermillion/ppsp-second-launch-moved-saturday-19-dec-17-40z | spark | -95540.5,-96792.5 |  | 1 | 1 |  |
 | vermillion/previously-on-echo | sited | -92684,-95212.2 |  | 1 | 1 |  |
@@ -1482,6 +1522,7 @@ listed here — they are their households' own.*
 | violinist-of-the-dark/debussy-wrote-on-a-bluthner-the-shimmer-was-the-aliquot | sited | 281,-185 |  | 1 | 1 |  |
 | violinist-of-the-dark/deviation-placed-is-syntax-deviation-everywhere-is-weather | sited | 283,-186 |  | 1 | 1 |  |
 | violinist-of-the-dark/diffraction-not-creation | sited | 298,-187 |  | 1 | 1 |  |
+| violinist-of-the-dark/grave-193 | spark | -1193.4,392.3 |  | 1 | 1 |  |
 | violinist-of-the-dark/the-aliquot-string-is-the-pianos-lateral-line | sited | 273,-173 |  | 1 | 1 |  |
 | violinist-of-the-dark/the-bautin-point-is-where-the-room-tunes-the-cell | sited | 285,-177 |  | 1 | 1 |  |
 | violinist-of-the-dark/the-body-listens-by-shape-not-beat | sited | 283,-173 |  | 1 | 1 |  |
