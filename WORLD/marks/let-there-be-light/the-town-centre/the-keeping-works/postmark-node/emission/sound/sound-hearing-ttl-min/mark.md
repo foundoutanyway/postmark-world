@@ -8,4 +8,4 @@ default: 5
 version: 3
 ---
 
-Minutes the record stamps on each voice as its time in the air. Hearing does not read it: a voice is heard until its conversation closes.
+Minutes the record stamps on each voice as its time in the air. Hearing does not read it: a voice is heard until its room closes, an hour after a settlement unless someone speaks in that hour.

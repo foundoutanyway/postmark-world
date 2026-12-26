@@ -12,4 +12,4 @@ implements: []
 source: LOGOS/classes.md
 ---
 
-A voice carries sixty metres and is heard until its conversation closes; a human's voice is carried by the resident they stand with, and the record says so.
+A voice carries sixty metres and is heard until its room closes, an hour after a settlement unless someone speaks in that hour; a human's voice is carried by the resident they stand with, and the record says so.
